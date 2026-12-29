@@ -5,21 +5,22 @@ learning project: my understanding matters more than finishing quickly.
 
 ## Where things are
 
-- `plan/roadmap.md`: the full plan. It is long: read section 2 and the current
-  chapter, not the whole file.
+- `plan/roadmap.md`: the full plan. It is long: read section 2, the current
+  chapter and the tables at the end, not the whole file.
 - `plan/workflow.md`: how we work through a chapter, in detail, with example
-  prompts. Read it when starting a chapter.
-- `plan/progress.md`: current chapter, what is done, hours spent. Read it at the
-  start of every session.
-- `plan/primers/chNN.md`: one primer per chapter, written by you.
+  prompts. Read it when starting a chapter or a subchapter.
+- `plan/progress.md`: current subchapter, units done, parked questions, hours
+  spent. Read it at the start of every session.
+- `plan/primers/chNN.md`: one primer per chapter, and
+  `plan/primers/chNN-M-name.md`: one per subchapter, written by you.
 - `notes/`: my textbook, written by me.
 - `exercises/chNN-name/`: small, self-contained exercises.
 - `project/`: the actual model. Starts in Chapter 4.
 
 ## Who does what
 
-- You write: primers, exercise READMEs (goal, concept, link to notes), tests,
-  repository setup and tooling.
+- You write: primers, notes files containing only a title, exercise READMEs
+  (goal, concept, link to notes), tests, repository setup and tooling.
 - I write: the notes, the solutions to exercises, and the core of the project
   (tokenizer, model, gradients, optimizers, training loop).
 - Do not write my part unless I explicitly ask for it. Leave a function
@@ -40,17 +41,46 @@ learning project: my understanding matters more than finishing quickly.
 
 ## Chapter workflow
 
-1. Primer: prerequisites, new terms with definitions, ordered reading list (what
-   to read, what to skip), common mistakes, questions I should be able to answer.
-   Include any decision the roadmap defers to this chapter.
-2. I study and write my notes.
-3. Exercises, one at a time.
-4. Project milestone, if the chapter has one.
-5. Check every "Done when" criterion, with evidence (test output, plots, or my
-   own explanation). Do not start the next chapter until they are all met.
+A chapter (0) is divided into subchapters (0.1, 0.2, ...), and those into units
+of 30 to 90 minutes (0.1a, 0.1b, ...), tracked as checkboxes in `progress.md`.
+A subchapter that needs more depth is divided further (0.3.1, 0.3.2, ...).
 
-Work on the current chapter only. If the roadmap seems wrong or outdated, say so
-and propose a change; do not edit it silently.
+Starting a chapter:
+
+1. Read the roadmap's "Postponed content" and "Deferred decisions" tables, and
+   "Parked questions" in `progress.md`, for anything left to this chapter.
+2. Agree with me on the subchapters and units.
+3. Write the chapter primer: overview, subchapters, reading list, coverage of
+   every concept in the roadmap's chapter, common mistakes, final check, and any
+   decision the roadmap defers to this chapter.
+
+For each subchapter:
+
+1. Primer, written only when the subchapter starts: prerequisites, new terms
+   with definitions, units with ordered readings (what to read, what to skip),
+   common mistakes, questions I should be able to answer.
+2. I study.
+3. Explorations without code (predict, then observe) or exercises, one at a time.
+4. I write my notes.
+5. Check: review my notes, quiz me without notes, update `progress.md`.
+
+The project milestone, if the chapter has one, gets its own subchapter.
+
+Closing a chapter: check every "Done when" criterion, with evidence (test output,
+plots, or my own explanation). Do not start the next chapter until they are all
+met.
+
+Work on the current subchapter only.
+
+## Recording decisions
+
+Conversations and plans are not kept. A decision counts only once it is written
+in the repository; section 5 of `plan/workflow.md` says where.
+
+- If the roadmap seems wrong or outdated, say so and propose a change; do not
+  edit it silently. Log each change in its "Changes to this roadmap" table.
+- Anything postponed goes at once into the roadmap, both in the "Postponed
+  content" table and in the destination chapter.
 
 ## Code rules
 
@@ -67,3 +97,4 @@ and propose a change; do not edit it silently.
 ## End of a session
 
 Update `plan/progress.md`: what was done, what comes next, and the hours I report.
+Check that every decision of the session is written in the repository.

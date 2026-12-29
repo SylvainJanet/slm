@@ -1,8 +1,79 @@
 # Progress
 
-**Current chapter:** none started. Next is Chapter 0 (Orientation).
+**Current:** Chapter 0 (Orientation), subchapter 0.1 (What is an LLM?).
 
-**Next step:** write the primer for Chapter 0 (`plan/primers/ch00.md`).
+**Next step:** unit 0.1a, described in `plan/primers/ch00-1-what-is-an-llm.md`.
+
+## Units of the current chapter
+
+Details of each unit are in its subchapter's primer. When the chapter closes, this list is removed and only its row in the table below remains.
+
+### 0.1 What is an LLM? (≈3 h; spent: –)
+
+- [ ] 0.1a overview videos
+- [ ] 0.1b tokens
+- [ ] 0.1c probabilities and generation
+- [ ] 0.1d explore
+- [ ] 0.1e write the notes
+- [ ] 0.1f check
+
+### 0.2 Neural networks and training (≈3 h; spent: –)
+
+- [ ] 0.2a what a network is
+- [ ] 0.2b how it learns
+- [ ] 0.2c a real training run, and GPUs
+- [ ] 0.2d explore
+- [ ] 0.2e write the notes
+- [ ] 0.2f check
+
+### 0.3 Pretraining: from the web to a base model (≈3 h; spent: –)
+
+- [ ] 0.3a data
+- [ ] 0.3b base models
+- [ ] 0.3c scaling laws
+- [ ] 0.3d explore
+- [ ] 0.3e write the notes
+- [ ] 0.3f check
+
+### 0.4 From base model to assistant (≈3.5 h; spent: –)
+
+- [ ] 0.4a conversations and hallucinations
+- [ ] 0.4b other weaknesses
+- [ ] 0.4c mid-training and SFT
+- [ ] 0.4d explore
+- [ ] 0.4e write the notes
+- [ ] 0.4f check
+
+### 0.5 Learning from rewards (≈3.5 h; spent: –)
+
+- [ ] 0.5a RL and reasoning
+- [ ] 0.5b RLHF and DPO
+- [ ] 0.5c explore
+- [ ] 0.5d write the notes
+- [ ] 0.5e check
+
+### 0.6 Measuring and running a model (≈2 h; spent: –)
+
+- [ ] 0.6a evaluation
+- [ ] 0.6b inference efficiency
+- [ ] 0.6c explore
+- [ ] 0.6d write the notes
+- [ ] 0.6e check
+
+### 0.7 The map, and the final check (≈2.5 h; spent: –)
+
+- [ ] 0.7a closing video
+- [ ] 0.7b draw the map from memory
+- [ ] 0.7c write "Map of the pipeline"
+- [ ] 0.7d final check
+- [ ] 0.7e close the chapter
+
+## Parked questions
+
+Questions that belong to a later chapter. They are read when that chapter's primer is written, then removed once answered.
+
+| Question | Raised in | Answer in |
+|---|---|---|
 
 ## Chapters
 
@@ -10,7 +81,7 @@ Hours are the ones I report. Estimates are the roadmap's, at about 10 h/week.
 
 | Chapter | Status | Estimate | Hours spent |
 |---|---|---|---|
-| 0. Orientation | not started | ≈2 weeks | 0 |
+| 0. Orientation | in progress | ≈2 weeks | 0 |
 | 1. The mathematical and numerical toolbox | not started | ≈3–4 weeks | 0 |
 | 2. Machine learning and neural networks | not started | ≈4 weeks | 0 |
 | 3. Automatic differentiation and first language models | not started | ≈4 weeks | 0 |
@@ -35,4 +106,5 @@ Newest first.
 
 | Date | Done | Hours |
 |---|---|---|
+| 2026-12-29 | Chapter 0 divided into subchapters; roadmap, workflow and `CLAUDE.md` updated accordingly; primers for Chapter 0 and 0.1 written | not reported |
 | 2026-12-29 | Repository setup: folders, Python environment, test configuration | not reported |

@@ -1,22 +1,23 @@
 # Working with Claude Code: workflow
 
-How I use Claude Code to go through `plan/roadmap.md`, one chapter at a time. The roadmap says **what** to learn and build; this file says **how** a chapter is worked through. `CLAUDE.md` gives Claude Code the same rules in short form.
+How I use Claude Code to go through `plan/roadmap.md`, one subchapter at a time. The roadmap says **what** to learn and build; this file says **how** a chapter is worked through. `CLAUDE.md` gives Claude Code the same rules in short form.
 
 ---
 
 ## 1. Principles
 
-- **One chapter at a time.** Claude reads section 2 of the roadmap and the current chapter, not the whole file, which is too long to load every session.
+- **One subchapter at a time.** Claude reads section 2 of the roadmap, the current chapter and the tables at the end, not the whole file, which is too long to load every session.
 - **I do the learning work.** Otherwise Claude Code would tend to solve everything for me.
 
 | Claude writes | I write |
 |---|---|
-| Primers | Notes, glossary and bibliography entries |
+| Primers; notes files containing only a title | Content of the notes, glossary and bibliography entries |
 | Exercise READMEs, tests, empty functions | Exercise solutions |
 | Repository setup and tooling | Core project code: tokenizer, model, gradients, optimizers, training loop |
 | Reviews, hints, quizzes | Explanations and derivations |
 
 - **Exceptions are explicit.** Claude writes my part only when I ask for it.
+- **Decisions live in the repository.** A decision made in a conversation or in a plan does not count until it is written here, because conversations are not kept. Section 5 says where each kind goes.
 - **`CLAUDE.md` guides Claude but does not enforce anything.** If Claude starts solving something that is mine, stop it and remind it of the split.
 
 ---
@@ -29,8 +30,8 @@ slm/
 ├── plan/
 │   ├── roadmap.md        # what to learn and build
 │   ├── workflow.md       # this file
-│   ├── progress.md       # current chapter, what is done, what is next, hours spent
-│   └── primers/          # ch00.md, ch01.md, ...
+│   ├── progress.md       # current subchapter, units done, what is next, parked questions, hours spent
+│   └── primers/          # ch00.md for a chapter, ch00-1-what-is-an-llm.md for a subchapter
 ├── notes/
 ├── exercises/
 └── project/              # from Chapter 4
@@ -38,33 +39,82 @@ slm/
 
 The copies in git are the main ones. A Claude Code session started in a terminal does not see the claude.ai Project, so when a plan file changes, update the Project's copy too.
 
-## 3. The chapter loop
+## 3. How a chapter is worked through
+
+### Chapters, subchapters, units
+
+| Level | Example | What it is |
+|---|---|---|
+| Chapter | 0 | Has a primer: overview, order, division into subchapters |
+| Subchapter | 0.3 | 2–4 hours on one theme. Has its own primer, one notes file and one check |
+| Unit | 0.3b | 30–90 minutes, one action, one visible result. A checkbox in `progress.md` |
+
+- **Numbers mean subchapters, letters mean units.**
+- **Dividing further:** if I need more depth on 0.3, it becomes 0.3.1, 0.3.2, ..., each with its own primer and notes file. The other subchapters keep their numbers.
+- **File names:** `plan/primers/ch00-3-pretraining.md` and `notes/00-orientation/03-pretraining.md` for 0.3; `ch00-3-1-<name>.md` and `03-1-<name>.md` for 0.3.1.
+
+### Starting a chapter
+
+Example prompt: "Let's start Chapter 1. Divide it into subchapters."
+
+1. Claude reads the chapter in the roadmap, and what earlier chapters left for it: the "Postponed content" and "Deferred decisions" tables of the roadmap, and "Parked questions" in `progress.md`.
+2. Claude proposes the subchapters and their units. We agree on them.
+3. Claude writes the chapter primer: overview, subchapters in order, reading list, table showing that every concept of the roadmap is covered, common mistakes, final check. It also covers any decision the roadmap defers to this chapter.
+4. Claude adds the units to `progress.md`, lists the subchapters in the roadmap, and creates the notes files with only their titles.
+
+### The subchapter loop
+
+Each unit belongs to one of these steps. Subchapter primers are written one at a time, when the subchapter starts, so that my questions on one can shape the next.
 
 | Step | What happens | Example prompt |
 |---|---|---|
-| 1. Primer | Claude introduces the chapter: prerequisites, new terms, reading list, common mistakes, questions to answer. It also covers any decision the roadmap defers to this chapter. | "Write the primer for Chapter 1." |
-| 2. Study | I read the sources, then test myself on the primer's questions. | "Quiz me on the primer's questions, one at a time." |
-| 3. Notes | I write the chapter in `notes/`. Claude reviews it and points out errors, without rewriting. | "Review notes/01-math-toolbox for errors. Don't rewrite it." |
-| 4. Exercises | One at a time. Claude prepares the README, tests and empty functions; I write the solution; Claude reviews it. | "Set up the softmax exercise: README, tests and empty functions." |
-| 5. Project milestone | From Chapter 4, when the chapter has one. Agree on the design in plan mode before any file changes. | "Here is the milestone. Let's agree on the design first." |
-| 6. End | Check every "Done when" criterion with evidence: test output, plots, or my own explanation. | "Check each 'Done when' criterion and show me the evidence." |
+| 1. Primer | Claude writes the subchapter's primer: prerequisites, new terms, units with precise readings, common mistakes, questions to answer. | "Write the primer for 0.2." |
+| 2. Study | I read or watch the sources, with the primer's questions beside me. | "I don't understand this part of the video: ..." |
+| 3. Explore or exercise | *Exploration* (Chapter 0, or wherever useful): a short experiment without code, described in the primer. I write my prediction before observing. *Exercise* (from Chapter 1): Claude prepares the README, tests and empty functions; I write the solution; Claude reviews it. One at a time. | "Set up the softmax exercise: README, tests and empty functions." |
+| 4. Write | I write the notes file, the glossary entries and the bibliography entries. | – |
+| 5. Check | Claude reviews the notes, pointing out errors without rewriting, then quizzes me without notes. We record parked questions, hours and progress, then commit. | "Check 0.2: review my notes, then quiz me one question at a time." |
 
-**When stuck, at any step:** "Give me one hint, not the solution." Ask for the next hint only after trying again.
+The next subchapter starts when the check is passed. If it is not, we go back to the part that is unclear, or divide the subchapter further.
+
+### Project milestone
+
+From Chapter 4, when the chapter has one. It gets its own subchapter. Agree on the design in plan mode before any file changes: "Here is the milestone. Let's agree on the design first."
+
+### Closing a chapter
+
+1. Check every "Done when" criterion with evidence: test output, plots, or my own explanation. "Check each 'Done when' criterion and show me the evidence."
+2. Check that every concept in the chapter primer's coverage table was covered.
+3. Check that the chapter's items in "Postponed content" are done, or postponed again.
+4. Check that I have what the next chapter needs (knowledge and tools).
+5. Compare the hours spent with the estimate, and revise the next estimates if needed.
+6. In `progress.md`, remove the chapter's list of units and keep its row in the table.
 
 The next chapter starts only when every criterion is met.
+
+**When stuck, at any step:** "Give me one hint, not the solution." Ask for the next hint only after trying again.
 
 ---
 
 ## 4. Session habits
 
 - **Start:** Claude reads `plan/progress.md`.
-- **Between exercises or chapters:** run `/clear` to start with an empty conversation. `progress.md` carries the state across.
+- **Between subchapters or exercises:** run `/clear` to start with an empty conversation. `progress.md` carries the state across.
 - **Before larger changes:** press `Shift+Tab` until plan mode is on. Claude then proposes a plan before changing files.
-- **End:** give Claude the hours spent, have it update `plan/progress.md`, then commit.
+- **End:** give Claude the hours spent, have it update `plan/progress.md` and check that every decision of the session is written in the repository (section 5), then commit.
 - **Hours count:** they are used to revise the roadmap's time estimates.
 
 ---
 
-## 6. Changing the plan
+## 5. Changing and recording the plan
 
-If the roadmap turns out to be wrong, outdated, too basic or too detailed, Claude proposes a change and I decide. It never edits the roadmap silently.
+If the roadmap turns out to be wrong, outdated, too basic or too detailed, Claude proposes a change and I decide. It never edits the roadmap silently: each change gets a line, with its reason, in the roadmap's "Changes to this roadmap" table.
+
+| Kind of decision | Where it is written |
+|---|---|
+| How we work | This file, and `CLAUDE.md` if Claude must follow it in every session |
+| What to learn or build; sources | `roadmap.md`, once I agree |
+| Content moved to a later chapter | `roadmap.md`, at once, in two places: the "Postponed content" table and the sources or concepts of the destination chapter |
+| Decision that needs later knowledge | `roadmap.md`, "Deferred decisions" |
+| Details of a chapter or subchapter | Its primer |
+| Question that belongs to a later chapter | `progress.md`, "Parked questions", with its chapter |
+| What is done, what is next, hours | `progress.md` |

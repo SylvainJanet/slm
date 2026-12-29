@@ -54,7 +54,14 @@ slm/
 - **Shared numbering:** `exercises/ch05-…` belongs to `notes/05-…`.
 - **Independence rule:** `exercises/` never imports code from `project/`, and `project/` never imports code from `exercises/`. When an exercise serves as a reference (the NumPy version of the Transformer, the model architecture built by hand in Chapter 5), its outputs are saved as data files and copied into `project/tests/`, where the project's own code must reproduce them.
 
-**Per-chapter workflow** (summary; who writes what, example prompts and session habits are in `plan/workflow.md`)
+- **Subchapters:** each chapter is divided into subchapters (0.1, 0.2, ...), and a subchapter that needs more depth into further ones (0.3.1, 0.3.2, ...). File names follow the numbers:
+
+  | | Chapter 0 | Subchapter 0.3 | Subchapter 0.3.1 |
+  |---|---|---|---|
+  | Primer, in `plan/primers/` | `ch00.md` | `ch00-3-pretraining.md` | `ch00-3-1-<name>.md` |
+  | Notes, in `notes/00-orientation/` | – | `03-pretraining.md` | `03-1-<name>.md` |
+
+**Per-chapter workflow** (summary; who writes what, example prompts and session habits are in `plan/workflow.md`). The chapter is first divided into subchapters, in a chapter primer; steps 1 to 3 are then done for each subchapter.
 
 1. **Primer (written by Claude):** prerequisites, every new term with a definition, a reading list in order (what to read, what to skip), common mistakes to avoid, and the questions I should be able to answer at the end.
 2. **Study and notes (me):** read the sources, write the chapter in `notes/`, add new terms to the glossary and sources to `references.bib`.
@@ -117,9 +124,22 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 **Sources**
 - Andrej Karpathy, *Intro to Large Language Models* (talk, 1 h): https://www.youtube.com/watch?v=zjkBMFhNj_g
 - Andrej Karpathy, *Deep Dive into LLMs like ChatGPT* (≈3.5 h, general audience, full pipeline): https://www.youtube.com/watch?v=7xTGNNLPyMI
-- 3Blue1Brown, *Neural networks* series (visual intuition, including transformers and attention): https://www.3blue1brown.com/topics/neural-networks
+- 3Blue1Brown, three lessons of the *Neural networks* series (visual intuition): *Large Language Models explained briefly*: https://www.3blue1brown.com/lessons/mini-llm; *But what is a Neural Network?*: https://www.3blue1brown.com/lessons/neural-networks; *Gradient descent, how neural networks learn*: https://www.3blue1brown.com/lessons/gradient-descent. The other lessons are postponed to Chapters 2 and 5.
+- Andrej Karpathy, *Introducing nanochat* (for mid-training): https://github.com/karpathy/nanochat/discussions/1
+- Hugging Face, *LLM Course*, section on text generation inference (for inference efficiency): https://huggingface.co/learn/llm-course/en/chapter1/8
+- Yann Dubois, *Building Large Language Models* (Stanford CS229 guest lecture, 2024; only the part on evaluation): https://www.youtube.com/watch?v=9vM4p9NN0Ts
+- Tools for the explorations: Tiktokenizer (shows how a text is cut into tokens): https://tiktokenizer.vercel.app/; Transformer Explainer (runs the small GPT-2 model in the browser): https://poloclub.github.io/transformer-explainer/
 
-**Exercises:** none. **Project:** none.
+**Subchapters** (details in `plan/primers/ch00.md`)
+- 0.1 What is an LLM?
+- 0.2 Neural networks and training
+- 0.3 Pretraining: from the web to a base model
+- 0.4 From base model to assistant
+- 0.5 Learning from rewards
+- 0.6 Measuring and running a model
+- 0.7 The map, and the final check
+
+**Exercises:** no code; short explorations described in the subchapter primers (predict first, then observe). **Project:** none.
 
 **Notes to write:** "What is an LLM", "Map of the pipeline"; first glossary entries.
 
@@ -185,6 +205,7 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - Simon Prince, *Understanding Deep Learning* (2023), ch. 2–9 and 11 — **main textbook**, precise and mathematical without assuming ML background: https://udlbook.github.io/udlbook/
 - Christopher Bishop & Hugh Bishop, *Deep Learning: Foundations and Concepts* (2024), alternative textbook: https://www.bishopbook.com/
 - Goodfellow et al., *Deep Learning*, ch. 5–8, reference: https://www.deeplearningbook.org/
+- 3Blue1Brown, *Backpropagation, intuitively*: https://www.3blue1brown.com/lessons/backpropagation and *Backpropagation calculus*: https://www.3blue1brown.com/lessons/backpropagation-calculus; optional: *Analyzing our neural network* (text): https://www.3blue1brown.com/lessons/neural-network-analysis (all postponed from Ch. 0)
 - Optional original papers: Kingma & Ba 2014, *Adam*: https://arxiv.org/abs/1412.6980; Loshchilov & Hutter 2017, *Decoupled Weight Decay (AdamW)*: https://arxiv.org/abs/1711.05101; Glorot & Bengio 2010, initialization: https://proceedings.mlr.press/v9/glorot10a.html; He et al. 2015, Kaiming initialization: https://arxiv.org/abs/1502.01852; He et al. 2015, residual networks: https://arxiv.org/abs/1512.03385; Ba et al. 2016, layer normalization: https://arxiv.org/abs/1607.06450
 
 **Exercises (NumPy):** linear regression by gradient descent; logistic / softmax classification; a small MLP with hand-written backpropagation on a 2-D toy dataset (e.g. intertwined spirals), visualizing the decision boundary (the frontier where the predicted class changes); experiments showing overfitting, the effect of the learning rate, of initialization, and of Adam vs plain gradient descent.
@@ -278,6 +299,7 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - Radford et al. 2018, *Improving Language Understanding by Generative Pre-Training* (GPT-1): https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf
 - Optional, for the residual-stream view: Elhage et al. 2021, *A Mathematical Framework for Transformer Circuits*: https://transformer-circuits.pub/2021/framework/index.html
 - Andrej Karpathy, *microgpt* (a complete tiny GPT in 200 lines of pure Python; read after building my own version): https://karpathy.github.io/2026/02/12/microgpt/
+- 3Blue1Brown, visual introductions (postponed from Ch. 0): *Transformers, the tech behind LLMs*: https://www.3blue1brown.com/lessons/gpt; *Attention in transformers, step-by-step*: https://www.3blue1brown.com/lessons/attention; *How might LLMs store facts*: https://www.3blue1brown.com/lessons/mlp
 - CuPy overview (for the optional GPU exercise): https://docs.cupy.dev/en/stable/overview.html
 
 **Exercises (NumPy):** each component separately (attention, causal mask, multi-head, layer norm, MLP block), each with its hand-written backward pass and gradient check; then a small GPT trained character by character on TinyShakespeare (2–4 layers, vectors of size 64–128, context of 64–128 characters, under a million parameters). *Optional:* the same code run on the GPU with CuPy (a NumPy look-alike for NVIDIA GPUs), measuring the speedup.
@@ -482,6 +504,7 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - Lambert et al. 2024, *Tülu 3*: https://arxiv.org/abs/2411.15124
 - Hu et al. 2021, *LoRA*: https://arxiv.org/abs/2106.09685
 - Schick et al. 2023, *Toolformer* (tool use, overview): https://arxiv.org/abs/2302.04761
+- Optional: Andrej Karpathy, *Intro to Large Language Models*, 27:43–59:23 (overview of tool use, future directions and security; postponed from Ch. 0): https://www.youtube.com/watch?v=zjkBMFhNj_g
 - Dataset: https://huggingface.co/datasets/HuggingFaceTB/smol-smoltalk
 
 **Exercises:** chat template and loss masking on a few hand-written conversations; LoRA on a tiny model.
@@ -777,3 +800,31 @@ Decisions deliberately left for later, because they need knowledge from earlier 
 | Tokenizer and vocabulary size of the flagship model (GPT-2's 50,257 tokens or my own) | Start of Ch. 9 | Depends on Ch. 4 compression results and on the comparisons needed in Ch. 8–9. |
 | Optional French tracks (bilingual tokenizer, French data pipeline) | Ch. 4 and Ch. 11 | Depends on time and interest at that point. |
 | Optional extensions and cloud capstone | Ch. 17 | Depends on what remains interesting after Ch. 16. |
+
+---
+
+## Postponed content
+
+Content moved from one chapter to a later one. An item is added here **and** to its destination chapter as soon as it is postponed. This table is read when a chapter's primer is written, and checked when a chapter closes. Status: open, or done.
+
+| Item | Postponed from | To | Why | Status |
+|---|---|---|---|---|
+| 3Blue1Brown, *Backpropagation, intuitively* (https://www.3blue1brown.com/lessons/backpropagation) and *Backpropagation calculus* (https://www.3blue1brown.com/lessons/backpropagation-calculus) | 0.2 | Ch. 2 | Explains how gradients are computed; Chapter 0 only needs the idea that training lowers the loss | open |
+| 3Blue1Brown, *Analyzing our neural network* (https://www.3blue1brown.com/lessons/neural-network-analysis), optional | 0.2 | Ch. 2 | Looks inside a trained network; more useful after training one | open |
+| 3Blue1Brown, *Transformers, the tech behind LLMs* (https://www.3blue1brown.com/lessons/gpt), *Attention in transformers* (https://www.3blue1brown.com/lessons/attention), *How might LLMs store facts* (https://www.3blue1brown.com/lessons/mlp) | 0.2 | Ch. 5 | Explains the inside of the Transformer, which Chapter 5 builds | open |
+| Karpathy, *Intro to Large Language Models*, 27:43–59:23: tools, future directions, security; optional (https://www.youtube.com/watch?v=zjkBMFhNj_g) | 0.6 | Ch. 12 | Not a stage of the pipeline; tool use is introduced in Chapter 12 | open |
+
+---
+
+## Changes to this roadmap
+
+Newest first. Every change to this file is listed here, with its reason.
+
+| Date | Change | Reason |
+|---|---|---|
+| 2026-12-29 | Section 2: chapters are divided into subchapters, with a naming rule for primers and notes | Chapters are too large for one session |
+| 2026-12-29 | Chapter 0: list of its seven subchapters | Same |
+| 2026-12-29 | Chapter 0: short explorations without code, instead of no exercises | Predicting and observing helps understanding, and needs no programming |
+| 2026-12-29 | Chapter 0: three sources and two tools added | The original sources say nothing or little about mid-training, inference efficiency and evaluation, which "Done when" requires |
+| 2026-12-29 | Six 3Blue1Brown lessons moved to Chapters 2 and 5; part of Karpathy's *Intro* talk moved to Chapter 12 | See "Postponed content" |
+| 2026-12-29 | New tables: "Postponed content" and "Changes to this roadmap" | So that nothing postponed or changed is forgotten |
