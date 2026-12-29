@@ -62,7 +62,7 @@ See section 4.
 
 - `notes/00-orientation/01-what-is-an-llm.md`: your explanation of the subject, in your own words, for someone who knows nothing about it. One page is enough. Include the exploration results.
 - `notes/glossary.md`: one entry for each term in section 2.
-- `notes/references.bib`: one entry for each source used. Details are in section 6 of [the chapter primer](ch00.md).
+- `notes/references.md`: one entry for each source used. Details are in section 6 of [the chapter primer](ch00.md).
 
 Write from memory first, then check against the sources.
 

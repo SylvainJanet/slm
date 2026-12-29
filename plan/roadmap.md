@@ -35,7 +35,7 @@ slm/
 │   ├── 01-math-toolbox/
 │   ├── ...                   # one folder per chapter, one file per subchapter
 │   ├── glossary.md           # running glossary: term, definition, chapter, source
-│   ├── references.bib        # single bibliography cited from every chapter
+│   ├── references.md         # single bibliography for every chapter
 │   └── figures/
 ├── exercises/                # (b) course material: small, self-contained, bare-bones
 │   ├── ch01-numpy-basics/
@@ -50,7 +50,7 @@ slm/
 
 **Conventions**
 
-- **Notes:** Markdown with LaTeX math (`$…$`, `$$…$$`), in English, citations as keys pointing to `notes/references.bib` (BibTeX format). Organized in chapters and subchapters, with explanations, quotations and citations. Excerpts from chats may be pasted in.
+- **Notes:** Markdown with LaTeX math (`$…$`, `$$…$$`), in English, each source linked directly where it is used, and listed once in `notes/references.md`, under a heading that other files can link to. Organized in chapters and subchapters, with explanations, quotations and citations. Excerpts from chats may be pasted in.
 - **Shared numbering:** `exercises/ch05-…` belongs to `notes/05-…`.
 - **Independence rule:** `exercises/` never imports code from `project/`, and `project/` never imports code from `exercises/`. When an exercise serves as a reference (the NumPy version of the Transformer, the model architecture built by hand in Chapter 5), its outputs are saved as data files and copied into `project/tests/`, where the project's own code must reproduce them.
 
@@ -64,7 +64,7 @@ slm/
 **Per-chapter workflow** (summary; who writes what, example prompts and session habits are in `plan/workflow.md`). The chapter is first divided into subchapters, in a chapter primer; steps 1 to 3 are then done for each subchapter.
 
 1. **Primer (written by Claude):** prerequisites, every new term with a definition, a reading list in order (what to read, what to skip), common mistakes to avoid, and the questions I should be able to answer at the end.
-2. **Study and notes (me):** read the sources, write the chapter in `notes/`, add new terms to the glossary and sources to `references.bib`.
+2. **Study and notes (me):** read the sources, write the chapter in `notes/`, add new terms to the glossary and sources to `references.md`.
 3. **Exercises:** small implementations isolating one concept.
 4. **Project milestone**, when the chapter has one.
 5. **Check:** the chapter's "done when" criteria before moving on.
@@ -843,6 +843,7 @@ Newest first. Every change to this file is listed here, with its reason.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-29 | `notes/references.bib` (BibTeX) replaced by `notes/references.md`; notes link directly to their sources instead of citing keys | Markdown cannot link to a BibTeX entry, and I read my notes directly in Markdown |
 | 2026-12-29 | Stanford CS336 (2026): all 18 recorded lectures have a chapter. The 11 that had none are added as "extra" to Chapters 4, 8, 10, 14, 15, 16 and 17 (≈15 h more) | Same as below; the extras are not needed for "Done when" |
 | 2026-12-29 | Every video is watched entirely: the rest of the Dubois lecture spread over Chapters 3, 4, 6, 10, 11, 12 and 14; videos and lessons of `plan/sources.md` no longer optional; seconds left out of Karpathy's *Intro* talk included | I want no gap, neither in the list of videos nor in their running time |
 | 2026-12-29 | Karpathy's *Zero to Hero* added to `plan/sources.md`; its lecture 6 (WaveNet) added to Chapter 3, optional | I want the whole course covered; this lecture was in no chapter |

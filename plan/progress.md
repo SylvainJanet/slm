@@ -2,15 +2,15 @@
 
 **Current:** Chapter 0 (Orientation), subchapter 0.1 (What is an LLM?).
 
-**Next step:** unit 0.1a, described in `plan/primers/ch00-1-what-is-an-llm.md`.
+**Next step:** unit 0.1b, described in `plan/primers/ch00-1-what-is-an-llm.md`.
 
 ## Units of the current chapter
 
 Details of each unit are in its subchapter's primer. When the chapter closes, this list is removed and only its row in the table below remains.
 
-### 0.1 What is an LLM? (≈3 h; spent: –)
+### 0.1 What is an LLM? (≈3 h; spent: 1 h 25)
 
-- [ ] 0.1a overview videos
+- [x] 0.1a overview videos
 - [ ] 0.1b tokens
 - [ ] 0.1c probabilities and generation
 - [ ] 0.1d explore
@@ -81,7 +81,7 @@ Hours are the ones I report. Estimates are the roadmap's, at about 10 h/week.
 
 | Chapter | Status | Estimate | Hours spent |
 |---|---|---|---|
-| 0. Orientation | in progress | ≈2 weeks | 0 |
+| 0. Orientation | in progress | ≈2 weeks | 1 h 30 |
 | 1. The mathematical and numerical toolbox | not started | ≈3–4 weeks | 0 |
 | 2. Machine learning and neural networks | not started | ≈4 weeks | 0 |
 | 3. Automatic differentiation and first language models | not started | ≈4 weeks | 0 |
@@ -106,5 +106,6 @@ Newest first.
 
 | Date | Done | Hours |
 |---|---|---|
+| 2026-12-29 | Unit 0.1a: overview videos, answers to questions 1 to 3, reviewed. At my request, Claude rewrote these answers and the 0.1a notes, and wrote the 10 glossary entries of 0.1 and the first 4 bibliography entries | 1 h 30 (0.1: 1 h, then 25 min of review; chapter overview: 5 min) |
 | 2026-12-29 | Chapter 0 divided into subchapters; roadmap, workflow and `CLAUDE.md` updated accordingly; primers for Chapter 0 and 0.1 written | not reported |
 | 2026-12-29 | Repository setup: folders, Python environment, test configuration | not reported |
