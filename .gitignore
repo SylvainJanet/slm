@@ -1,0 +1,48 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# --- Datasets, token files, checkpoints: never committed ---
+# Anchored with a leading slash on purpose: a bare "data/" would also hide
+# the source package project/src/slm/data/ (Chapters 7 and 11).
+/data/
+/project/data/
+/exercises/*/data/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.gguf
+*.bin
+*.npy
+*.npz
+*.parquet
+*.arrow
+*.jsonl.gz
+*.jsonl.zst
+
+# Exception: small reference outputs that the project's tests must reproduce
+!/project/tests/**/*.npy
+!/project/tests/**/*.npz
+
+# --- Experiment-tracking output (settings, results and samples ARE committed) ---
+/project/experiments/**/runs/
+/project/experiments/**/wandb/
+/project/experiments/**/mlruns/
+
+# --- Secrets and local settings ---
+.env
+.claude/settings.local.json
+.claude/worktrees/
+
+# --- Editors and OS ---
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

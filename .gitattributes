@@ -1,0 +1,8 @@
+# Same line endings (LF) everywhere, so text files have identical bytes on
+# Windows and Linux. This matters for tokenizer test files.
+* text=auto eol=lf
+
+*.npy binary
+*.npz binary
+*.png binary
+*.pdf binary

@@ -1,0 +1,25 @@
+[project]
+name = "slm"
+version = "0.1.0"
+description = "A small language model built from scratch, to understand how LLMs are made"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+# Chapters 1 to 5 use NumPy only. PyTorch is added in Chapter 6.
+dependencies = [
+    "jupyterlab",
+    "matplotlib",
+    "numpy",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+# The repository is a workspace of notes, exercises and code, not an
+# installable library: uv only manages the environment.
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["exercises", "project/tests"]
+# Lets project/tests import the project code as `slm`.
+pythonpath = ["project/src"]
