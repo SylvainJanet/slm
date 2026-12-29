@@ -127,7 +127,7 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - 3Blue1Brown, three lessons of the *Neural networks* series (visual intuition): *Large Language Models explained briefly*: https://www.3blue1brown.com/lessons/mini-llm; *But what is a Neural Network?*: https://www.3blue1brown.com/lessons/neural-networks; *Gradient descent, how neural networks learn*: https://www.3blue1brown.com/lessons/gradient-descent. The other lessons are postponed to Chapters 2 and 5.
 - Andrej Karpathy, *Introducing nanochat* (for mid-training): https://github.com/karpathy/nanochat/discussions/1
 - Hugging Face, *LLM Course*, section on text generation inference (for inference efficiency): https://huggingface.co/learn/llm-course/en/chapter1/8
-- Yann Dubois, *Building Large Language Models* (Stanford CS229 guest lecture, 2024; only the part on evaluation): https://www.youtube.com/watch?v=9vM4p9NN0Ts
+- Yann Dubois, *Building Large Language Models* (Stanford CS229 guest lecture, 2024), 19:06–28:33 (evaluation; the rest is spread over Chapters 3, 4, 6, 10, 11, 12 and 14, see `plan/sources.md`): https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=1146s
 - Tools for the explorations: Tiktokenizer (shows how a text is cut into tokens): https://tiktokenizer.vercel.app/; Transformer Explainer (runs the small GPT-2 model in the browser): https://poloclub.github.io/transformer-explainer/
 
 **Subchapters** (details in `plan/primers/ch00.md`)
@@ -173,6 +173,7 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - David MacKay, *Information Theory, Inference, and Learning Algorithms*, ch. 2 and 4 (free): http://www.inference.phy.cam.ac.uk/mackay/itila/
 - Terence Parr & Jeremy Howard, *The Matrix Calculus You Need for Deep Learning*: https://arxiv.org/abs/1802.01528
 - David Goldberg, *What Every Computer Scientist Should Know About Floating-Point Arithmetic*: https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html
+- 3Blue1Brown, *Compression & Intelligence*, parts 1 and 2 (visual introductions to entropy and cross-entropy): *How to invent entropy*: https://www.3blue1brown.com/lessons/entropy; *Cross-entropy: Compression ratios as loss functions*: https://www.3blue1brown.com/lessons/cross-entropy
 - NumPy, *Absolute beginner's guide*: https://numpy.org/doc/stable/user/absolute_beginners.html
 
 **Exercises:** NumPy basics (shapes, broadcasting, `einsum`); entropy and cross-entropy computed on small examples; stable softmax and log-softmax; numerical gradient checker (centered differences in double precision).
@@ -205,7 +206,7 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - Simon Prince, *Understanding Deep Learning* (2023), ch. 2–9 and 11 — **main textbook**, precise and mathematical without assuming ML background: https://udlbook.github.io/udlbook/
 - Christopher Bishop & Hugh Bishop, *Deep Learning: Foundations and Concepts* (2024), alternative textbook: https://www.bishopbook.com/
 - Goodfellow et al., *Deep Learning*, ch. 5–8, reference: https://www.deeplearningbook.org/
-- 3Blue1Brown, *Backpropagation, intuitively*: https://www.3blue1brown.com/lessons/backpropagation and *Backpropagation calculus*: https://www.3blue1brown.com/lessons/backpropagation-calculus; optional: *Analyzing our neural network* (text): https://www.3blue1brown.com/lessons/neural-network-analysis (all postponed from Ch. 0)
+- 3Blue1Brown, *Backpropagation, intuitively*: https://www.3blue1brown.com/lessons/backpropagation and *Backpropagation calculus*: https://www.3blue1brown.com/lessons/backpropagation-calculus; *Analyzing our neural network* (text): https://www.3blue1brown.com/lessons/neural-network-analysis (all postponed from Ch. 0)
 - Optional original papers: Kingma & Ba 2014, *Adam*: https://arxiv.org/abs/1412.6980; Loshchilov & Hutter 2017, *Decoupled Weight Decay (AdamW)*: https://arxiv.org/abs/1711.05101; Glorot & Bengio 2010, initialization: https://proceedings.mlr.press/v9/glorot10a.html; He et al. 2015, Kaiming initialization: https://arxiv.org/abs/1502.01852; He et al. 2015, residual networks: https://arxiv.org/abs/1512.03385; Ba et al. 2016, layer normalization: https://arxiv.org/abs/1607.06450
 
 **Exercises (NumPy):** linear regression by gradient descent; logistic / softmax classification; a small MLP with hand-written backpropagation on a 2-D toy dataset (e.g. intertwined spirals), visualizing the decision boundary (the frontier where the predicted class changes); experiments showing overfitting, the effect of the learning rate, of initialization, and of Adam vs plain gradient descent.
@@ -232,9 +233,11 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - *Practice:* the **"overfit one batch" test** (a correct model must be able to memorize a tiny dataset), as a debugging tool.
 
 **Sources**
-- Andrej Karpathy, *Neural Networks: Zero to Hero*, lectures 1–5 (micrograd, makemore, including "Becoming a Backprop Ninja": backpropagation by hand through the MLP language model): https://karpathy.ai/zero-to-hero.html
+- Andrej Karpathy, *Neural Networks: Zero to Hero*, lectures 1–5 (micrograd, makemore, including "Becoming a Backprop Ninja": backpropagation by hand through the MLP language model), and lecture 6, *Building a WaveNet* (a deeper, tree-like version of the MLP): https://karpathy.ai/zero-to-hero.html
+- Yann Dubois, *Building Large Language Models*, 0:00–10:38 (what a language model is, and its training loss): https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=0s
 - Bengio et al. 2003, *A Neural Probabilistic Language Model*: https://www.jmlr.org/papers/volume3/bengio03a/bengio03a.pdf
 - Jurafsky & Martin, *Speech and Language Processing* (3rd ed. draft), chapters on n-gram language models and neural networks: https://web.stanford.edu/~jurafsky/slp3/
+- 3Blue1Brown, *This algorithm changed how I think about compression* (*Compression & Intelligence*, part 3: a language model's predictions used to compress text): https://www.3blue1brown.com/lessons/arithmetic-codes
 - Baydin et al. 2018, *Automatic Differentiation in Machine Learning: a Survey* (theory, optional): https://arxiv.org/abs/1502.05767
 
 **Exercises (NumPy):** a scalar automatic-differentiation engine (micrograd style); a tensor version (matrix product, broadcasting-aware addition, activations, log-softmax, indexing, sums); a counting bigram model (predict a character from the previous one); a neural bigram model; an MLP language model on a list of names and on TinyShakespeare (a small text file of Shakespeare's plays).
@@ -259,8 +262,10 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 
 **Sources**
 - Andrej Karpathy, *Let's build the GPT Tokenizer* (video): https://www.youtube.com/watch?v=zduSFxRajkE
+- Yann Dubois, *Building Large Language Models*, 10:38–19:06 (tokenizers): https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=638s
 - Sennrich, Haddow & Birch 2016, *Neural Machine Translation of Rare Words with Subword Units* (BPE for language): https://arxiv.org/abs/1508.07909
 - Radford et al. 2019, *Language Models are Unsupervised Multitask Learners* (GPT-2; byte-level BPE): https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf
+- Extra: Stanford CS336 (2026), lecture 1, *Overview, tokenization*: https://www.youtube.com/watch?v=JuoVZkPBiKk
 - Stanford CS336, Assignment 1 handout (BPE section, rigorous specification): https://cs336.stanford.edu/
 - tiktoken: https://github.com/openai/tiktoken; Hypothesis (property-based testing in Python): https://hypothesis.readthedocs.io/
 
@@ -299,7 +304,7 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - Radford et al. 2018, *Improving Language Understanding by Generative Pre-Training* (GPT-1): https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf
 - Optional, for the residual-stream view: Elhage et al. 2021, *A Mathematical Framework for Transformer Circuits*: https://transformer-circuits.pub/2021/framework/index.html
 - Andrej Karpathy, *microgpt* (a complete tiny GPT in 200 lines of pure Python; read after building my own version): https://karpathy.github.io/2026/02/12/microgpt/
-- 3Blue1Brown, visual introductions (postponed from Ch. 0): *Transformers, the tech behind LLMs*: https://www.3blue1brown.com/lessons/gpt; *Attention in transformers, step-by-step*: https://www.3blue1brown.com/lessons/attention; *How might LLMs store facts*: https://www.3blue1brown.com/lessons/mlp
+- 3Blue1Brown, visual introductions (postponed from Ch. 0): *Transformers, the tech behind LLMs*: https://www.3blue1brown.com/lessons/gpt; *Attention in transformers, step-by-step*: https://www.3blue1brown.com/lessons/attention; *How might LLMs store facts*: https://www.3blue1brown.com/lessons/mlp; *Visualizing transformers and attention* (talk): https://www.3blue1brown.com/lessons/transformers-talk
 - CuPy overview (for the optional GPU exercise): https://docs.cupy.dev/en/stable/overview.html
 
 **Exercises (NumPy):** each component separately (attention, causal mask, multi-head, layer norm, MLP block), each with its hand-written backward pass and gradient check; then a small GPT trained character by character on TinyShakespeare (2–4 layers, vectors of size 64–128, context of 64–128 characters, under a million parameters). *Optional:* the same code run on the GPU with CuPy (a NumPy look-alike for NVIDIA GPUs), measuring the speedup.
@@ -335,7 +340,8 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - Micikevicius et al. 2017, *Mixed Precision Training*: https://arxiv.org/abs/1710.03740
 - Dao et al. 2022, *FlashAttention* (concept; implementation is Chapter 17): https://arxiv.org/abs/2205.14135
 - NVIDIA, *Ampere GA102 GPU Architecture* whitepaper (my card's architecture): https://www.nvidia.com/content/PDF/nvidia-ampere-ga-102-gpu-architecture-whitepaper-v2.1.pdf
-- Stanford CS336 lectures on resource accounting and GPUs: https://cs336.stanford.edu/
+- Yann Dubois, *Building Large Language Models*, 1:36:56–1:44:31 (making computation on GPUs faster; topics not covered): https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=5816s
+- Stanford CS336 (2026), lecture 2, *PyTorch (einops), resource accounting*: https://www.youtube.com/watch?v=kuYAsz7zspQ; lecture 5, *GPUs, TPUs*: https://www.youtube.com/watch?v=izZba4UA7iY
 
 **Exercises:** PyTorch basics; speed of a matrix product on CPU vs GPU and across number formats; memory-use measurements.
 
@@ -382,6 +388,7 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - Hugging Face, *LLM Evaluation Guidebook*: https://github.com/huggingface/evaluation-guidebook
 - Hugging Face, *The Smol Training Playbook* (2025), evaluation sections: https://huggingfacetb-smol-training-playbook.hf.space/
 - Benchmark papers: HellaSwag https://arxiv.org/abs/1905.07830; ARC https://arxiv.org/abs/1803.05457; PIQA https://arxiv.org/abs/1911.11641; MMLU https://arxiv.org/abs/2009.03300; GSM8K https://arxiv.org/abs/2110.14168
+- Extra: Stanford CS336 (2026), lecture 12, *Evaluation*: https://www.youtube.com/watch?v=JpAxdTWQJxM
 - EleutherAI, *lm-evaluation-harness* (reference tool): https://github.com/EleutherAI/lm-evaluation-harness
 
 **Exercises:** score a handful of HellaSwag questions by hand with the GPT-2 weights loaded in Chapter 6.
@@ -445,7 +452,10 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - Allal et al. 2025, *SmolLM2* (a small model trained far past the Chinchilla amount): https://arxiv.org/abs/2502.02737
 - Yang et al. 2022, *Tensor Programs V* (μP): https://arxiv.org/abs/2203.03466
 - Hugging Face, *The Smol Training Playbook* (2025), architecture and ablation sections: https://huggingfacetb-smol-training-playbook.hf.space/
-- Stanford CS336, scaling lectures and Assignment 3: https://cs336.stanford.edu/
+- Yann Dubois, *Building Large Language Models*, 40:36–59:31 (scaling laws, and the cost of training a large model): https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=2436s
+- Stanford CS336 (2026), lecture 9, *Scaling laws (first lecture)*: https://www.youtube.com/watch?v=Q15rhEWZPQ4; lecture 11, *Scaling laws (second lecture)*: https://www.youtube.com/watch?v=vTfEyOyzV9E
+- Stanford CS336, Assignment 3: https://cs336.stanford.edu/
+- Extra: Stanford CS336 (2026), lecture 3, *Architectures, hyperparameters*: https://www.youtube.com/watch?v=lVynu4bo1rY
 
 **Exercises:** RoPE, RMSNorm, SwiGLU and grouped-query attention, each implemented and tested in isolation (including checking RoPE's relative-position property numerically). *Optional:* load the published weights of SmolLM2-135M (a Llama-style model) into my own code and match the outputs of the `transformers` library, the same test as GPT-2 in Ch. 6.
 
@@ -473,7 +483,9 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - Li et al. 2024, *DataComp-LM (DCLM)*: https://arxiv.org/abs/2406.11794
 - Broder 1997, *On the Resemblance and Containment of Documents* (MinHash): https://www.cs.princeton.edu/courses/archive/spring13/cos598C/broder97resemblance.pdf
 - Leskovec, Rajaraman & Ullman, *Mining of Massive Datasets*, ch. 3 (MinHash and LSH, free): http://www.mmds.org/
-- Stanford CS336, data lectures and Assignment 4: https://cs336.stanford.edu/
+- Yann Dubois, *Building Large Language Models*, 28:33–40:36 (data collection and cleaning): https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=1713s
+- Stanford CS336 (2026), lecture 13, *Data: sources, datasets*: https://www.youtube.com/watch?v=-qm0ln33G24; lecture 14, *Data: filtering, deduplication, mixing, synthetic data*: https://www.youtube.com/watch?v=5sxHosTLPF8
+- Stanford CS336, Assignment 4: https://cs336.stanford.edu/
 - Common Crawl: https://commoncrawl.org/
 - Gunasekar et al. 2023, *Textbooks Are All You Need* (synthetic data): https://arxiv.org/abs/2306.11644
 
@@ -504,7 +516,8 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - Lambert et al. 2024, *Tülu 3*: https://arxiv.org/abs/2411.15124
 - Hu et al. 2021, *LoRA*: https://arxiv.org/abs/2106.09685
 - Schick et al. 2023, *Toolformer* (tool use, overview): https://arxiv.org/abs/2302.04761
-- Optional: Andrej Karpathy, *Intro to Large Language Models*, 27:43–59:23 (overview of tool use, future directions and security; postponed from Ch. 0): https://www.youtube.com/watch?v=zjkBMFhNj_g
+- Andrej Karpathy, *Intro to Large Language Models*, 27:43–59:48 (overview of tool use, future directions and security; postponed from Ch. 0): https://www.youtube.com/watch?v=zjkBMFhNj_g
+- Yann Dubois, *Building Large Language Models*, 59:31–1:09:54 (SFT): https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=3571s
 - Dataset: https://huggingface.co/datasets/HuggingFaceTB/smol-smoltalk
 
 **Exercises:** chat template and loss masking on a few hand-written conversations; LoRA on a tiny model.
@@ -563,6 +576,8 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - Gao et al. 2022, *Scaling Laws for Reward Model Overoptimization*: https://arxiv.org/abs/2210.10760
 - Bai et al. 2022, *Constitutional AI: Harmlessness from AI Feedback*: https://arxiv.org/abs/2212.08073
 - Nathan Lambert, *RLHF Book*: https://rlhfbook.com/
+- Yann Dubois, *Building Large Language Models*, 1:09:54–1:36:56 (RLHF, DPO, and evaluation after post-training): https://www.youtube.com/watch?v=9vM4p9NN0Ts&t=4194s
+- Extra: Stanford CS336 (2026), lecture 15, *Mid- and post-training: SFT, RLHF*: https://www.youtube.com/watch?v=2oH6PWPrYFo
 - Dataset: UltraFeedback, https://arxiv.org/abs/2310.01377 (binarized version: https://huggingface.co/datasets/HuggingFaceH4/ultrafeedback_binarized)
 
 **Exercises:** Bradley–Terry fitted on toy preferences; DPO on a toy problem; derivation of DPO in my notes.
@@ -594,6 +609,7 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - Yu et al. 2025, *DAPO*: https://arxiv.org/abs/2503.14476
 - Liu et al. 2025, *Understanding R1-Zero-Like Training*: https://arxiv.org/abs/2503.20783
 - Yue et al. 2025, *Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?*: https://arxiv.org/abs/2504.13837
+- Extra: Stanford CS336 (2026), lecture 16, *Post-training: RLVR*: https://www.youtube.com/watch?v=dIFAi87Ws4E
 - Sebastian Raschka, *Build a Reasoning Model (From Scratch)* (2026): https://sebastianraschka.com/reasoning-from-scratch/
 
 **Exercises:** GRPO on a toy task with a tiny model; pass@k measurement code.
@@ -633,7 +649,8 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - Shazeer et al. 2017, *Outrageously Large Neural Networks* (MoE): https://arxiv.org/abs/1701.06538; Fedus et al. 2021, *Switch Transformers*: https://arxiv.org/abs/2101.03961; DeepSeek-V2 https://arxiv.org/abs/2405.04434 and V3 https://arxiv.org/abs/2412.19437 reports
 - Peng et al. 2023, *YaRN*: https://arxiv.org/abs/2309.00071
 - Kwon et al. 2023, *vLLM / PagedAttention*: https://arxiv.org/abs/2309.06180; llama.cpp: https://github.com/ggml-org/llama.cpp
-- Stanford CS336, inference lecture: https://cs336.stanford.edu/
+- Stanford CS336 (2026), lecture 10, *Inference*: https://www.youtube.com/watch?v=EfM546A79aM
+- Extra: Stanford CS336 (2026), lecture 4, *Attention alternatives and mixture of experts*: https://www.youtube.com/watch?v=cKSwj_qZ8Jg; guest lecture by Dan Fu, *serving models (inference)*: https://www.youtube.com/watch?v=9EEm4iMAF5s
 
 **Project milestone:** an inference engine for my model: sampling methods, KV cache, 8-bit and 4-bit quantization, speculative decoding (a 10–30M draft model for the 124M model), and separately a distilled 30M student, a small MoE variant, and a context extension from 1024 to 4096 tokens.
 
@@ -643,9 +660,10 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 
 ### Chapter 17 — Optional extensions
 
-- **GPU programming:** writing a fused softmax and a FlashAttention forward pass in Triton (a language for GPU kernels), to see why computing attention block by block ("tiling") gives exactly the same result. Sources: Dao 2023, *FlashAttention-2* https://arxiv.org/abs/2307.08691; Triton tutorials https://triton-lang.org/main/getting-started/tutorials/index.html; Stanford CS336 Assignment 2.
-- **Training on many GPUs:** data parallelism (each GPU processes different data), sharded optimizer states (ZeRO/FSDP: splitting optimizer memory across GPUs), tensor and pipeline parallelism (splitting each layer, or the sequence of layers, across GPUs) — concepts and accounting. Source: Hugging Face, *The Ultra-Scale Playbook*: https://huggingface.co/spaces/nanotron/ultrascale-playbook
+- **GPU programming:** writing a fused softmax and a FlashAttention forward pass in Triton (a language for GPU kernels), to see why computing attention block by block ("tiling") gives exactly the same result. Sources: Dao 2023, *FlashAttention-2* https://arxiv.org/abs/2307.08691; Triton tutorials https://triton-lang.org/main/getting-started/tutorials/index.html; Stanford CS336 Assignment 2 and lecture 6 (extra), *Kernels, Triton, XLA*: https://www.youtube.com/watch?v=xnDHaNUvHBg
+- **Training on many GPUs:** data parallelism (each GPU processes different data), sharded optimizer states (ZeRO/FSDP: splitting optimizer memory across GPUs), tensor and pipeline parallelism (splitting each layer, or the sequence of layers, across GPUs) — concepts and accounting. Source: Hugging Face, *The Ultra-Scale Playbook*: https://huggingface.co/spaces/nanotron/ultrascale-playbook; Stanford CS336 (2026), lectures 7 and 8 (extra), *Parallelism*: https://www.youtube.com/watch?v=SzpOcwdIL0Y and https://www.youtube.com/watch?v=6-cXp-aOmdg
 - **Interpretability:** looking inside small models; induction heads (attention patterns that find an earlier occurrence of the current token and copy what followed it). Sources: Elhage et al. 2021 (above); Olsson et al. 2022, *In-context Learning and Induction Heads*: https://transformer-circuits.pub/2022/in-context-learning-and-induction-heads/index.html
+- **Image and video generation** (outside language models): how diffusion models turn text into images. Source: 3Blue1Brown, *But how do AI images and videos actually work?* (guest video by Welch Labs): https://www.3blue1brown.com/lessons/diffusion-models; Stanford CS336 (2026), lecture 17 (extra), *Alignment, multimodality* (models handling images as well as text): https://www.youtube.com/watch?v=26FtD08ZpOU
 - **Capstone:** one rented run of Karpathy's nanochat (the closest public equivalent to this whole project), compared with my pipeline: https://github.com/karpathy/nanochat
 
 ---
@@ -756,6 +774,8 @@ Every mechanism of the modern pipeline has a public version I can implement and 
 
 ## Appendix D — General references
 
+Sources to be covered completely, item by item with their chapters, are in `plan/sources.md`.
+
 **Courses and videos**
 - Andrej Karpathy, *Neural Networks: Zero to Hero*: https://karpathy.ai/zero-to-hero.html
 - Stanford CS336, *Language Modeling from Scratch* (most rigorous public curriculum; assignment handouts used as specifications): https://cs336.stanford.edu/
@@ -810,9 +830,10 @@ Content moved from one chapter to a later one. An item is added here **and** to 
 | Item | Postponed from | To | Why | Status |
 |---|---|---|---|---|
 | 3Blue1Brown, *Backpropagation, intuitively* (https://www.3blue1brown.com/lessons/backpropagation) and *Backpropagation calculus* (https://www.3blue1brown.com/lessons/backpropagation-calculus) | 0.2 | Ch. 2 | Explains how gradients are computed; Chapter 0 only needs the idea that training lowers the loss | open |
-| 3Blue1Brown, *Analyzing our neural network* (https://www.3blue1brown.com/lessons/neural-network-analysis), optional | 0.2 | Ch. 2 | Looks inside a trained network; more useful after training one | open |
+| 3Blue1Brown, *Analyzing our neural network* (https://www.3blue1brown.com/lessons/neural-network-analysis) | 0.2 | Ch. 2 | Looks inside a trained network; more useful after training one | open |
 | 3Blue1Brown, *Transformers, the tech behind LLMs* (https://www.3blue1brown.com/lessons/gpt), *Attention in transformers* (https://www.3blue1brown.com/lessons/attention), *How might LLMs store facts* (https://www.3blue1brown.com/lessons/mlp) | 0.2 | Ch. 5 | Explains the inside of the Transformer, which Chapter 5 builds | open |
-| Karpathy, *Intro to Large Language Models*, 27:43–59:23: tools, future directions, security; optional (https://www.youtube.com/watch?v=zjkBMFhNj_g) | 0.6 | Ch. 12 | Not a stage of the pipeline; tool use is introduced in Chapter 12 | open |
+| Karpathy, *Intro to Large Language Models*, 27:43–59:48: tools, future directions, security (https://www.youtube.com/watch?v=zjkBMFhNj_g) | 0.6 | Ch. 12 | Not a stage of the pipeline; tool use is introduced in Chapter 12 | open |
+| Dubois, *Building Large Language Models*, everything except 19:06–28:33 (https://www.youtube.com/watch?v=9vM4p9NN0Ts); time ranges in `plan/sources.md` | 0.6 | Ch. 3, 4, 6, 10, 11, 12, 14 | Each part assumes knowledge from its chapter | open |
 
 ---
 
@@ -822,6 +843,10 @@ Newest first. Every change to this file is listed here, with its reason.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-29 | Stanford CS336 (2026): all 18 recorded lectures have a chapter. The 11 that had none are added as "extra" to Chapters 4, 8, 10, 14, 15, 16 and 17 (≈15 h more) | Same as below; the extras are not needed for "Done when" |
+| 2026-12-29 | Every video is watched entirely: the rest of the Dubois lecture spread over Chapters 3, 4, 6, 10, 11, 12 and 14; videos and lessons of `plan/sources.md` no longer optional; seconds left out of Karpathy's *Intro* talk included | I want no gap, neither in the list of videos nor in their running time |
+| 2026-12-29 | Karpathy's *Zero to Hero* added to `plan/sources.md`; its lecture 6 (WaveNet) added to Chapter 3, optional | I want the whole course covered; this lecture was in no chapter |
+| 2026-12-29 | New file `plan/sources.md`; five 3Blue1Brown lessons added to Chapters 1 (two), 3, 5 and 17 | I want every lesson of the series on neural networks and LLMs covered; these five were in no chapter |
 | 2026-12-29 | Section 2: chapters are divided into subchapters, with a naming rule for primers and notes | Chapters are too large for one session |
 | 2026-12-29 | Chapter 0: list of its seven subchapters | Same |
 | 2026-12-29 | Chapter 0: short explorations without code, instead of no exercises | Predicting and observing helps understanding, and needs no programming |

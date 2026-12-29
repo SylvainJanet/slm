@@ -11,6 +11,7 @@ learning project: my understanding matters more than finishing quickly.
   prompts. Read it when starting a chapter or a subchapter.
 - `plan/progress.md`: current subchapter, units done, parked questions, hours
   spent. Read it at the start of every session.
+- `plan/sources.md`: series I want covered completely, each item with its chapter.
 - `plan/primers/chNN.md`: one primer per chapter, and
   `plan/primers/chNN-M-name.md`: one per subchapter, written by you.
 - `notes/`: my textbook, written by me.
@@ -48,7 +49,8 @@ A subchapter that needs more depth is divided further (0.3.1, 0.3.2, ...).
 Starting a chapter:
 
 1. Read the roadmap's "Postponed content" and "Deferred decisions" tables, and
-   "Parked questions" in `progress.md`, for anything left to this chapter.
+   "Parked questions" in `progress.md`, for anything left to this chapter, and
+   its items in `sources.md`.
 2. Agree with me on the subchapters and units.
 3. Write the chapter primer: overview, subchapters, reading list, coverage of
    every concept in the roadmap's chapter, common mistakes, final check, and any
@@ -67,8 +69,8 @@ For each subchapter:
 The project milestone, if the chapter has one, gets its own subchapter.
 
 Closing a chapter: check every "Done when" criterion, with evidence (test output,
-plots, or my own explanation). Do not start the next chapter until they are all
-met.
+plots, or my own explanation), and the chapter's items in `sources.md`. Do not
+start the next chapter until they are all met.
 
 Work on the current subchapter only.
 

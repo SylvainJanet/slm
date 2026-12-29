@@ -30,6 +30,7 @@ slm/
 ├── plan/
 │   ├── roadmap.md        # what to learn and build
 │   ├── workflow.md       # this file
+│   ├── sources.md        # series to cover completely, each item with its chapter
 │   ├── progress.md       # current subchapter, units done, what is next, parked questions, hours spent
 │   └── primers/          # ch00.md for a chapter, ch00-1-what-is-an-llm.md for a subchapter
 ├── notes/
@@ -57,7 +58,7 @@ The copies in git are the main ones. A Claude Code session started in a terminal
 
 Example prompt: "Let's start Chapter 1. Divide it into subchapters."
 
-1. Claude reads the chapter in the roadmap, and what earlier chapters left for it: the "Postponed content" and "Deferred decisions" tables of the roadmap, and "Parked questions" in `progress.md`.
+1. Claude reads the chapter in the roadmap, and what earlier chapters left for it: the "Postponed content" and "Deferred decisions" tables of the roadmap, "Parked questions" in `progress.md`, and the chapter's items in `sources.md`.
 2. Claude proposes the subchapters and their units. We agree on them.
 3. Claude writes the chapter primer: overview, subchapters in order, reading list, table showing that every concept of the roadmap is covered, common mistakes, final check. It also covers any decision the roadmap defers to this chapter.
 4. Claude adds the units to `progress.md`, lists the subchapters in the roadmap, and creates the notes files with only their titles.
@@ -84,7 +85,7 @@ From Chapter 4, when the chapter has one. It gets its own subchapter. Agree on t
 
 1. Check every "Done when" criterion with evidence: test output, plots, or my own explanation. "Check each 'Done when' criterion and show me the evidence."
 2. Check that every concept in the chapter primer's coverage table was covered.
-3. Check that the chapter's items in "Postponed content" are done, or postponed again.
+3. Check that the chapter's items in "Postponed content" and in `sources.md` are done, or moved again.
 4. Check that I have what the next chapter needs (knowledge and tools).
 5. Compare the hours spent with the estimate, and revise the next estimates if needed.
 6. In `progress.md`, remove the chapter's list of units and keep its row in the table.
@@ -113,6 +114,7 @@ If the roadmap turns out to be wrong, outdated, too basic or too detailed, Claud
 |---|---|
 | How we work | This file, and `CLAUDE.md` if Claude must follow it in every session |
 | What to learn or build; sources | `roadmap.md`, once I agree |
+| Series or course to cover completely | `sources.md`, every item with its chapter, and the "Sources" of those chapters in `roadmap.md` |
 | Content moved to a later chapter | `roadmap.md`, at once, in two places: the "Postponed content" table and the sources or concepts of the destination chapter |
 | Decision that needs later knowledge | `roadmap.md`, "Deferred decisions" |
 | Details of a chapter or subchapter | Its primer |

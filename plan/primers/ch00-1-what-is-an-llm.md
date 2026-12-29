@@ -34,7 +34,7 @@ A language model is a function. Its input is the beginning of a text, cut into p
 ### 0.1a: overview videos (≈30 min)
 
 1. 3Blue1Brown, [*Large Language Models explained briefly*](https://www.3blue1brown.com/lessons/mini-llm) (8 min). Watch it all once. It also shows training, RLHF, GPUs and attention: let these pass, they come back later.
-2. Karpathy, [*Intro to Large Language Models*, 0:20–4:17](https://www.youtube.com/watch?v=zjkBMFhNj_g&t=20s). It shows that a model is concretely two files.
+2. Karpathy, [*Intro to Large Language Models*, 0:00–4:17](https://www.youtube.com/watch?v=zjkBMFhNj_g). It shows that a model is concretely two files. Stop there: the rest of the talk comes in 0.3, 0.4, 0.6 and Chapter 12 (time ranges in [`plan/sources.md`](../sources.md)).
 
 **Result:** answers to questions 1 to 3 (section 6), one or two sentences each.
 
