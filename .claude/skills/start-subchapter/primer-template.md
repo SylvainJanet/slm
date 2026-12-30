@@ -82,7 +82,7 @@ Your notes are reviewed, then you answer questions without notes. Report your ho
 - **Goal:** <the one concept it isolates>
 - **You write:** <functions, with inputs and outputs>
 - **Tests:** <what they will check, including edge cases>
-- **Folder:** `exercises/ch<NN>-<name>/`, created when you reach the unit
+- **Folder:** `exercises/ch<NN>-<name>/`, created by `/start-exercise <unit> <short name>` when you reach it
 
 ---
 
@@ -130,6 +130,7 @@ Your notes are reviewed, then you answer questions without notes. Report your ho
   - *Understanding*: broad, answered in a few sentences or a short argument. At least one in the subchapter prepares what comes next.
   - Together, the practice questions of a unit should be enough preparation for its understanding questions.
 - **Exercises:** a unit can contain several, and a long one can span several units. Each has its own block in section 4, with a distinct short name, which is how the user designates it. The unit lists them in the order to do them, and its **Result** covers all of them. For an exercise over several units, say which functions belong to which.
+- **Questions added later** (see "Extra practice" in `plan/workflow.md`) take the next free number and are marked "(extra)", so a unit's numbers may not follow each other.
 - **Never give an answer away,** neither in "Common mistakes" nor in the exploration's text. If the idea in one paragraph answers a question directly, change the question so that it asks for more.
 - **Definitions** are rough but not false. If a simplification hides something, say what, and name the chapter that corrects it.
 - **Explorations** need no code and come with a prediction. Include at least one case where a natural guess is likely to be wrong.

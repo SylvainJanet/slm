@@ -108,6 +108,7 @@ Newest first.
 
 | Date | Done | Hours |
 |---|---|---|
+| 2026-12-30 | Skill `/start-exercise` written. Rules added: specific and broad questions, extra practice, a closing subchapter for every chapter | not reported |
 | 2026-12-30 | Skill `/start-subchapter` written; workflow and `CLAUDE.md` updated accordingly | not reported |
 | 2026-12-30 | Skill `/start-chapter` written and its safeguards tested; workflow, `CLAUDE.md` and the Chapter 0 primer ("Still open") updated accordingly | not reported |
 | 2026-12-30 | Unit 0.1b: tokens, answers to questions 4 and 5, reviewed. At my request, Claude wrote the summary of the video, the final answers, 4 glossary entries and 1 reference | 20 min |

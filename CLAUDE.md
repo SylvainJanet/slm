@@ -68,8 +68,14 @@ For each subchapter (`/start-subchapter N.M` does step 1, detailed in
    for understanding). Then the skeleton of my notes.
 2. I study.
 3. Explorations without code (predict, then observe) or exercises, one at a time.
+   A unit can contain several exercises. `/start-exercise N.Mx [description]`
+   creates one when I reach its unit.
 4. I write my notes.
 5. Check: review my notes, quiz me without notes, update `progress.md`.
+
+When I ask for more practice, or when a clarification shows a gap and I agree,
+add questions or exercises as described in "Extra practice" in
+`plan/workflow.md`: marked "extra", nothing renumbered.
 
 The project milestone, if the chapter has one, gets its own subchapter.
 

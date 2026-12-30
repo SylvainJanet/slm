@@ -83,7 +83,7 @@ Give your recommendation and the reason. Do not ask the user to choose between t
 **6. `plan/roadmap.md`,** only for changes agreed in step 4, each with its line in "Changes to this roadmap". Content moved to another chapter goes at once in "Postponed content" and in the destination chapter.
 
 **Not now:**
-- **Exercises:** the primer specifies them. Their folder (README, tests, empty functions) is created when the user reaches the unit, one exercise at a time.
+- **Exercises:** the primer specifies them. Their folder (README, tests, empty functions) is created by `/start-exercise` when the user reaches the unit, one exercise at a time.
 - **Project milestone:** the primer states what must be built and how it will be judged. Its design is agreed in plan mode, in its own unit, before any code.
 
 Conversations are not kept: anything agreed in this one must be in these files, and no file may refer to the conversation.

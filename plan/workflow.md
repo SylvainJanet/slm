@@ -27,7 +27,7 @@ How I use Claude Code to go through `plan/roadmap.md`, one subchapter at a time.
 ```
 slm/
 ├── CLAUDE.md             # instructions Claude Code loads at the start of every session
-├── .claude/skills/       # commands for Claude Code: /start-chapter, /start-subchapter
+├── .claude/skills/       # commands for Claude Code: /start-chapter, /start-subchapter, /start-exercise
 ├── plan/
 │   ├── roadmap.md        # what to learn and build
 │   ├── workflow.md       # this file
@@ -76,13 +76,26 @@ Command for step 1: `/start-subchapter 0.2`, with the subchapter's number (skill
 |---|---|---|
 | 1. Primer | Claude settles the subchapter's rows in "Still open" (chapter primer, section 7), then writes the subchapter's primer: prerequisites, new terms, units with precise readings, common mistakes, questions to answer. Claude tries every exploration first. It also creates the skeleton of my notes: headings, links and questions, without any answer. | `/start-subchapter 0.2` |
 | 2. Study | I read or watch the sources, with the primer's questions beside me. | "I don't understand this part of the video: ..." |
-| 3. Explore or exercise | *Exploration* (Chapter 0, or wherever useful): a short experiment without code, described in the primer. I write my prediction before observing. *Exercise* (from Chapter 1): Claude prepares the README, tests and empty functions; I write the solution; Claude reviews it. One at a time. | "Set up the softmax exercise: README, tests and empty functions." |
+| 3. Explore or exercise | *Exploration* (Chapter 0, or wherever useful): a short experiment without code, described in the primer. I write my prediction before observing. *Exercise* (from Chapter 1): Claude prepares the README, tests and empty functions; I write the solution; Claude reviews it. One at a time. | `/start-exercise 1.3c` |
 | 4. Write | I write the notes file, the glossary entries and the bibliography entries. | – |
 | 5. Check | Claude reviews the notes, pointing out errors without rewriting, then quizzes me without notes. We record parked questions, hours and progress, then commit. | "Check 0.2: review my notes, then quiz me one question at a time." |
 
 **Questions** are of two kinds: *practice*, short and specific, answered right after the reading; and *understanding*, broader, answered without notes at the check.
 
+**Exercises** are planned with the chapter, specified in the subchapter's primer, and created only when I reach their unit, with `/start-exercise` and the unit's number. A unit can contain several: I add a few words to choose one (`/start-exercise 1.3c gradient checker`), and without them Claude lists the exercises and asks. The unit's box is ticked when all of them are finished. A long exercise can also span several units, with a single folder. Claude checks the tests against a private solution, which it does not show me or keep.
+
 The next subchapter starts when the check is passed. If it is not, we go back to the part that is unclear, or divide the subchapter further.
+
+### Extra practice
+
+I can ask for more at any time: "Give me three more practice questions on 0.1b", "Add an exercise on broadcasting to 1.1". When a clarification shows a gap, Claude offers a specific question or exercise on it, and I decide.
+
+- **Extra question:** added to the primer (section 6) and to my notes, under its unit, with the next free number of the subchapter and the mark "(extra)".
+- **Extra exercise or exploration:** added to the unit it belongs to, marked "extra": in the primer (sections 3 and 4), in my notes and in the unit's line of `progress.md`. If that unit is already ticked, or if the extra needs a place of its own, it becomes a new unit instead, with the next free letter, listed before the units "write the notes" and "check" even if its letter comes later. Then `/start-exercise` creates the exercise.
+- **Nothing is renumbered,** and what I already wrote is not changed.
+- **After the check of a subchapter,** extras can still be added to it. They are done like the others, without passing the check again.
+- Once added, an extra is part of the chapter: it is done, or dropped by my decision, before the chapter closes.
+- If the extras become a subject of their own, the subchapter is divided further instead.
 
 ### Project milestone
 
@@ -96,8 +109,9 @@ From Chapter 4, when the chapter has one. It gets its own subchapter. Agree on t
 2. Check that every concept in the chapter primer's coverage table was covered.
 3. Check that the chapter's items in "Postponed content" and in `sources.md` are done, or moved again.
 4. Check that I have what the next chapter needs (knowledge and tools).
-5. Compare the hours spent with the estimate, and revise the next estimates if needed.
-6. In `progress.md`, remove the chapter's list of units and keep its row in the table.
+5. Check that every extra question and exercise is done or dropped.
+6. Compare the hours spent with the estimate, and revise the next estimates if needed.
+7. In `progress.md`, remove the chapter's list of units and keep its row in the table.
 
 The next chapter starts only when every criterion is met.
 
@@ -127,5 +141,6 @@ If the roadmap turns out to be wrong, outdated, too basic or too detailed, Claud
 | Content moved to a later chapter | `roadmap.md`, at once, in two places: the "Postponed content" table and the sources or concepts of the destination chapter |
 | Decision that needs later knowledge | `roadmap.md`, "Deferred decisions" |
 | Details of a chapter or subchapter | Its primer |
+| Extra question, exercise or exploration | The subchapter's primer, my notes and, except for a question, `progress.md` (section 3, "Extra practice") |
 | Question that belongs to a later chapter | `progress.md`, "Parked questions", with its chapter |
 | What is done, what is next, hours | `progress.md` |
