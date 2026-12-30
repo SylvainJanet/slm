@@ -56,8 +56,8 @@ See section 4.
 ### <N.M>x: write the notes (≈<X> min)
 
 - `notes/<NN-name>/<MM-short-name>.md`: your explanation of the subject, in your own words. The skeleton is ready.
-- `notes/glossary.md`: one entry for each term in section 2.
-- `notes/references.md`: one entry for each source used. Details are in section 6 of [the chapter primer](ch<NN>.md).
+- `notes/glossary.md`: written during the reviews of the units. Check that each term in section 2 is there, and that you could define it yourself.
+- `notes/references.md`: also written during the reviews. Check that each source used is there. Details are in section 6 of [the chapter primer](ch<NN>.md).
 
 Write from memory first, then check against the sources.
 

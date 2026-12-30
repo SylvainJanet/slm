@@ -64,7 +64,7 @@ slm/
 **Per-chapter workflow** (summary; who writes what, example prompts and session habits are in `plan/workflow.md`). The chapter is first divided into subchapters, in a chapter primer; steps 1 to 3 are then done for each subchapter.
 
 1. **Primer (written by Claude):** prerequisites, every new term with a definition, a reading list in order (what to read, what to skip), common mistakes to avoid, and the questions I should be able to answer at the end.
-2. **Study and notes (me):** read the sources, write the chapter in `notes/`, add new terms to the glossary and sources to `references.md`.
+2. **Study and notes (me):** read the sources, answer the questions, write the chapter in `notes/`. Claude reviews each unit with me, and then adds the new terms to the glossary and the sources to `references.md`.
 3. **Exercises:** small implementations isolating one concept.
 4. **Project milestone**, when the chapter has one.
 5. **Check:** the chapter's "done when" criteria before moving on.
@@ -845,6 +845,7 @@ Newest first. Every change to this file is listed here, with its reason.
 | Date | Change | Reason |
 |---|---|---|
 | 2026-12-30 | Section 2: a notes file for the whole chapter, named like its folder (`00-orientation.md`) | I keep an overview of the chapter next to the notes of its subchapters |
+| 2026-12-30 | Section 2, "Study and notes": Claude adds the glossary entries and references, when reviewing a unit | So that it agrees with the new `/review-unit` skill |
 | 2026-12-30 | Chapter 10: Tao et al. 2024 (scaling laws with vocabulary size) added, optional | I asked in 0.1b how a vocabulary size is chosen; no source in the roadmap covered it |
 | 2026-12-29 | `notes/references.bib` (BibTeX) replaced by `notes/references.md`; notes link directly to their sources instead of citing keys | Markdown cannot link to a BibTeX entry, and I read my notes directly in Markdown |
 | 2026-12-29 | Stanford CS336 (2026): all 18 recorded lectures have a chapter. The 11 that had none are added as "extra" to Chapters 4, 8, 10, 14, 15, 16 and 17 (≈15 h more) | Same as below; the extras are not needed for "Done when" |

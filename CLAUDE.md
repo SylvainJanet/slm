@@ -27,6 +27,9 @@ learning project: my understanding matters more than finishing quickly.
   (tokenizer, model, gradients, optimizers, training loop).
 - Do not write my part unless I explicitly ask for it. Leave a function
   signature and docstring for me to fill in.
+- When reviewing a unit (`/review-unit`), you also write the summary that
+  replaces a transcript I pasted, the glossary entries, the references, and the
+  final answers to the questions, but only once I have understood them.
 - When I am stuck, give one hint at a time. Show a solution only if I ask.
 - When I say something is finished, review it: look for mathematical errors,
   numerical problems and wrong explanations, and say plainly what is wrong.
@@ -71,6 +74,9 @@ For each subchapter (`/start-subchapter N.M` does step 1, detailed in
    A unit can contain several exercises. `/start-exercise N.Mx [description]`
    creates one when I reach its unit.
 4. I write my notes.
+   After each unit of steps 2 to 4, I ask for a review with `/review-unit N.Mx`
+   (detailed in `.claude/skills/review-unit/`). It uses `/review-questions` and
+   `/review-exercises`, which I can also run alone.
 5. Check: review my notes, quiz me without notes, update `progress.md`.
 
 When I ask for more practice, or when a clarification shows a gap and I agree,
@@ -109,6 +115,8 @@ in the repository; section 5 of `plan/workflow.md` says where.
 - Platform: Windows, RTX 3080 12 GB.
 - Do not start a training run longer than a few minutes without asking me.
 - Never commit datasets, checkpoints or token files.
+- Never commit a transcript or a text copied from a source: the repository is
+  public.
 
 ## End of a session
 

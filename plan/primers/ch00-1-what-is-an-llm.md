@@ -61,14 +61,14 @@ See section 4.
 ### 0.1e: write the notes (≈40 min)
 
 - `notes/00-orientation/01-what-is-an-llm.md`: your explanation of the subject, in your own words, for someone who knows nothing about it. One page is enough. Include the exploration results.
-- `notes/glossary.md`: one entry for each term in section 2.
-- `notes/references.md`: one entry for each source used. Details are in section 6 of [the chapter primer](ch00.md).
+- `notes/glossary.md`: written during the reviews of the units. Check that each term in section 2 is there, and that you could define it yourself.
+- `notes/references.md`: also written during the reviews. Check that each source used is there. Details are in section 6 of [the chapter primer](ch00.md).
 
 Write from memory first, then check against the sources.
 
 ### 0.1f: check (≈20 min)
 
-Prompt: "Check 0.1: review my notes, then quiz me one question at a time." Then report your hours, and tell me which questions to park for later chapters.
+Command: `/review-unit 0.1f`. Your notes are reviewed, then you are quizzed one question at a time. Then report your hours, and tell me which questions to park for later chapters.
 
 ---
 

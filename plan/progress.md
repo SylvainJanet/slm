@@ -108,6 +108,7 @@ Newest first.
 
 | Date | Done | Hours |
 |---|---|---|
+| 2026-12-30 | Skills `/review-unit`, `/review-questions` and `/review-exercises` written; workflow and `CLAUDE.md` updated accordingly | not reported |
 | 2026-12-30 | Skill `/start-exercise` written. Rules added: specific and broad questions, extra practice, a closing subchapter for every chapter | not reported |
 | 2026-12-30 | Skill `/start-subchapter` written; workflow and `CLAUDE.md` updated accordingly | not reported |
 | 2026-12-30 | Skill `/start-chapter` written and its safeguards tested; workflow, `CLAUDE.md` and the Chapter 0 primer ("Still open") updated accordingly | not reported |

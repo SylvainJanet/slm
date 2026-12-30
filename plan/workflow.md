@@ -11,10 +11,11 @@ How I use Claude Code to go through `plan/roadmap.md`, one subchapter at a time.
 
 | Claude writes | I write |
 |---|---|
-| Primers; skeleton of the notes: titles, headings, questions without answers | Content of the notes, glossary and bibliography entries |
+| Primers; skeleton of the notes: titles, headings, questions without answers | Content of the notes |
 | Exercise READMEs, tests, empty functions | Exercise solutions |
 | Repository setup and tooling | Core project code: tokenizer, model, gradients, optimizers, training loop |
 | Reviews, hints, quizzes | Explanations and derivations |
+| When reviewing a unit: the summary of a transcript or text I pasted, the final answers once I have understood them, glossary entries and references | First answers to the questions, predictions and observations |
 
 - **Exceptions are explicit.** Claude writes my part only when I ask for it.
 - **Decisions live in the repository.** A decision made in a conversation or in a plan does not count until it is written here, because conversations are not kept. Section 5 says where each kind goes.
@@ -27,7 +28,7 @@ How I use Claude Code to go through `plan/roadmap.md`, one subchapter at a time.
 ```
 slm/
 ├── CLAUDE.md             # instructions Claude Code loads at the start of every session
-├── .claude/skills/       # commands for Claude Code: /start-chapter, /start-subchapter, /start-exercise
+├── .claude/skills/       # commands for Claude Code: /start-chapter, /start-subchapter, /start-exercise, /review-unit, /review-questions, /review-exercises
 ├── plan/
 │   ├── roadmap.md        # what to learn and build
 │   ├── workflow.md       # this file
@@ -75,16 +76,27 @@ Command for step 1: `/start-subchapter 0.2`, with the subchapter's number (skill
 | Step | What happens | Example prompt |
 |---|---|---|
 | 1. Primer | Claude settles the subchapter's rows in "Still open" (chapter primer, section 7), then writes the subchapter's primer: prerequisites, new terms, units with precise readings, common mistakes, questions to answer. Claude tries every exploration first. It also creates the skeleton of my notes: headings, links and questions, without any answer. | `/start-subchapter 0.2` |
-| 2. Study | I read or watch the sources, with the primer's questions beside me. | "I don't understand this part of the video: ..." |
-| 3. Explore or exercise | *Exploration* (Chapter 0, or wherever useful): a short experiment without code, described in the primer. I write my prediction before observing. *Exercise* (from Chapter 1): Claude prepares the README, tests and empty functions; I write the solution; Claude reviews it. One at a time. | `/start-exercise 1.3c` |
-| 4. Write | I write the notes file, the glossary entries and the bibliography entries. | – |
-| 5. Check | Claude reviews the notes, pointing out errors without rewriting, then quizzes me without notes. We record parked questions, hours and progress, then commit. | "Check 0.2: review my notes, then quiz me one question at a time." |
+| 2. Study | I read or watch the sources, with the primer's questions beside me. | "I don't understand this part of the video: ...", then `/review-unit 0.2a` |
+| 3. Explore or exercise | *Exploration* (Chapter 0, or wherever useful): a short experiment without code, described in the primer. I write my prediction before observing. *Exercise* (from Chapter 1): Claude prepares the README, tests and empty functions; I write the solution; Claude reviews it. One at a time. | `/start-exercise 1.3c`, then `/review-unit 1.3c` |
+| 4. Write | I complete the notes file: my own explanation, from memory first, then compared with the summaries, glossary and references written during the reviews. | `/review-unit 0.2e` |
+| 5. Check | Claude reviews the notes, pointing out errors without rewriting, then quizzes me without notes. We record parked questions, hours and progress, then commit. | `/review-unit 0.2f`, with the letter of the check unit |
 
 **Questions** are of two kinds: *practice*, short and specific, answered right after the reading; and *understanding*, broader, answered without notes at the check.
 
 **Exercises** are planned with the chapter, specified in the subchapter's primer, and created only when I reach their unit, with `/start-exercise` and the unit's number. A unit can contain several: I add a few words to choose one (`/start-exercise 1.3c gradient checker`), and without them Claude lists the exercises and asks. The unit's box is ticked when all of them are finished. A long exercise can also span several units, with a single folder. Claude checks the tests against a private solution, which it does not show me or keep.
 
 The next subchapter starts when the check is passed. If it is not, we go back to the part that is unclear, or divide the subchapter further.
+
+### Reviewing a unit
+
+Command: `/review-unit 0.1c`, when I have finished the unit. It takes several messages, and can be resumed. In order:
+
+1. Claude checks that the unit is done and that the file is saved.
+2. **Questions** (`/review-questions 0.1c`, also usable alone): Claude says what is right, incomplete or wrong, then we discuss it, with one hint at a time. Claude writes the final answer only when I have understood.
+3. **Explorations and exercises:** Claude redoes the exploration, or tests and reads the code (`/review-exercises 1.3c`, also usable alone). My code is never rewritten for me.
+4. **Notes:** under a source, I can paste the transcript or the text itself. Claude replaces it by a summary, after the questions, because it would give the answers away. Pasted material is never committed: the repository is public.
+5. **Further questions:** Claude asks if I have any. Each one is answered now, parked for a later chapter and summarized in the notes under "What we will cover later", or becomes extra practice, a new unit or a division of the subchapter.
+6. Claude updates the glossary, the references, `progress.md` and `sources.md`, then proposes a commit. I write the time spent in the title of the notes.
 
 ### Extra practice
 
