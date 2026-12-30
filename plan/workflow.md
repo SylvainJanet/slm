@@ -11,7 +11,7 @@ How I use Claude Code to go through `plan/roadmap.md`, one subchapter at a time.
 
 | Claude writes | I write |
 |---|---|
-| Primers; notes files containing only a title | Content of the notes, glossary and bibliography entries |
+| Primers; skeleton of the notes: titles, headings, questions without answers | Content of the notes, glossary and bibliography entries |
 | Exercise READMEs, tests, empty functions | Exercise solutions |
 | Repository setup and tooling | Core project code: tokenizer, model, gradients, optimizers, training loop |
 | Reviews, hints, quizzes | Explanations and derivations |
@@ -27,7 +27,7 @@ How I use Claude Code to go through `plan/roadmap.md`, one subchapter at a time.
 ```
 slm/
 ├── CLAUDE.md             # instructions Claude Code loads at the start of every session
-├── .claude/skills/       # commands for Claude Code: /start-chapter
+├── .claude/skills/       # commands for Claude Code: /start-chapter, /start-subchapter
 ├── plan/
 │   ├── roadmap.md        # what to learn and build
 │   ├── workflow.md       # this file
@@ -64,19 +64,23 @@ Command: `/start-chapter 1`, with the chapter's number. The detailed procedure i
 3. Claude writes the chapter primer: overview, subchapters in order, reading list, table showing that every concept of the roadmap is covered, common mistakes, final check. It also covers any decision the roadmap defers to this chapter. Its last section, "Still open", lists what each subchapter must still settle.
 4. Claude adds the units to `progress.md`, lists the subchapters in the roadmap, makes the chapter's items in `sources.md` point to them, and creates the notes files with only their titles.
 
-It stops there: the subchapters are started one at a time.
+It stops there: the subchapters are started one at a time, with `/start-subchapter`.
 
 ### The subchapter loop
 
 Each unit belongs to one of these steps. Subchapter primers are written one at a time, when the subchapter starts, so that my questions on one can shape the next.
 
+Command for step 1: `/start-subchapter 0.2`, with the subchapter's number (skill `.claude/skills/start-subchapter/`). It only prepares the work. The units were agreed when the chapter started, so Claude asks again only if something agreed must change: a source, a unit, a division. It never overwrites a primer or notes that I have started.
+
 | Step | What happens | Example prompt |
 |---|---|---|
-| 1. Primer | Claude settles the subchapter's rows in "Still open" (chapter primer, section 7), then writes the subchapter's primer: prerequisites, new terms, units with precise readings, common mistakes, questions to answer. | "Write the primer for 0.2." |
+| 1. Primer | Claude settles the subchapter's rows in "Still open" (chapter primer, section 7), then writes the subchapter's primer: prerequisites, new terms, units with precise readings, common mistakes, questions to answer. Claude tries every exploration first. It also creates the skeleton of my notes: headings, links and questions, without any answer. | `/start-subchapter 0.2` |
 | 2. Study | I read or watch the sources, with the primer's questions beside me. | "I don't understand this part of the video: ..." |
 | 3. Explore or exercise | *Exploration* (Chapter 0, or wherever useful): a short experiment without code, described in the primer. I write my prediction before observing. *Exercise* (from Chapter 1): Claude prepares the README, tests and empty functions; I write the solution; Claude reviews it. One at a time. | "Set up the softmax exercise: README, tests and empty functions." |
 | 4. Write | I write the notes file, the glossary entries and the bibliography entries. | – |
 | 5. Check | Claude reviews the notes, pointing out errors without rewriting, then quizzes me without notes. We record parked questions, hours and progress, then commit. | "Check 0.2: review my notes, then quiz me one question at a time." |
+
+**Questions** are of two kinds: *practice*, short and specific, answered right after the reading; and *understanding*, broader, answered without notes at the check.
 
 The next subchapter starts when the check is passed. If it is not, we go back to the part that is unclear, or divide the subchapter further.
 

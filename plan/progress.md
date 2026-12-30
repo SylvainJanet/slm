@@ -108,6 +108,7 @@ Newest first.
 
 | Date | Done | Hours |
 |---|---|---|
+| 2026-12-30 | Skill `/start-subchapter` written; workflow and `CLAUDE.md` updated accordingly | not reported |
 | 2026-12-30 | Skill `/start-chapter` written and its safeguards tested; workflow, `CLAUDE.md` and the Chapter 0 primer ("Still open") updated accordingly | not reported |
 | 2026-12-30 | Unit 0.1b: tokens, answers to questions 4 and 5, reviewed. At my request, Claude wrote the summary of the video, the final answers, 4 glossary entries and 1 reference | 20 min |
 | 2026-12-29 | Unit 0.1a: overview videos, answers to questions 1 to 3, reviewed. At my request, Claude rewrote these answers and the 0.1a notes, and wrote the 10 glossary entries of 0.1 and the first 4 bibliography entries | 1 h 40 (0.1: 1 h, 25 min of review, 10 min on the skeleton of the notes; chapter overview: 5 min) |

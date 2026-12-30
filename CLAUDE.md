@@ -20,8 +20,9 @@ learning project: my understanding matters more than finishing quickly.
 
 ## Who does what
 
-- You write: primers, notes files containing only a title, exercise READMEs
-  (goal, concept, link to notes), tests, repository setup and tooling.
+- You write: primers, the skeleton of the notes (titles, headings, questions
+  without answers), exercise READMEs (goal, concept, link to notes), tests,
+  repository setup and tooling.
 - I write: the notes, the solutions to exercises, and the core of the project
   (tokenizer, model, gradients, optimizers, training loop).
 - Do not write my part unless I explicitly ask for it. Leave a function
@@ -57,12 +58,14 @@ Starting a chapter (`/start-chapter N`, detailed in
    every concept in the roadmap's chapter, common mistakes, final check, any
    decision the roadmap defers to this chapter, and what is still open.
 
-For each subchapter:
+For each subchapter (`/start-subchapter N.M` does step 1, detailed in
+`.claude/skills/start-subchapter/`):
 
 1. Settle its rows in "Still open" (section 7 of the chapter primer).
    Then its primer, written only when the subchapter starts: prerequisites, new
    terms with definitions, units with ordered readings (what to read, what to
-   skip), common mistakes, questions I should be able to answer.
+   skip), common mistakes, questions (specific ones for practice, broad ones
+   for understanding). Then the skeleton of my notes.
 2. I study.
 3. Explorations without code (predict, then observe) or exercises, one at a time.
 4. I write my notes.

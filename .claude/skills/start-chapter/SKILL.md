@@ -97,10 +97,10 @@ Then stop and ask whether the user agrees. Write nothing before the answer. If t
 - `NN-name.md`, the chapter overview, containing only `# Chapter N: Title`;
 - one file per subchapter, `01-short-name.md`, `02-short-name.md`, ..., containing only `# N.1 Title`.
 
-The user writes the content. The same short names are used later for the subchapter primers (`chNN-1-short-name.md`).
+The user writes the content; `/start-subchapter` adds the headings and questions of each subchapter when it starts. The same short names are used later for the subchapter primers (`chNN-1-short-name.md`).
 
 **3. `plan/progress.md`.**
-- "Current": chapter N, subchapter N.1. "Next step": write the primer for N.1.
+- "Current": chapter N, subchapter N.1. "Next step": `/start-subchapter N.1`.
 - "Units of the current chapter": replace the previous chapter's list by the new one, in the same format, with the time estimate of each subchapter. If the previous chapter is still open (step 1), keep its list and add the new one after it.
 - "Chapters" table: status "in progress", and the new estimate if it was agreed.
 - "Parked questions": keep those of this chapter, adding the subchapter in "Answer in". They are removed when answered.
@@ -149,4 +149,4 @@ Keep it short:
 - anything that failed or could not be checked;
 - reminders: update the claude.ai Project copies of the changed plan files, and give the hours of this session.
 
-Then ask whether to commit. Do not start N.1.
+Then ask whether to commit, directly on `main` like the rest of this project. Do not start N.1: that is `/start-subchapter N.1`.
