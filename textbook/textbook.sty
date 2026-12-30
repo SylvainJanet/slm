@@ -551,7 +551,30 @@
   {\par\addvspace{\medskipamount}}
 
 % \answersfor{sec:name}: heading of a subchapter in the answers.
-\newcommand{\answersfor}[1]{\section*{\ref*{#1}\enspace\nameref*{#1}}}
+\newcommand{\answersfor}[1]{\section*{\ref*{#1}\enspace\nameref*{#1}}%
+  \markright{\ref*{#1}\enspace\nameref*{#1}}}
+
+% --- Header of the pages -------------------------------------------------------
+
+% The chapter on the left, the subchapter on the right: the first one that starts
+% on the page or, if there is none, the current one. If both do not fit on the
+% line, only the subchapter: its number contains the one of the chapter.
+\RequirePackage[autooneside=false]{scrlayer-scrpage}
+\automark[section]{chapter}
+\clearpairofpagestyles
+\cfoot*{\pagemark}
+\newsavebox{\textbook@left}
+\newsavebox{\textbook@right}
+\ihead{%
+  \protected@edef\textbook@chapter{\leftmark}%
+  \protected@edef\textbook@section{\rightmark}%
+  \ifx\textbook@chapter\textbook@section \let\textbook@section\@empty \fi % contents
+  \sbox{\textbook@left}{\textbook@chapter}%
+  \sbox{\textbook@right}{\textbook@section}%
+  \ifdim\dimexpr\wd\textbook@left+\wd\textbook@right+2em>\textwidth
+    \sbox{\textbook@left}{}%
+  \fi
+  \makebox[\textwidth]{\usebox{\textbook@left}\hfill\usebox{\textbook@right}}}
 
 % --- Code on GitHub ------------------------------------------------------------
 
