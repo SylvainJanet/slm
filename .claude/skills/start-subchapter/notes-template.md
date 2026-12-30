@@ -11,7 +11,7 @@ Text in `<angle brackets>` is to be replaced.
 ---
 
 ```markdown
-# <N.M> <Title>
+# <N.M> <Title> (Time: –)
 
 **Goal:** <copied from the primer>
 
@@ -21,7 +21,7 @@ Text in `<angle brackets>` is to be replaced.
 
 <copied from the primer>
 
-## <N.M>.2 <Name of study unit a>
+## <N.M>.2 <Name of study unit a> (Time: –)
 
 ### <N.M>.2.1 <Author>, [*<Title>*, <range>](<link>)
 
@@ -41,11 +41,11 @@ Text in `<angle brackets>` is to be replaced.
 
 </details>
 
-## <N.M>.3 <Name of study unit b>
+## <N.M>.3 <Name of study unit b> (Time: –)
 
 ...
 
-## <N.M>.<k> Explore
+## <N.M>.<k> Explore (Time: –)
 
 For each one, **write your prediction before looking.** A wrong prediction is the useful part.
 
@@ -53,7 +53,7 @@ For each one, **write your prediction before looking.** A wrong prediction is th
 
 <Instructions copied from the primer>
 
-## <N.M>.<k+1> Check
+## <N.M>.<k+1> Check (Time: –)
 
 ### <N.M>.<k+1>.1 Questions
 
@@ -74,4 +74,4 @@ For each one, **write your prediction before looking.** A wrong prediction is th
 - Inside `<summary>`, Markdown is not rendered: write `<code>Hello</code>`, not backticks, and avoid formulas.
 - Leave an empty line after `</summary>` and before `</details>`, otherwise Markdown inside is not rendered.
 - Copied text must stand alone: replace the primer's short names and numbered references (DD, [3]) by the full title or a direct link.
-- The time spent, shown in the title by the user (`(Time: 1h55)`), is added by them.
+- `(Time: –)` stays as it is: the user gives the real time of each unit and of the check, never an estimate ("Recording time" in `plan/workflow.md`). A unit that covers several sections has it on the first one, with its letter: `(Time: –, unit <N.M>c)`. The section "The idea in one paragraph" has none.

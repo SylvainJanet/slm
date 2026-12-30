@@ -99,7 +99,7 @@ Command: `/review-unit 0.1c`, when I have finished the unit. It takes several me
 3. **Explorations and exercises:** Claude redoes the exploration, or tests and reads the code (`/review-exercises 1.3c`, also usable alone). My code is never rewritten for me.
 4. **Notes:** under a source, I can paste the transcript or the text itself. Claude replaces it by a summary, after the questions, because it would give the answers away. Pasted material is never committed: the repository is public.
 5. **Further questions:** Claude asks if I have any. Each one is answered now, parked for a later chapter and summarized in the notes under "What we will cover later", or becomes extra practice, a new unit or a division of the subchapter.
-6. Claude updates the glossary, the references, `progress.md` and `sources.md`, then proposes a commit. I write the time spent in the title of the notes.
+6. Claude updates the glossary, the references, `progress.md` and `sources.md`, then proposes a commit. I give the time spent on the unit (see "Recording time" in section 4).
 
 ### Checking a subchapter
 
@@ -168,6 +168,20 @@ It can take several sessions. The next chapter starts only when every criterion 
 - **Before larger changes:** press `Shift+Tab` until plan mode is on. Claude then proposes a plan before changing files.
 - **End:** give Claude the hours spent, have it update `plan/progress.md` and check that every decision of the session is written in the repository (section 5), then commit.
 - **Hours count:** they are used to revise the roadmap's time estimates.
+
+### Recording time
+
+I give the time of each unit, of each check, of the chapter's overview and of the writing of each part of the textbook. Claude never estimates them; it adds them up. Format: `1h25`, `0h25`, `2h`, or `5m` for a few minutes. `–` means not known yet.
+
+| Level | Notes, at the end of the title | `progress.md` | Textbook, line before the title |
+|---|---|---|---|
+| Unit | `## 0.1.3 Tokens (Time: 0h30)` | `- [x] 0.1b tokens (0h30)` | `\studytime{0h30}` |
+| Check | `## 0.1.6 Check (Time: 1h15)` | `- [x] check: ... (1h15)` | `\studytime{1h15}` |
+| Subchapter: sum of its units and its check | `# 0.1 What is an LLM? (Time: 4h35)` | "spent: 4 h 35" | `\studytime{4h35}` |
+| Chapter: sum of its subchapters and its overview | `# Chapter 0: Orientation (Time: 4h40, overview: 5m)` | "Chapters" table | `\studytime{...}`, once the chapter is closed |
+| Writing the textbook, apart from all of these | – | `- [x] textbook: ... (writing: 2h)` and the "Textbook" table | not shown |
+
+A unit that covers several sections of the notes has its time on the first one, with its letter: `(Time: 1h10, unit 0.2c)`.
 
 ---
 

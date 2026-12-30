@@ -1,4 +1,4 @@
-# Chapter 0: Orientation (Time: 5m)
+# Chapter 0: Orientation (Time: 4h40, overview: 5m)
 
 **Goal:** see the whole pipeline once, roughly, so that every later chapter has a place on the map.
 

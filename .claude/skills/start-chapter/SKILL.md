@@ -95,14 +95,14 @@ Then stop and ask whether the user agrees. Write nothing before the answer. If t
 **1. Chapter primer, `plan/primers/chNN.md`.** Follow [primer-template.md](primer-template.md). Its section "Still open" is what the subchapter work relies on: everything not settled at the level of the chapter is listed there, with its subchapter.
 
 **2. Notes, `notes/NN-name/`.** `name` is short and in kebab-case. Use the name given in the roadmap's section 2 if there is one (`01-math-toolbox`). Create, without ever overwriting an existing file:
-- `NN-name.md`, the chapter overview, containing only `# Chapter N: Title`;
-- one file per subchapter, `01-short-name.md`, `02-short-name.md`, ..., containing only `# N.1 Title`.
+- `NN-name.md`, the chapter overview, containing only `# Chapter N: Title (Time: –, overview: –)`;
+- one file per subchapter, `01-short-name.md`, `02-short-name.md`, ..., containing only `# N.1 Title (Time: –)`.
 
 The user writes the content; `/start-subchapter` adds the headings and questions of each subchapter when it starts. The same short names are used later for the subchapter primers (`chNN-1-short-name.md`).
 
 **3. `plan/progress.md`.**
 - "Current": chapter N, subchapter N.1. "Next step": `/start-subchapter N.1`.
-- "Units of the current chapter": replace the previous chapter's list by the new one, in the same format, with the time estimate of each subchapter. If the previous chapter is still open (step 1), keep its list and add the new one after it.
+- "Units of the current chapter": replace the previous chapter's list by the new one, in the same format, with the time estimate of each subchapter and "spent: –". The line of a unit gets its time only when it is done ("Recording time" in `plan/workflow.md`). If the previous chapter is still open (step 1), keep its list and add the new one after it.
 - "Chapters" table: status "in progress", and the new estimate if it was agreed.
 - "Parked questions": keep those of this chapter, adding the subchapter in "Answer in". They are removed when answered.
 - Session log: one line. Hours are the ones the user reports; otherwise "not reported".

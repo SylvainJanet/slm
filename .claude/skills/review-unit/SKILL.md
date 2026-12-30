@@ -100,8 +100,8 @@ Before parking a question, check in the roadmap that the chapter really covers i
 
 ## Step 8. Progress
 
-- **Time:** the user writes it in the title of the notes, `(Time: 1h55)`, as the total of the subchapter. The time of this unit is the difference with `progress.md`. If the title did not change, ask. Never estimate it. The user may want the review counted too.
-- **`plan/progress.md`:** tick the unit, unless something is still to be corrected or an exercise is unfinished. Update "Next step" (after the last unit of a subchapter: `/review-subchapter N.M`, or `/review-chapter N` if it is the last subchapter), the time of the subchapter, the hours of the chapter (sum of its subchapters and of its overview) and the session log: what was done, what you wrote for the user, the time.
+- **Time:** follow "Recording time" in `plan/workflow.md`. The user writes the time of the unit in the title of its section in the notes, `(Time: 0h30)`, or gives it in the chat. If it is still `–` or missing, ask, and ask whether this review is included. Never estimate it. Then write it wherever it is missing, and update the sums: title of the subchapter's notes, title of the chapter's notes. If the user changed only the total, the difference is the time of this unit: confirm it with them.
+- **`plan/progress.md`:** tick the unit, with its time in parentheses at the end of the line, unless something is still to be corrected or an exercise is unfinished. Update "Next step" (after the last unit of a subchapter: `/review-subchapter N.M`, or `/review-chapter N` if it is the last subchapter), the time of the subchapter, the hours of the chapter (sum of its subchapters and of its overview) and the session log: what was done, what you wrote for the user, the time.
 - **`plan/sources.md`:** the items or time ranges studied become `done`.
 
 ## Step 9. Verify, report, commit
@@ -112,7 +112,7 @@ Verify by running commands:
 - [ ] Every question of the unit has a final answer, discussed with the user, or is an understanding question left for the check.
 - [ ] Links to files and headings resolve, and as many `<details>` as `</details>`.
 - [ ] Numbers in the notes were recomputed or checked in a source.
-- [ ] The times agree between the title of the notes, the subchapter, the chapter and the log.
+- [ ] The times agree between the notes, `progress.md` and the log, and the sums are right: units and check for the subchapter, subchapters and overview for the chapter.
 - [ ] Every decision of the conversation is written in the repository.
 - [ ] `git diff` shows only intended changes, and no text of the user's lost by accident.
 

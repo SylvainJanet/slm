@@ -50,6 +50,7 @@ Read the PDF, not only the source: the reader knows only the earlier parts of th
 - Each new term is marked once with `\newterm`, where it is first explained, in the whole book; its definition is correct and agrees with the text. No term is used before it is introduced.
 - Each question can be answered from the text before it, and has a correct and complete answer. Each exercise has a solution.
 - Cross-references lead to the right place.
+- Each `\studytime` is the time given in the notes, and none is missing.
 
 **Language**
 - Spelling (British, like the rest), grammar, punctuation, repetitions, ambiguous sentences. Consistent words for the same thing.
@@ -81,7 +82,7 @@ If the review shows an error in the notes, say so: the notes are corrected too, 
 
 ## Step 5. Mark it as proofread
 
-- **`plan/progress.md`:** tick the textbook box of the part. "Next step" is `/start-subchapter` with the next number, or the next chapter. Hours of writing are given by the user and counted apart from the hours of study. Session log: one line.
+- **`plan/progress.md`:** tick the textbook box of the part. "Next step" is `/start-subchapter` with the next number, or the next chapter. Ask for the hours of writing, never estimate them: they go at the end of the textbook line, `(writing: 2h)`, and in the "Textbook" table, apart from the hours of study. Session log: one line.
 - **Final version:** run `latexmk final.tex` in `textbook/`. It updates `textbook/textbook.pdf` itself, only if the build succeeds. Look at the PDF, and make sure that the root `README.md` links to it. If it stops, a placeholder is left elsewhere (the introduction, for example): say which, and that the PDF will be published once it is written.
 
 ## Step 6. Verify, report, commit

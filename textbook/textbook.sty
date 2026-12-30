@@ -47,6 +47,7 @@
 \definecolor{termcolour}{HTML}{8A3B12}
 \definecolor{sourcecolour}{HTML}{1F4E79}
 \definecolor{beyondcolour}{HTML}{4A5A3C}
+\definecolor{timecolour}{HTML}{6B6B6B}
 \definecolor{todocolour}{HTML}{B00020}
 
 \setcounter{secnumdepth}{3} % numbers down to 0.1.2.1
@@ -106,6 +107,94 @@
 \RequirePackage[toc, nopostdot, nogroupskip]{glossaries}
 \makeglossaries
 \setglossarystyle{altlist}
+
+% --- Study times -------------------------------------------------------------
+
+% \studytime{1h25}, on the line before a \chapter, \section, \subsection or
+% \subsubsection: the time, small and grey, at the end of the line of the title
+% and in the contents. Accepted: 1h25, 0h25, 2h, 25m. The title itself is not
+% changed, so running heads, bookmarks and references do not show the time.
+\RequirePackage{fontawesome5}
+\ExplSyntaxOn
+\tl_new:N \g__textbook_next_time_tl     % given for the next heading
+\tl_new:N \g__textbook_heading_time_tl  % of the current heading
+\seq_new:N \l__textbook_time_seq
+\cs_generate_variant:Nn \tl_if_empty:nTF { e }
+\NewDocumentCommand { \studytime } { m }
+  {
+    \regex_extract_once:nnNTF { \A 0* (\d+) h (\d\d)? \Z } {#1} \l__textbook_time_seq
+      {
+        \tl_gset:Ne \g__textbook_next_time_tl
+          {
+            \__textbook_time:ee
+              { \seq_item:Nn \l__textbook_time_seq { 2 } }
+              { \seq_item:Nn \l__textbook_time_seq { 3 } }
+          }
+      }
+      {
+        \regex_extract_once:nnNTF { \A (\d+) m \Z } {#1} \l__textbook_time_seq
+          {
+            \tl_gset:Ne \g__textbook_next_time_tl
+              { \seq_item:Nn \l__textbook_time_seq { 2 } \exp_not:N \,min }
+          }
+          {
+            \PackageError { textbook } { Unknown~ time:~ #1 }
+              { Write~ it~ as~ 1h25,~ 0h25,~ 2h~ or~ 25m. }
+          }
+      }
+  }
+\cs_new:Npn \__textbook_time:nn #1#2 % hours, minutes (possibly empty)
+  {
+    \int_compare:nNnTF { 0#1 } = { 0 }
+      { \int_eval:n { 0#2 } \exp_not:N \,min }
+      {
+        \int_eval:n {#1} \exp_not:N \,h
+        \int_compare:nNnF { 0#2 } = { 0 } { \exp_not:N \,#2 }
+      }
+  }
+\cs_generate_variant:Nn \__textbook_time:nn { ee }
+\cs_new_protected:Npn \__textbook_start_heading:
+  {
+    \tl_gset_eq:NN \g__textbook_heading_time_tl \g__textbook_next_time_tl
+    \tl_gclear:N \g__textbook_next_time_tl
+  }
+\newcommand { \headingtime }
+  {
+    \tl_if_empty:NF \g__textbook_heading_time_tl
+      { \printheadingtime { \g__textbook_heading_time_tl } }
+  }
+% Adds the time to the title written in the contents.
+\cs_new_protected:Npn \__textbook_toc_entry:nnn #1#2#3
+  {
+    \tl_if_empty:NTF \g__textbook_heading_time_tl
+      { \addtocentrydefault {#1} {#2} {#3} }
+      {
+        \use:e
+          {
+            \exp_not:n { \addtocentrydefault {#1} {#2} }
+              { \exp_not:n {#3} \exp_not:N \toctime { \exp_not:V \g__textbook_heading_time_tl } }
+          }
+      }
+  }
+\clist_map_inline:nn { chapter, section, subsection, subsubsection }
+  {
+    \AddtoDoHook { heading/preinit/#1 } { \__textbook_start_heading: \use_none:n }
+    \cs_set_protected:cpn { add#1tocentry } ##1##2
+      { \__textbook_toc_entry:nnn {#1} {##1} {##2} }
+  }
+\ExplSyntaxOff
+
+\newcommand{\timestyle}[1]{%
+  {\normalfont\sffamily\footnotesize\color{timecolour}\faClock[regular]\,#1}}
+% At the right end of the title, on a line of its own if there is no room.
+\newcommand{\printheadingtime}[1]{%
+  \unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfill\mbox{\timestyle{#1}}}
+\newrobustcmd{\toctime}[1]{\enspace\mbox{\timestyle{#1}}}
+\pdfstringdefDisableCommands{\def\toctime#1{}}
+% The class ends the title of a chapter with \@@par: the time comes before it.
+\def\textbook@beforepar#1\@@par{#1\headingtime\@@par}
+\renewcommand{\chapterlinesformat}[3]{\@hangfrom{#2}{\textbook@beforepar#3}}
+\renewcommand{\sectionlinesformat}[4]{\@hangfrom{\hskip#2#3}{#4\headingtime}}
 
 % --- Placeholders ------------------------------------------------------------
 

@@ -140,5 +140,6 @@ in the repository; section 5 of `plan/workflow.md` says where.
 
 ## End of a session
 
-Update `plan/progress.md`: what was done, what comes next, and the hours I report.
+Update `plan/progress.md`: what was done, what comes next, and the hours I report,
+for each unit, subchapter and chapter ("Recording time" in `plan/workflow.md`).
 Check that every decision of the session is written in the repository.

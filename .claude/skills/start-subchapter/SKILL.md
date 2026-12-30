@@ -69,7 +69,7 @@ Give your recommendation and the reason. Do not ask the user to choose between t
 
 **1. Primer, `plan/primers/chNN-M-short-name.md`.** Follow [primer-template.md](primer-template.md). `short-name` is the one of the notes file. `plan/primers/ch00-1-what-is-an-llm.md` is a complete example.
 
-**2. Skeleton of the notes, `notes/NN-name/MM-short-name.md`.** Follow [notes-template.md](notes-template.md): headings, links and unanswered questions. **Only if the file contains nothing but its title.** If the user already wrote in it, leave it untouched and say so.
+**2. Skeleton of the notes, `notes/NN-name/MM-short-name.md`.** Follow [notes-template.md](notes-template.md): headings, links and unanswered questions, with `(Time: –)` in the titles of the subchapter, of each unit and of the check. **Only if the file contains nothing but its title.** If the user already wrote in it, leave it untouched and say so.
 
 **3. `plan/progress.md`.**
 - "Current": N.M. "Next step": its first unit, with the path of the primer.

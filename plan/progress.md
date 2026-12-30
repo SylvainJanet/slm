@@ -10,11 +10,11 @@ Details of each unit are in its subchapter's primer. When the chapter closes, th
 
 ### 0.1 What is an LLM? (≈3 h; spent: 4 h 35)
 
-- [x] 0.1a overview videos
-- [x] 0.1b tokens
-- [x] 0.1c probabilities and generation
-- [x] 0.1d explore
-- [x] check: `/review-subchapter 0.1`
+- [x] 0.1a overview videos (1h25)
+- [x] 0.1b tokens (0h30)
+- [x] 0.1c probabilities and generation (0h25)
+- [x] 0.1d explore (1h)
+- [x] check: `/review-subchapter 0.1` (1h15)
 - [ ] textbook: `/start-textbook 0.1`, write, `/review-textbook 0.1`
 
 ### 0.2 Neural networks and training (≈3 h; spent: –)
@@ -118,6 +118,7 @@ Newest first.
 
 | Date | Done | Hours |
 |---|---|---|
+| 2026-12-30 | Time recorded for each unit and check of 0.1, not only for the subchapter: rules in `plan/workflow.md`, "Recording time"; skills and templates updated. The textbook shows the study times next to its titles and in the contents (`\studytime`) | not reported |
 | 2026-12-30 | Textbook created, without content: LaTeX setup (TeX Live 2026, built and tested), structure of 0.1, bibliography, licences (CC BY-SA 4.0 for the book, GPL v3 for the code). Design of the three voices chosen among three: a bar for a source, a panel for an addition, which can also stand inside a source. Skills `/start-textbook` and `/review-textbook` written; workflow, `CLAUDE.md`, roadmap and skills updated accordingly. In the book, *Alice's Adventures in Wonderland* and its French translation (public domain) replace the *Harry Potter* passage: tokens to predict and count again | not reported |
 | 2026-12-30 | Check of 0.1: passed, with 11 questions and 2 exercises (one on paper, one exploration). To ask again in the chapter's final check: probabilities are conditional on the context, and do not measure truth or how common an idea is (most difficult point); characters, bytes and tokens (a token can be less than a character; explained by Claude, then a variant solved alone); which tokens the model receives at each call. Claude wrote the 12 questions (C1 to C12, one of them a follow-up), the 2 exercises and their answers in the notes, a note on the "two files", 1 glossary entry (1 other made more precise) and 1 reference, and made the symbols of 0.1.3.2 consistent | 1 h 15 |
 | 2026-12-30 | Skill `/review-chapter` written: completeness, test on every concept and on the links between subchapters, exercises, "Done when" with evidence, closing. The last subchapter of a chapter now only sums up: the end of the *Deep Dive* video moves from 0.7 to 0.6 (new unit 0.6c), and 0.7d and 0.7e become `/review-chapter 0`. Workflow, `CLAUDE.md`, skills and templates updated accordingly | not reported |

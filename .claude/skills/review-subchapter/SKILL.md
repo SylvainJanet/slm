@@ -147,7 +147,7 @@ If the quiz showed that a passage of the notes is unclear or incomplete, propose
 
 ## Step 9. Progress
 
-- **Time:** as in step 8 of `/review-unit`: the user gives it, never estimate it.
+- **Time:** as in step 8 of `/review-unit`: the user gives the time of the check, never estimate it. It goes in the title of the section "Check" of the notes and at the end of the line of the check in `progress.md`; then update the sums of the subchapter and the chapter. If a unit still has no time, ask for it now.
 - **`plan/progress.md`:** tick the check if it is passed. Update "Current", "Next step" (`/start-textbook N.M`: the textbook section comes before the next subchapter), the times and the session log: result, number of questions and exercises, difficult points to ask again in the chapter's final check, what you wrote.
 - **`plan/sources.md`:** every item of N.M is `done`, or its new place is written there.
 - Parked questions raised here are in `progress.md`, with their chapter.
@@ -158,7 +158,7 @@ If the quiz showed that a passage of the notes is unclear or incomplete, propose
 - [ ] Every question of the quiz and every exercise is in the notes, with an answer discussed with the user.
 - [ ] If there is a coding exercise: `uv run pytest` passes, and no private solution is left in the repository.
 - [ ] As many `<details>` as `</details>`, an empty line after `</summary>` and before `</details>`, no backticks inside `<summary>`. Links resolve.
-- [ ] No copied passage. The times agree everywhere.
+- [ ] No copied passage. Every unit and the check have a time, and the sums are right everywhere.
 - [ ] `git diff` shows only intended changes, and no text of the user's lost by accident.
 
 Report briefly: the result, what is solid, what to look at again, and the next step, `/start-textbook N.M`. Remind the user to update the claude.ai Project copies of the changed plan files.

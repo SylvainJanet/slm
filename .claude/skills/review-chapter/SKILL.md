@@ -106,10 +106,11 @@ Correct the notes of the other subchapters, the glossary and the references wher
 
 Only if it is passed, **and the textbook is up to date.** Every textbook box of the chapter must be ticked in `progress.md`. If not, tick the check of the chapter, commit as in step 11, say that the chapter stays open, and set "Next step" to `/start-textbook` for what is missing (N.L, if it is useful to a reader, then the opening of the chapter, `/start-textbook N`). Come back to this step when it is proofread. The user may decide to close anyway: record it in the session log.
 
-1. **What the next chapter needs:** check the tools by running them (the primer, section 5, "Closing"), and the knowledge from the results of the test.
-2. **`plan/roadmap.md`:** items of "Postponed content" due here become done. Compare the hours spent with the estimate; if later estimates should change, propose it, then log the change in "Changes to this roadmap".
-3. **`plan/sources.md`:** statuses up to date.
-4. **`plan/progress.md`:** remove the chapter's list of units and its answered parked questions, and its rows in "Textbook", replaced by one row for the chapter with the total hours of writing; its row in "Chapters" becomes "done", with the total hours given by the user. "Current" says that chapter N is closed; "Next step" is `/start-chapter` with the next number. Session log: result, difficult points to look at again and in which chapter they matter, what you wrote.
+1. **Time:** ask for the time of this check and of anything still marked `–` in the chapter, never estimate it. Record it as in "Recording time" of `plan/workflow.md`: the section "Check" of N.L, the sums of N.L and of the chapter. The total of the chapter goes in the title of `NN-name.md`, and in the textbook as `\studytime` before its `\chapter`.
+2. **What the next chapter needs:** check the tools by running them (the primer, section 5, "Closing"), and the knowledge from the results of the test.
+3. **`plan/roadmap.md`:** items of "Postponed content" due here become done. Compare the hours spent with the estimate; if later estimates should change, propose it, then log the change in "Changes to this roadmap".
+4. **`plan/sources.md`:** statuses up to date.
+5. **`plan/progress.md`:** remove the chapter's list of units and its answered parked questions, and its rows in "Textbook", replaced by one row for the chapter with the total hours of writing; its row in "Chapters" becomes "done", with the total hours of step 1. The time of each unit stays in the notes. "Current" says that chapter N is closed; "Next step" is `/start-chapter` with the next number. Session log: result, difficult points to look at again and in which chapter they matter, what you wrote.
 
 ## Step 11. Verify, report, commit
 

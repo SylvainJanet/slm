@@ -31,7 +31,7 @@ Also run `git status`, and mention uncommitted changes.
 
 Present, in the chat:
 
-1. **Headings.** They follow the notes, with these differences: a heading names a theme, never a video or an article, and personal parts (time spent, wrong predictions) disappear. `\section` is N.M, `\subsection` N.M.1, `\subsubsection` N.M.1.1.
+1. **Headings.** They follow the notes, with these differences: a heading names a theme, never a video or an article, and personal parts (wrong predictions) disappear. `\section` is N.M, `\subsection` N.M.1, `\subsubsection` N.M.1.1.
 2. **Questions, explorations and exercises,** with their number in the notes. Explorations become exercises: the reader predicts, and the result is in the solutions.
 3. **New terms** and **sources**.
 4. **What cannot be published as it is:** copyrighted quotations or images, facts without a source, results that depend on a text to replace. Propose a replacement: a public-domain text, a figure to draw.
@@ -41,6 +41,7 @@ Wait for the user's agreement. They can change any heading.
 ## Step 4. Write the files
 
 - **`MM-short-name.tex`:** the headings, a `\label{sec:short-name}` for the subchapter, and one `\towrite{...}` per passage. A placeholder only says where to look: the section of the notes, the key and range of the source, the tool. No idea, no result, no answer.
+- **Study times:** `\studytime{1h25}` on the line before each `\section` and `\subsection` that has a time in the notes, with the same value. The time of a chapter is added when the chapter closes. If a time is still `–`, ask the user.
 - **Questions and exercises:** empty blocks, with an `id` of a few words in kebab-case, unique in the whole book.
 - **`MM-short-name-answers.tex`:** starts with `\answersfor{sec:short-name}`, then one empty `answer` or `solution` for each `id`, in the same order.
 - **Links between files:** `\input` the subchapter in `NN-name.tex`, and its answers in `backmatter/solutions.tex`, in the order of the book. For a new chapter, `NN-name.tex` has the title, a label and a comment that keeps the place of the opening, and is added to `main.tex`. The opening gets its `\towrite` only with `/start-textbook N`, after the last subchapter: a placeholder there would block the final PDF until then.

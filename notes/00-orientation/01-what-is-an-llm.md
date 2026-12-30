@@ -8,7 +8,7 @@
 
 A language model is a function. Its input is the beginning of a text, cut into pieces called tokens. Its output is a probability for every possible next token. To write text, a program picks one token according to these probabilities, adds it to the input, and calls the function again. Everything a chat assistant writes is produced this way, one token at a time.
 
-## 0.1.2 Overview
+## 0.1.2 Overview (Time: 1h25)
 
 ### 0.1.2.1 From predicting to chatting
 
@@ -89,7 +89,7 @@ For an 8B model, the parameter file takes 8 × 10⁹ parameters × 2 bytes = 16 
 
 </details>
 
-## 0.1.3 Tokens
+## 0.1.3 Tokens (Time: 0h30)
 
 ### 0.1.3.1 Karpathy, [*Deep Dive into LLMs like ChatGPT*, 7:47–14:27](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=467s)
 
@@ -149,7 +149,7 @@ The model receives `9906, 11, 4037, 2065, 0`. Another tokenizer could cut the te
 
 </details>
 
-## 0.1.4 Probabilities and generation
+## 0.1.4 Probabilities and generation (Time: 0h25)
 
 ### 0.1.4.1 Karpathy, [*Deep Dive into LLMs like ChatGPT*, 14:27–20:11](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=867s)
 
@@ -242,7 +242,7 @@ The tokens that the model generates count too, since they are added to the input
 
 </details>
 
-## 0.1.5 Explore
+## 0.1.5 Explore (Time: 1h)
 
 For each one, **write your prediction before looking.** A wrong prediction is the useful part.
 
@@ -342,7 +342,7 @@ For example, imagine two identical networks. One is trained only on geography qu
 
 It is an estimate, not a stored count: most inputs never appear word for word in the training data, so the model has to generalize from similar ones (0.2).
 
-## 0.1.6 Check
+## 0.1.6 Check (Time: 1h15)
 
 ### 0.1.6.1 Questions
 

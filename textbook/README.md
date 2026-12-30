@@ -50,6 +50,7 @@ readers that lock files before building the final version.
 | `\begin{question}{id}`, `\begin{answer}{id}` | Linked in both directions by the same `id`, numbered automatically |
 | `\begin{exercise}{id}`, `\begin{solution}{id}` | The same for exercises |
 | `\exercisecode{ch01-name}` | Links to the problem and the solution on GitHub |
+| `\studytime{1h25}` | On the line before a `\chapter`, `\section` or `\subsection`: the time to study it, small and grey, at the end of the title and in the contents. Write `1h25`, `0h25`, `2h` or `25m` |
 | `\tok{ the}` | A token, with its spaces visible |
 | `\towrite{...}` | Placeholder: replace it by the text |
 
