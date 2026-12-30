@@ -47,20 +47,19 @@ Details of each unit are in its subchapter's primer. When the chapter closes, th
 - [ ] 0.5c explore
 - [ ] check: `/review-subchapter 0.5`
 
-### 0.6 Measuring and running a model (≈2 h; spent: –)
+### 0.6 Measuring and running a model (≈2.5 h; spent: –)
 
 - [ ] 0.6a evaluation
 - [ ] 0.6b inference efficiency
-- [ ] 0.6c explore
+- [ ] 0.6c end of the *Deep Dive* video
+- [ ] 0.6d explore
 - [ ] check: `/review-subchapter 0.6`
 
 ### 0.7 The map, and the final check (≈2.5 h; spent: –)
 
-- [ ] 0.7a closing video
-- [ ] 0.7b draw the map from memory
-- [ ] 0.7c write "Map of the pipeline"
-- [ ] 0.7d final check
-- [ ] 0.7e close the chapter
+- [ ] 0.7a draw the map from memory
+- [ ] 0.7b write "Map of the pipeline"
+- [ ] check of the chapter: `/review-chapter 0`
 
 ## Parked questions
 
@@ -103,6 +102,7 @@ Newest first.
 
 | Date | Done | Hours |
 |---|---|---|
+| 2026-12-30 | Skill `/review-chapter` written: completeness, test on every concept and on the links between subchapters, exercises, "Done when" with evidence, closing. The last subchapter of a chapter now only sums up: the end of the *Deep Dive* video moves from 0.7 to 0.6 (new unit 0.6c), and 0.7d and 0.7e become `/review-chapter 0`. Workflow, `CLAUDE.md`, skills and templates updated accordingly | not reported |
 | 2026-12-30 | Skill `/review-subchapter` written: notes as a whole, coverage of the primer, quiz with mostly new questions, new exercises where relevant, then questions, exercises and answers added to the notes. The check of a subchapter is no longer a unit and has no letter. Workflow, `CLAUDE.md`, skills and templates updated accordingly | not reported |
 | 2026-12-30 | Units "write the notes" removed from 0.1 to 0.6: the notes are written during each unit and reviewed with it. The check takes the freed letter (0.1f becomes 0.1e). Workflow, `CLAUDE.md`, skills and templates updated accordingly | not reported |
 | 2026-12-30 | Unit 0.1d: explorations, reviewed. How text is cut: predictions and observations. What comes next: explored freely, at my choice without the five written items, then discussed (what the probabilities measure). Claude wrote the explanations after the discussion, made 1 glossary entry more precise and added 3 references. `CLAUDE.md` now allows a short, attributed quotation | 1 h |

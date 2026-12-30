@@ -1,6 +1,6 @@
 ---
 name: review-subchapter
-description: Check a whole subchapter of the SLM project once all its units are reviewed - review the notes as a whole, verify that everything in the primer is covered, quiz the user in chat without notes with mostly new questions, give new exercises where relevant, then add the questions, exercises and answers to the notes. Use only when the user asks to review, check or be quizzed on a subchapter, e.g. "/review-subchapter 0.1". For one unit use review-unit. Not for the closing subchapter of a chapter.
+description: Check a whole subchapter of the SLM project once all its units are reviewed - review the notes as a whole, verify that everything in the primer is covered, quiz the user in chat without notes with mostly new questions, give new exercises where relevant, then add the questions, exercises and answers to the notes. Use only when the user asks to review, check or be quizzed on a subchapter, e.g. "/review-subchapter 0.1". For one unit use review-unit. For the last subchapter of a chapter, or a whole chapter, use review-chapter.
 argument-hint: "[subchapter, e.g. 0.1]"
 arguments: subchapter
 ---
@@ -20,7 +20,7 @@ Stop and tell the user, without changing anything, if:
 - **The number is missing or not listed** in `progress.md`. For a unit such as 0.1c, point to `/review-unit`.
 - **A unit is not ticked.** List the units left, and point to `/review-unit`.
 - **The check is already ticked.** Say so, and ask whether to quiz again. New questions are then added after the existing ones.
-- **It is the closing subchapter of the chapter.** Its final check follows section 5 of the chapter primer: point to `/review-unit` with the unit concerned.
+- **It is the last subchapter of the chapter.** It is checked together with the whole chapter: point to `/review-chapter`.
 
 ## Step 2. Review the notes as a whole
 

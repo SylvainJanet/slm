@@ -7,7 +7,8 @@ is reached; its tests fail until the functions are written.
 
 Exercises of the check of a subchapter are named `chNN-check-M-name/`, where `M`
 is the subchapter (`ch01-check-3-name/` for 1.3), and are created by
-`/review-subchapter`.
+`/review-subchapter`. Those of the check of a whole chapter are named
+`chNN-final-name/`, and are created by `/review-chapter`.
 
 - Exercises never import from `project/`, or from each other.
 - Python file names are unique across all exercises, for example

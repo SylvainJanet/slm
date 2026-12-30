@@ -49,7 +49,7 @@ Style: plain words, short sentences, no unexplained jargon. The reader has a sol
 
 ## 3. Coverage
 
-Checked in <last unit>.
+Checked by `/review-chapter <N>`.
 
 | Concept in the roadmap | Subchapter |
 |---|---|
@@ -71,7 +71,7 @@ Checked in <last unit>.
 
 ## 5. Final check
 
-Done in <N>.<last>, the closing subchapter.
+Done with `/review-chapter <N>`, after the units of <N>.<last>. It also tests every concept with new questions, and gives new exercises where relevant.
 
 **Without notes**
 1. <each "Done when" criterion of the roadmap, with the evidence expected: test output, plot, derivation or explanation>

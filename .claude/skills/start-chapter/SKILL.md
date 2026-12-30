@@ -22,7 +22,7 @@ Stop and tell the user, without changing anything, if:
 
 - **The number is missing or not in the roadmap** (chapters 0 to 17). Say which chapter comes next according to `plan/progress.md`.
 - **The chapter was already started:** `plan/primers/chNN.md` exists, or `progress.md` says "in progress" or "done". Never overwrite its files. Say what exists and what the next unit is. If files are missing because an earlier run was interrupted, list them and offer to complete only those.
-- **The previous chapter is not closed:** its row in `progress.md` is not "done". List what is left: unchecked units, "Done when" criteria, its items in `plan/sources.md` that are still `planned`. The next chapter starts only when these are met. If the user explicitly decides to start anyway, continue, and record that decision and what was left in the session log.
+- **The previous chapter is not closed:** its row in `progress.md` is not "done". Point to `/review-chapter`, and list what is left: unchecked units, "Done when" criteria, its items in `plan/sources.md` that are still `planned`. The next chapter starts only when these are met. If the user explicitly decides to start anyway, continue, and record that decision and what was left in the session log.
 
 Also run `git status`. If there are uncommitted changes, mention them, so that they are not mixed with this work.
 
@@ -67,7 +67,7 @@ Keep track of what you could not verify: it goes into "Still open" (step 5). Nev
 - 2 to 4 hours each, on one theme, with one question it answers.
 - Ordered so that nothing is used before it is introduced. State the dependencies.
 - The project milestone gets its own subchapter.
-- **The last subchapter always closes the chapter, without exception.** It introduces nothing new. Its units: closing material if there is any; a summary of the whole chapter from memory; the final check (every "Done when" criterion, then the questions that prepare the next chapter); closing (the list in "Closing a chapter" of `plan/workflow.md`). Plan 2 to 3 hours.
+- **The last subchapter only sums up the chapter, without exception.** It contains nothing new to study: no reading, video, extra or milestone, not even a "closing" video. All of these go to earlier subchapters. Its units: a summary of the whole chapter from memory, then compared with the notes; the "Notes to write" of the roadmap that give an overview. It ends with the check of the chapter, not a unit: in `progress.md`, a last box without a letter, ``check of the chapter: `/review-chapter N` ``. Plan 2 to 3 hours, more for a long chapter.
 
 **Units** (N.1a, N.1b, ...)
 - 30 to 90 minutes, one action, one visible result. A unit with several exercises may take longer.
@@ -129,7 +129,7 @@ Check each point by reading the files or running a command, and correct what fai
 
 - [ ] Everything on the list of step 2 is in the primer, with a subchapter. Check the concepts one by one against the roadmap.
 - [ ] Every "Done when" criterion appears in the final check, word for word or more precise.
-- [ ] The last subchapter closes the chapter, with its summary, final check and closing units, in the primer, `progress.md`, the roadmap and the notes files.
+- [ ] The last subchapter only sums up: a summary, then `/review-chapter N`, and nothing new to study. It is in the primer, `progress.md`, the roadmap and the notes files.
 - [ ] Every exercise of the roadmap's chapter is in a unit, and named in its line of `progress.md`.
 - [ ] Every item of `sources.md` for chapter N is in the readings of a subchapter; no video has a gap.
 - [ ] Every link in the new or changed text opens.

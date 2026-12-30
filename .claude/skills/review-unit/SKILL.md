@@ -1,6 +1,6 @@
 ---
 name: review-unit
-description: Review a unit of the SLM project that the user has finished - discuss the questions, replace pasted transcripts by a summary, check explorations and exercises, answer further questions, update glossary, references and progress, then offer to commit. Use only when the user asks to review a unit or says a unit is done, e.g. "/review-unit 0.1c". For the questions alone use review-questions, for code alone review-exercises, for a whole subchapter review-subchapter.
+description: Review a unit of the SLM project that the user has finished - discuss the questions, replace pasted transcripts by a summary, check explorations and exercises, answer further questions, update glossary, references and progress, then offer to commit. Use only when the user asks to review a unit or says a unit is done, e.g. "/review-unit 0.1c". For the questions alone use review-questions, for code alone review-exercises, for a whole subchapter review-subchapter, for a whole chapter review-chapter.
 argument-hint: "[unit, e.g. 0.1c]"
 arguments: unit
 ---
@@ -20,7 +20,7 @@ Stop and tell the user, without changing anything, if:
 - **The unit is missing or not listed** in `progress.md`. Say which unit comes next.
 - **The unit is not done:** its answers, observations or code are empty (an *understanding* question may be left for the check). Say exactly what is missing. Never fill it in.
 - **The file does not match what they say** ("I fixed it", "I updated the time", but nothing changed on disk). The edits are probably unsaved in their editor. Ask them to save before you write to that file: otherwise one version overwrites the other.
-- **It is a whole subchapter** (0.1, without a letter). Point to `/review-subchapter`.
+- **It is a whole subchapter** (0.1, without a letter). Point to `/review-subchapter`, or to `/review-chapter` for a whole chapter.
 - **It is already ticked.** Say so, and ask what to review again.
 
 If an earlier unit is unchecked, mention it and continue if the user wants to.
@@ -32,7 +32,7 @@ The kind of unit decides which steps apply:
 | Study (video, text) | All, except 4 |
 | Exploration without code | 4, then 5 to 9 |
 | Exercise | `/review-exercises $unit`, then 5 to 9 |
-| Summary, final check or closing (closing subchapter) | Follow section 5 of the chapter primer and "Closing a chapter" in `plan/workflow.md`, without notes, one question at a time. Then 7 to 9 |
+| Summary of the chapter (last subchapter) | Was it written from memory first? Compare it with the notes of all the subchapters: what is missing, wrong, or in the wrong place. Point it out with hints, without rewriting. Then 6 to 9 |
 | Project milestone | Not covered here. Review it against the primer's criteria, without rewriting the user's code |
 
 ## Step 2. Look at the material
@@ -101,7 +101,7 @@ Before parking a question, check in the roadmap that the chapter really covers i
 ## Step 8. Progress
 
 - **Time:** the user writes it in the title of the notes, `(Time: 1h55)`, as the total of the subchapter. The time of this unit is the difference with `progress.md`. If the title did not change, ask. Never estimate it. The user may want the review counted too.
-- **`plan/progress.md`:** tick the unit, unless something is still to be corrected or an exercise is unfinished. Update "Next step" (after the last unit of a subchapter: `/review-subchapter N.M`), the time of the subchapter, the hours of the chapter (sum of its subchapters and of its overview) and the session log: what was done, what you wrote for the user, the time.
+- **`plan/progress.md`:** tick the unit, unless something is still to be corrected or an exercise is unfinished. Update "Next step" (after the last unit of a subchapter: `/review-subchapter N.M`, or `/review-chapter N` if it is the last subchapter), the time of the subchapter, the hours of the chapter (sum of its subchapters and of its overview) and the session log: what was done, what you wrote for the user, the time.
 - **`plan/sources.md`:** the items or time ranges studied become `done`.
 
 ## Step 9. Verify, report, commit

@@ -122,7 +122,7 @@ Lengths and chapter marks checked on YouTube on 2026-12-29. For the Dubois lectu
 | 42:52–59:23 | Llama 3.1, a base model | 0.3 | planned |
 | 59:23–2:07:28 | Conversations, hallucinations, other weaknesses | 0.4 | planned |
 | 2:07:28–3:09:39 | Reinforcement learning, reasoning, RLHF | 0.5 | planned |
-| 3:09:39–3:31:23 | What comes next; summary | 0.7 | planned |
+| 3:09:39–3:31:23 | What comes next; summary | 0.6 | planned |
 
 ### Yann Dubois, [*Building Large Language Models*](https://www.youtube.com/watch?v=9vM4p9NN0Ts) (Stanford CS229, 1:44:31)
 

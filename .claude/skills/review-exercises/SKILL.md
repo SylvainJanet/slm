@@ -60,5 +60,5 @@ An exercise is finished when all tests pass, the README's other results are ther
 
 - Delete the temporary folder.
 - Report: result, what was corrected and by whom, tests added, exercises of the unit that remain.
-- **As a step of `/review-unit` or `/review-subchapter`:** go back to it.
+- **As a step of `/review-unit`, `/review-subchapter` or `/review-chapter`:** go back to it.
 - **Alone:** do not tick the unit. Say that `/review-unit $unit` does the rest, once all its exercises are finished.

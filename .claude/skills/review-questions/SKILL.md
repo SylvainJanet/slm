@@ -60,5 +60,5 @@ Show the user what changed in substance, so that they can object.
 
 ## Step 5. End
 
-- **As a step of `/review-unit` or `/review-subchapter`:** go back to it. It updates the glossary, the progress and the commit.
+- **As a step of `/review-unit`, `/review-subchapter` or `/review-chapter`:** go back to it. It updates the glossary, the progress and the commit.
 - **Alone:** report which answers are final and which points were difficult. Do not tick the unit. Say that `/review-unit $unit` does the rest.

@@ -116,13 +116,15 @@ Then ask whether to commit, directly on `main` like the rest of this project. Do
 
 ## The closing subchapter
 
-The last subchapter of a chapter brings it together and closes it. It introduces nothing new. Prepare it like the others, with these differences:
+The last subchapter of a chapter only sums it up: it contains nothing new to study. Prepare it like the others, with these differences:
 
 - **Step 1:** every other subchapter of the chapter must have passed its check.
-- **Step 2:** also list what is not finished in the whole chapter: rows of "Still open" that are not settled, items of `plan/sources.md` still `planned`, postponed content still open, exercises whose tests fail, concepts without a glossary entry. Put this list in the primer, in the closing unit.
-- **Terms:** "None." **Questions:** those of the final check, section 5 of the chapter primer, grouped by subchapter, plus the points that the reviews show were difficult.
-- **Units:** closing material if there is any; a summary of the chapter from memory, then compared with the notes; the final check without notes, one "Done when" criterion at a time, with its evidence; closing the chapter, following "Closing a chapter" in `plan/workflow.md`.
-- **Notes:** the skeleton has a place for the summary and one for each "Done when" criterion.
+- **Step 1, too:** if its plan contains something new to study, stop and propose to move it to an earlier subchapter.
+- **Step 2:** also list what is not finished in the whole chapter: rows of "Still open" that are not settled, items of `plan/sources.md` still `planned`, postponed content still open, exercises whose tests fail, concepts without a glossary entry. Put this list in the primer, before the units.
+- **Terms:** "None." **Readings:** the user's own notes only. **Questions:** "None": those of the final check are prepared by `/review-chapter`, and must not be shown before.
+- **Units:** a summary of the whole chapter from memory, in a form that suits it (map, text, table of what depends on what), then compared with the notes and completed. Say what the summary must cover, without giving its content.
+- **Check:** `/review-chapter N` instead of `/review-subchapter N.M`.
+- **Notes:** the skeleton has a place for the summary, and an empty "Check" section with "Every concept, briefly", "Questions", "Exercises" and "Done when" (one line per criterion).
 
 If the chapter has no closing subchapter, it is a mistake: propose adding one before continuing.
 

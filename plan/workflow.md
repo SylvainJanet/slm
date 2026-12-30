@@ -28,7 +28,7 @@ How I use Claude Code to go through `plan/roadmap.md`, one subchapter at a time.
 ```
 slm/
 ├── CLAUDE.md             # instructions Claude Code loads at the start of every session
-├── .claude/skills/       # commands for Claude Code: /start-chapter, /start-subchapter, /start-exercise, /review-unit, /review-questions, /review-exercises, /review-subchapter
+├── .claude/skills/       # commands for Claude Code: /start-chapter, /start-subchapter, /start-exercise, /review-unit, /review-questions, /review-exercises, /review-subchapter, /review-chapter
 ├── plan/
 │   ├── roadmap.md        # what to learn and build
 │   ├── workflow.md       # this file
@@ -124,19 +124,23 @@ I can ask for more at any time: "Give me three more practice questions on 0.1b",
 
 From Chapter 4, when the chapter has one. It gets its own subchapter. Agree on the design in plan mode before any file changes: "Here is the milestone. Let's agree on the design first."
 
-### Closing a chapter
+### The last subchapter, and closing a chapter
 
-**The last subchapter of every chapter closes it.** It introduces nothing new: I summarize the chapter from memory, pass the final check without notes, then we close the chapter:
+**The last subchapter of every chapter only sums it up.** It contains nothing new to study: no reading, no video, no extra. Those go to earlier subchapters. It has two parts:
 
-1. Check every "Done when" criterion with evidence: test output, plots, or my own explanation. "Check each 'Done when' criterion and show me the evidence."
-2. Check that every concept in the chapter primer's coverage table was covered.
-3. Check that the chapter's items in "Postponed content" and in `sources.md` are done, or moved again.
-4. Check that I have what the next chapter needs (knowledge and tools).
-5. Check that every extra question and exercise is done or dropped.
-6. Compare the hours spent with the estimate, and revise the next estimates if needed.
-7. In `progress.md`, remove the chapter's list of units and keep its row in the table.
+1. **Its units:** I write a summary of the whole chapter from memory (a map, a text, a table), then compare it with my notes and complete it. Reviewed with `/review-unit`, like any unit.
+2. **The check of the chapter,** with `/review-chapter 0` (skill `.claude/skills/review-chapter/`). It replaces `/review-subchapter` for this last subchapter, because it covers all of them:
 
-The next chapter starts only when every criterion is met.
+| Step | What happens |
+|---|---|
+| Completeness | Every concept, question, source, exercise, extra, postponed item and parked question due in the chapter was covered; the notes of the subchapters agree with each other |
+| Test, without notes | A quick round on every concept, then questions that connect several subchapters. New questions, not those of the earlier checks |
+| Exercises | One or two, combining several subchapters, when the chapter suits them |
+| "Done when" | Every criterion of the roadmap, one at a time, with its evidence: test output, plots, or my own explanation |
+| Notes | Only then, Claude adds the questions, exercises, answers and evidence to the notes of the last subchapter |
+| Closing | What the next chapter needs is ready; hours are compared with the estimate, and the next estimates revised if needed; the chapter's list of units leaves `progress.md`, and its row becomes "done" |
+
+It can take several sessions. The next chapter starts only when every criterion is met. If one is not, I go back to the subchapter concerned.
 
 **When stuck, at any step:** "Give me one hint, not the solution." Ask for the next hint only after trying again.
 

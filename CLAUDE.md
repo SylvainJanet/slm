@@ -27,8 +27,8 @@ learning project: my understanding matters more than finishing quickly.
   (tokenizer, model, gradients, optimizers, training loop).
 - Do not write my part unless I explicitly ask for it. Leave a function
   signature and docstring for me to fill in.
-- When reviewing a unit or a subchapter (`/review-unit`,
-  `/review-subchapter`), you also write the summary that
+- When reviewing a unit, a subchapter or a chapter (`/review-unit`,
+  `/review-subchapter`, `/review-chapter`), you also write the summary that
   replaces a transcript I pasted, the glossary entries, the references, and the
   final answers to the questions, but only once I have understood them.
 - When I am stuck, give one hint at a time. Show a solution only if I ask.
@@ -90,12 +90,15 @@ add questions or exercises as described in "Extra practice" in
 
 The project milestone, if the chapter has one, gets its own subchapter.
 
-The last subchapter of every chapter closes it: summary from memory, final
-check, closing. It introduces nothing new.
+The last subchapter of every chapter only sums it up: a summary from memory, then
+the check of the whole chapter. It contains nothing new to study, not even an
+extra: that goes to an earlier subchapter.
 
-Closing a chapter: check every "Done when" criterion, with evidence (test output,
-plots, or my own explanation), and the chapter's items in `sources.md`. Do not
-start the next chapter until they are all met.
+Checking and closing a chapter: `/review-chapter N` (detailed in
+`.claude/skills/review-chapter/`). Test me on every concept of the chapter and on
+the links between subchapters, then check every "Done when" criterion, with
+evidence (test output, plots, or my own explanation), and the chapter's items in
+`sources.md`. Do not start the next chapter until they are all met.
 
 Work on the current subchapter only.
 
