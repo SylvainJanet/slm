@@ -48,12 +48,12 @@ its result.
 | Command | Effect |
 |---|---|
 | `\newterm{token}`, `\newterm[tokens]{token}` | First use of a term: emphasized, linked to the glossary. The optional text replaces the printed form |
-| `\term{token}`, `\term[tokens]{token}` | Later use, optional: looks like normal text, still linked |
-| `\textcite[p. 3]{key}`, `\parencite[p. 3]{key}` | Citation in the sentence, or in parentheses. Only the sources cited are in the bibliography, with every page where they are cited |
+| `\term{token}`, `\term[tokens]{token}` | Later use, optional: a fine dotted underline, still linked |
+| `\textcite[p. 3]{key}`, `\parencite[p. 3]{key}` | Citation in the sentence, or in parentheses. A note at the bottom of the page is added automatically, with the title and the number of the source in the bibliography: one per source and per page, numbered from 1 in each chapter. Only the sources cited are in the bibliography, with every page where they are cited |
 | `\enquote{...}` | Short quotation, followed by its citation. For a longer one: `sourcequote`, below |
 | `\begin{question}{id}`, `\begin{answer}{id}` | Linked in both directions by the same `id`, numbered automatically |
 | `\begin{exercise}{id}`, `\begin{solution}{id}` | The same for exercises |
-| `\exercisecode{numpy-basics}` | Links to the problem and the solution on GitHub |
+| `\exercisecode{numpy-basics}` | A sentence with links to the problem and the solution on GitHub, and the address of the folder that contains both |
 | `\topic{maths}` | What a part teaches: `llm`, `maths` or `software`. On the line before `\chapter` if the whole chapter has one topic; otherwise before each of its `\section`, and not before the chapter. The build warns if this is not followed. An icon before the title, and the name in small grey letters, also in the contents |
 | `\partlink{sec:name}` | Number, title and page of a chapter or subchapter that exists, with a link. Used for the descriptions of the chapters in the introduction |
 | `\studytime{1h25}` | On the line before a `\chapter`, `\section` or `\subsection`: the time to study it, small and grey, at the end of the title and in the contents. Write `1h25`, `0h25`, `2h` or `25m` |
@@ -108,6 +108,17 @@ readers may lack. They can skip what they know, and the links bring them back.
 - **Files:** `chapters/NN-name/maths-name.tex` for a subchapter,
   `chapters/maths-name/maths-name.tex` for the opening of a chapter, or
   `software-`. The others keep the names of the notes, numbers included.
+
+## Reading on paper
+
+The book must also work once printed, where nothing can be clicked: a link always
+comes with a page, a number, an alphabetical list or a full address. Do not hide
+an address behind words with `\href`: use `\url`, or cite the page as a source.
+
+- The notes of a voice are printed after its end: if it covers several pages, on
+  the last one.
+- In the caption of a figure, the number of the source is printed directly,
+  without a note.
 
 ## Sources and copyright
 

@@ -63,7 +63,8 @@
 
 \RequirePackage[
   backend=biber, style=authoryear, sorting=nyt,
-  maxcitenames=2, maxbibnames=99, backref=true, backrefstyle=none, dashed=false
+  maxcitenames=2, maxbibnames=99, backref=true, backrefstyle=none, dashed=false,
+  labelnumber=true, pagetracker=page
 ]{biblatex}
 % A page without a date is cited as "n.d.", not with the year it was visited.
 \DeclareLabeldate{\field{date}\field{year}\literal{nodate}}
@@ -76,13 +77,20 @@
 \DeclareCiteCommand{\cite}
   {\usebibmacro{prenote}}
   {\usebibmacro{citeindex}%
-   \printtext[citehyperref]{\usebibmacro{cite}\usebibmacro{lastpostnote}}}
+   \printtext[citehyperref]{\usebibmacro{cite}\usebibmacro{lastpostnote}}%
+   \usebibmacro{citenote}}
   {\multicitedelim}
   {}
-\DeclareCiteCommand{\parencite}[\mkbibparens]
-  {\usebibmacro{prenote}}
+% Its notes come after the parenthesis: they wait in \textbook@marks.
+\let\textbook@marks\@empty
+\newcommand{\textbook@parens}[1]{%
+  \mkbibparens{#1}\textbook@marks\global\let\textbook@marks\@empty}
+\DeclareCiteCommand{\parencite}[\textbook@parens]
+  {\global\let\textbook@marks\@empty\booltrue{textbook@collect}%
+   \usebibmacro{prenote}}
   {\usebibmacro{citeindex}%
-   \printtext[citehyperref]{\usebibmacro{cite}\usebibmacro{lastpostnote}}}
+   \printtext[citehyperref]{\usebibmacro{cite}\usebibmacro{lastpostnote}}%
+   \usebibmacro{citenote}}
   {\multicitedelim}
   {}
 \DeclareCiteCommand{\textcite}
@@ -96,9 +104,86 @@
      \printtext[parens]{%
        \usebibmacro{prenote}%
        \usebibmacro{cite:labeldate+extradate}%
-       \usebibmacro{lastpostnote}}}}
+       \usebibmacro{lastpostnote}}}%
+   \usebibmacro{citenote}}
   {\textcitedelim}
   {}
+% For a reader on paper: a note at the bottom of the page gives the title of the
+% source and its number in the bibliography. One note per source and per page: if
+% the source is cited again on this page, the number of the note is repeated.
+\newbool{textbook@collect}
+\newcommand{\textbook@emit}[2]{% #1: separator from the previous mark, #2: mark
+  \ifbool{textbook@collect}
+    {\ifx\textbook@marks\@empty\else\gappto\textbook@marks{#1}\fi
+     \gappto\textbook@marks{#2}}
+    {#2}}
+\newcount\textbook@citenotes % of the whole book, for the links
+\newbibmacro*{citenote}{%
+  \ifdefined\@captype
+    \edef\textbook@mark{{\thefield{labelnumber}}{\thefield{entrykey}}}% no notes in a figure
+    \expandafter\textbook@emitnumber\textbook@mark
+  \else
+    \edef\textbook@lastinst{%
+      \ifcsdef{citenoteinst@\thefield{entrykey}}
+        {\csuse{citenoteinst@\thefield{entrykey}}}{0}}%
+    \ifsamepage{\value{instcount}}{\textbook@lastinst}
+      {}
+      {\stepcounter{footnote}%
+       \global\advance\textbook@citenotes\@ne
+       \csxdef{citenote@\thefield{entrykey}}%
+         {{\the\value{footnote}}{\the\textbook@citenotes}}%
+       \csxdef{citenoteinst@\thefield{entrykey}}{\the\value{instcount}}%
+       \savefield{title}{\textbook@title}%
+       \ifboolexpr{ test {\ifentrytype{article}} or test {\ifentrytype{inproceedings}} }
+         {\def\textbook@format{\noexpand\mkbibquote}}%
+         {\def\textbook@format{\noexpand\mkbibemph}}%
+       \protected@xdef\textbook@note{\noexpand\textbook@printnote
+         \csuse{citenote@\thefield{entrykey}}%
+         {\textbook@format{\expandonce\textbook@title}}%
+         {\thefield{labelnumber}}{\thefield{entrykey}}}%
+       \ifnum\textbook@voicedepth=\z@
+         \textbook@note
+       \else
+         \expandafter\gappto\expandafter\textbook@waitingnotes
+           \expandafter{\textbook@note}%
+       \fi}%
+    \expandafter\expandafter\expandafter\textbook@emitnote
+      \csname citenote@\thefield{entrykey}\endcsname
+  \fi}
+\newcommand{\textbook@emitnumber}[2]{\textbook@emit{}{\space\textbook@bibnumber{#1}{#2}}}
+\newcommand{\textbook@emitnote}[2]{%
+  \textbook@emit{\textsuperscript{\normalfont,}}{\textbook@notemark{#1}{#2}}}
+\newcommand{\textbook@notemark}[2]{%
+  \textsuperscript{\normalfont\hyperlink{citenote.#2}{#1}}}
+\newcommand{\textbook@bibnumber}[2]{%
+  \hyperlink{cite.\the\c@refsection @#2}{[#1]}}
+% #1: number of the note, #2: of the link, #3: title, #4 and #5: number and key.
+\newcommand{\textbook@printnote}[5]{%
+  \footnotetext[#1]{\raisebox{\baselineskip}[0pt][0pt]{\hypertarget{citenote.#2}{}}%
+    #3, \textbook@bibnumber{#4}{#5}}}
+% Inside a voice, the notes wait for its end: otherwise LaTeX would print them at
+% the bottom of the panel. If the voice covers several pages, they are on the last.
+\newcount\textbook@voicedepth
+\let\textbook@waitingnotes\@empty
+\newcommand{\textbook@flushnotes}{%
+  \ifnum\textbook@voicedepth=\z@
+    \ifx\textbook@waitingnotes\@empty\else\nobreak\fi % same page as the voice
+    \textbook@waitingnotes \global\let\textbook@waitingnotes\@empty
+  \fi}
+% The number of each entry of the bibliography.
+\DeclareFieldFormat{labelnumberwidth}{\mkbibbrackets{#1}}
+\defbibenvironment{bibliography}
+  {\list
+     {\printtext[labelnumberwidth]{\printfield{labelnumber}}}
+     {\setlength{\labelwidth}{\labelnumberwidth}%
+      \setlength{\leftmargin}{\labelwidth}%
+      \setlength{\labelsep}{\biblabelsep}%
+      \addtolength{\leftmargin}{\labelsep}%
+      \setlength{\itemsep}{\bibitemsep}%
+      \setlength{\parsep}{\bibparsep}}%
+      \renewcommand*{\makelabel}[1]{\hss##1}}
+  {\endlist}
+  {\item}
 % Long addresses are cut at the end of a line.
 \setcounter{biburllcpenalty}{7000}
 \setcounter{biburlucpenalty}{8000}
@@ -310,10 +395,13 @@
     \textbf{\textit{\ifblank{#1}{\glsentrytext{#2}}{#1}}}}%
   \endgroup}
 
-% \term{key}, \term[text]{key}: later use. Looks like normal text, still linked.
+% \term{key}, \term[text]{key}: later use, with a fine dotted underline.
+\RequirePackage{lua-ul}
+\newunderlinetype\termunderline{\cleaders\hbox to 2pt{%
+  \hss{\color{termcolour}\vrule height -1.6pt depth 2.3pt width 0.8pt}\hss}}
 \newrobustcmd{\term}[2][]{%
   \begingroup\hypersetup{linkcolor=.}%
-  \glslink{#2}{\ifblank{#1}{\glsentrytext{#2}}{#1}}%
+  \glslink{#2}{{\termunderline\ifblank{#1}{\glsentrytext{#2}}{#1}}}%
   \endgroup}
 
 % In the draft, the glossary also lists the terms not used in the text yet.
@@ -330,7 +418,12 @@
 \tcbset{
   voice/.style={
     enhanced, breakable, parbox=false,
-    before skip=\bigskipamount, after skip=\bigskipamount},
+    before skip=\bigskipamount,
+    before upper={\advance\textbook@voicedepth\@ne},
+    after={% as "after skip" of tcolorbox, with the notes first
+      \tcb@parfillskip@check\par
+      \ifvmode\textbook@flushnotes\nointerlineskip
+        \addvspace{\glueexpr\bigskipamount-\parskip}\fi}},
   voice panel/.style={
     voice, sharp corners, boxrule=0.4pt, colframe=#1!40, colback=#1!6,
     left=3.5mm, right=3.5mm, top=1.5mm, bottom=1.5mm}}
@@ -405,8 +498,13 @@
 \newcommand{\learnmore}[1]{%
   \par\smallskip\noindent{\sffamily\small\faArrowRight\enspace\partlink{#1}}\par}
 
+% The page of a link, after a dash: "Answer – p. 9". \pagelink* is for a text that
+% is already a link. The dash is never at the start of a line.
+\NewDocumentCommand{\pagelink}{s m}{%
+  ~-- p.~\IfBooleanTF{#1}{\pageref*{#2}}{\pageref{#2}}}
+
 % \partlink{sec:name}: number, title and page of a chapter or subchapter.
-\newrobustcmd{\partlink}[1]{\hyperref[#1]{\ref*{#1} \nameref*{#1}}, p.~\pageref{#1}}
+\newrobustcmd{\partlink}[1]{\hyperref[#1]{\ref*{#1} \nameref*{#1}}\pagelink{#1}}
 
 % \futureref[The title]{sec:name}: the same link, anywhere in the text.
 \newrobustcmd{\futureref}[2][]{%
@@ -415,7 +513,7 @@
        {\PackageWarning{textbook}{No section and no chapter given for future: #2}}
        {\PackageInfo{textbook}{Future section not written yet: #2}}%
      #1}
-    {\hyperref[#2]{\ref*{#2} \nameref*{#2}, p.~\pageref*{#2}}}}
+    {\hyperref[#2]{\ref*{#2} \nameref*{#2}\pagelink*{#2}}}}
 
 % --- Questions and exercises ---------------------------------------------------
 % An answer has the same id as its question, a solution as its exercise.
@@ -434,22 +532,22 @@
 
 \NewDocumentEnvironment{question}{m}
   {\itemheading{\refstepcounter{question}\label{q:#1}}%
-     {Question \thequestion}{\hyperref[a:#1]{Answer}, p.~\pageref{a:#1}}}
+     {Question \thequestion}{\hyperref[a:#1]{Answer}\pagelink{a:#1}}}
   {\par\addvspace{\medskipamount}}
 
 \NewDocumentEnvironment{answer}{m}
   {\itemheading{\phantomsection\label{a:#1}}%
-     {Answer \ref*{q:#1}}{\hyperref[q:#1]{Question}, p.~\pageref{q:#1}}}
+     {Answer \ref*{q:#1}}{\hyperref[q:#1]{Question}\pagelink{q:#1}}}
   {\par\addvspace{\medskipamount}}
 
 \NewDocumentEnvironment{exercise}{m}
   {\itemheading{\refstepcounter{exercise}\label{e:#1}}%
-     {Exercise \theexercise}{\hyperref[s:#1]{Solution}, p.~\pageref{s:#1}}}
+     {Exercise \theexercise}{\hyperref[s:#1]{Solution}\pagelink{s:#1}}}
   {\par\addvspace{\medskipamount}}
 
 \NewDocumentEnvironment{solution}{m}
   {\itemheading{\phantomsection\label{s:#1}}%
-     {Solution \ref*{e:#1}}{\hyperref[e:#1]{Exercise}, p.~\pageref{e:#1}}}
+     {Solution \ref*{e:#1}}{\hyperref[e:#1]{Exercise}\pagelink{e:#1}}}
   {\par\addvspace{\medskipamount}}
 
 % \answersfor{sec:name}: heading of a subchapter in the answers.
@@ -457,15 +555,18 @@
 
 % --- Code on GitHub ------------------------------------------------------------
 
-\newcommand{\repositoryurl}{https://github.com/SylvainJanet/slm}
+\newcommand{\repositoryname}{github.com/SylvainJanet/slm}
+\newcommand{\repositoryurl}{https://\repositoryname}
 \newcommand{\repositoryref}{main} % branch or tag that the links point to
-\newcommand{\codefolder}[2]{%
-  \href{\repositoryurl/tree/\repositoryref/textbook/exercises/#1/#2}}
 
-% \exercisecode{numpy-basics}: links to the empty problem and to the solution.
+% \exercisecode{numpy-basics}: links to the empty problem and to the solution,
+% then the address of the folder that contains both, for a reader on paper. The
+% sentence is the author's.
+\newcommand{\codefolder}{tree/\repositoryref/textbook/exercises}
 \newcommand{\exercisecode}[1]{%
-  \par\noindent{\sffamily\small Code:
-  \codefolder{#1}{problem}{problem}, \codefolder{#1}{solution}{solution}}\par}
+  \par\noindent The \href{\repositoryurl/\codefolder/#1/problem}{problem setup} and
+  \href{\repositoryurl/\codefolder/#1/solution}{solution} can be found here:
+  \href{\repositoryurl/\codefolder/#1}{\nolinkurl{\repositoryname/\codefolder/#1}}\par}
 
 % --- Tokens ------------------------------------------------------------------
 

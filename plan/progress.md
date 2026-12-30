@@ -118,6 +118,7 @@ Newest first.
 
 | Date | Done | Hours |
 |---|---|---|
+| 2026-12-30 | Textbook: usable on paper. Notes at the bottom of the page for the sources, numbered bibliography, full addresses of the code exercises, dotted underline for the terms of the glossary. Margins kept as they are, to look at again later | not reported |
 | 2026-12-30 | Textbook: each chapter and subchapter has a topic (LLMs, maths, software), numbered together in the order of the book, from Chapter 1. Skill `/plan-lesson` written, for the subjects I know and have no notes on. Parts on maths and software are added for the reader, or short panels when a few lines are enough. Workflow, `CLAUDE.md`, roadmap and skills updated accordingly | not reported |
 | 2026-12-30 | Textbook: seven voices replace the first three (direct, quotation, summary, side remark, from the future, for the software engineer, for the mathematician), which can all be placed inside each other; examples of every command in `textbook/design.pdf`, built from `commands.tex`. Title and subtitle chosen. Copyright notice written by Claude at my request. VS Code settings for LaTeX | not reported |
 | 2026-12-30 | Time recorded for each unit and check of 0.1, not only for the subchapter: rules in `plan/workflow.md`, "Recording time"; skills and templates updated. The textbook shows the study times next to its titles and in the contents (`\studytime`) | not reported |

@@ -234,7 +234,7 @@ Optional: the form to print, here the plural. Without it:
 \end{codeonly}
 
 \command{Later use of a term}
-Looks like normal text, with the same link.
+With a fine dotted underline, and the same link.
 
 \begin{sample}
 Counting \term[tokens]{token} is not counting words.
@@ -257,7 +257,10 @@ glossary, |text| by the two commands above.
 \end{codeonly}
 
 \command{Citation in the sentence}
-|karpathy2025deepdive| is the name of an entry of |backmatter/references.bib|.
+|karpathy2025deepdive| is the name of an entry of |backmatter/references.bib|. The
+note at the bottom of the page is automatic: title, and number in the
+bibliography. If the source is cited again on the page, its note is used again.
+The numbers start again at each chapter.
 
 \begin{sample}
 \textcite[7:47--14:27]{karpathy2025deepdive} explains tokens.
@@ -278,6 +281,15 @@ Optional: the page or time range. Without it:
 \begin{codeonly}
 \parencite{karpathy2025deepdive}
 \end{codeonly}
+
+\command{Same source twice, and two sources together}
+Nothing special to write: the same source has the same note on the same page.
+
+\begin{sample}
+\textcite[7:47--14:27]{karpathy2025deepdive} explains tokens, then
+inference \parencite[26:01--31:09]{karpathy2025deepdive}. Two sources
+together \parencite{karpathy2025deepdive, carroll1865alice}.
+\end{sample}
 
 \command{Short quotation in a sentence}
 Adds the quotation marks. The citation follows.
@@ -329,8 +341,8 @@ The result depends on the tokenizer.
 \end{sample}
 
 \command{Code of an exercise}
-Inside an exercise: links to its two folders on GitHub, in
-|textbook/exercises/|. The folder of this example does not exist.
+Inside an exercise: links to the problem and the solution on GitHub, in
+|textbook/exercises/|, and the address of their folder for a reader on paper. The folder of this example does not exist.
 
 \begin{sample}
 \exercisecode{numpy-basics}

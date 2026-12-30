@@ -51,6 +51,7 @@ Read the PDF, not only the source: the reader knows only the earlier parts of th
 - Each new term is marked once with `\newterm`, where it is first explained, in the whole book; its definition is correct and agrees with the text. No term is used before it is introduced.
 - Each question can be answered from the text before it, and has a correct and complete answer. Each exercise has a solution.
 - Cross-references lead to the right place, and no number of a chapter or subchapter is written by hand.
+- It also works on paper ("Reading on paper" in `textbook/README.md`): no address hidden behind words.
 - The introduction describes the part, and the description agrees with its content.
 - The topics are right, and the build gives no warning about them.
 - **Read it as someone who knows neither the maths nor the tools:** each notation is explained before it is used, in the text, in a short panel, or by a link to an earlier part. The idea is understandable in words, without the formula. A part on maths or software first says which problem it solves.
