@@ -2,17 +2,17 @@
 
 **Current:** Chapter 0 (Orientation), subchapter 0.1 (What is an LLM?).
 
-**Next step:** unit 0.1c, described in `plan/primers/ch00-1-what-is-an-llm.md`.
+**Next step:** unit 0.1d, described in `plan/primers/ch00-1-what-is-an-llm.md`.
 
 ## Units of the current chapter
 
 Details of each unit are in its subchapter's primer. When the chapter closes, this list is removed and only its row in the table below remains.
 
-### 0.1 What is an LLM? (≈3 h; spent: 1 h 55)
+### 0.1 What is an LLM? (≈3 h; spent: 2 h 20)
 
 - [x] 0.1a overview videos
 - [x] 0.1b tokens
-- [ ] 0.1c probabilities and generation
+- [x] 0.1c probabilities and generation
 - [ ] 0.1d explore
 - [ ] 0.1e write the notes
 - [ ] 0.1f check
@@ -76,6 +76,7 @@ Questions that belong to a later chapter. They are read when that chapter's prim
 |---|---|---|
 | Vocabulary size against sequence length: how much shorter do sequences get as the vocabulary grows, and how is the size chosen? | 0.1b | Ch. 4 (measure it on my tokenizer), Ch. 10 (choosing a size for a compute budget) |
 | How do computation and memory depend on the vocabulary size and on the sequence length? | 0.1b | Ch. 5 (operations and parameters), Ch. 6 (cost of training), Ch. 16 (cost of generating) |
+| How is the length of the training windows chosen, and how does it affect training time and quality? | 0.1c | Ch. 5 and 6 (cost in computation and memory), Ch. 10 (effect on quality at equal cost), Ch. 16 (extending it after training) |
 
 ## Chapters
 
@@ -83,7 +84,7 @@ Hours are the ones I report. Estimates are the roadmap's, at about 10 h/week.
 
 | Chapter | Status | Estimate | Hours spent |
 |---|---|---|---|
-| 0. Orientation | in progress | ≈2 weeks | 2 h |
+| 0. Orientation | in progress | ≈2 weeks | 2 h 25 |
 | 1. The mathematical and numerical toolbox | not started | ≈3–4 weeks | 0 |
 | 2. Machine learning and neural networks | not started | ≈4 weeks | 0 |
 | 3. Automatic differentiation and first language models | not started | ≈4 weeks | 0 |
@@ -108,6 +109,7 @@ Newest first.
 
 | Date | Done | Hours |
 |---|---|---|
+| 2026-12-30 | Unit 0.1c: probabilities and generation, answers to questions 6 to 9, reviewed. Claude wrote the summaries of the two video ranges, the final answers, a section on what comes later, 2 glossary entries (2 others made more precise) and 5 references. Compaction and four sources on the length of the training windows added to the roadmap | 25 min |
 | 2026-12-30 | Skills `/review-unit`, `/review-questions` and `/review-exercises` written; workflow and `CLAUDE.md` updated accordingly | not reported |
 | 2026-12-30 | Skill `/start-exercise` written. Rules added: specific and broad questions, extra practice, a closing subchapter for every chapter | not reported |
 | 2026-12-30 | Skill `/start-subchapter` written; workflow and `CLAUDE.md` updated accordingly | not reported |

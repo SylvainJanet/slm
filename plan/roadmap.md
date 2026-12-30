@@ -457,6 +457,7 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - Stanford CS336, Assignment 3: https://cs336.stanford.edu/
 - Extra: Stanford CS336 (2026), lecture 3, *Architectures, hyperparameters*: https://www.youtube.com/watch?v=lVynu4bo1rY
 - Optional: Tao et al. 2024, *Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies* (choosing the vocabulary size for a compute budget): https://arxiv.org/abs/2407.13623
+- Optional, on the length of the training windows: Sun et al. 2021, *Do Long-Range Language Models Actually Use Long-Range Context?* (what a longer context brings): https://arxiv.org/abs/2109.09115; Pouransari et al. 2024, *Dataset Decomposition* (training faster by mixing window lengths): https://arxiv.org/abs/2405.13226
 
 **Exercises:** RoPE, RMSNorm, SwiGLU and grouped-query attention, each implemented and tested in isolation (including checking RoPE's relative-position property numerically). *Optional:* load the published weights of SmolLM2-135M (a Llama-style model) into my own code and match the outputs of the `transformers` library, the same test as GPT-2 in Ch. 6.
 
@@ -640,6 +641,7 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - *Distillation:* training a small "student" model to match a large "teacher" model's probabilities.
 - *Mixture of experts (MoE):* several MLPs ("experts") with a router choosing a few per token; load balancing (keeping all experts used); router collapse (the router sending everything to the same few experts).
 - *Long context:* extending RoPE to longer contexts than seen in training (position interpolation, NTK scaling — named after the "neural tangent kernel" theory that motivated it — and YaRN: three methods for stretching positions); passkey retrieval tests (hiding a number in a long text and asking the model to find it).
+- *Conversations longer than the context window:* what the program around the model can do: return an error, cut off the oldest tokens, or use **compaction** (replacing the oldest part of the conversation by a shorter summary, usually written by a language model); what each choice loses.
 - *Serving systems:* overview of vLLM (with PagedAttention, its memory management for the KV cache) and llama.cpp, two programs widely used to run models in practice.
 
 **Sources**
@@ -649,6 +651,8 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - Dettmers et al. 2022, *LLM.int8()*: https://arxiv.org/abs/2208.07339; Frantar et al. 2022, *GPTQ*: https://arxiv.org/abs/2210.17323; Lin et al. 2023, *AWQ*: https://arxiv.org/abs/2306.00978
 - Shazeer et al. 2017, *Outrageously Large Neural Networks* (MoE): https://arxiv.org/abs/1701.06538; Fedus et al. 2021, *Switch Transformers*: https://arxiv.org/abs/2101.03961; DeepSeek-V2 https://arxiv.org/abs/2405.04434 and V3 https://arxiv.org/abs/2412.19437 reports
 - Peng et al. 2023, *YaRN*: https://arxiv.org/abs/2309.00071
+- Optional, on training with short windows first, then longer ones: Xiong et al. 2023, *Effective Long-Context Scaling of Foundation Models*: https://arxiv.org/abs/2309.16039; Llama 3 report, section 3.4.2: https://arxiv.org/abs/2407.21783
+- Anthropic, *Compaction overview* (documentation): https://platform.claude.com/docs/en/build-with-claude/compaction
 - Kwon et al. 2023, *vLLM / PagedAttention*: https://arxiv.org/abs/2309.06180; llama.cpp: https://github.com/ggml-org/llama.cpp
 - Stanford CS336 (2026), lecture 10, *Inference*: https://www.youtube.com/watch?v=EfM546A79aM
 - Extra: Stanford CS336 (2026), lecture 4, *Attention alternatives and mixture of experts*: https://www.youtube.com/watch?v=cKSwj_qZ8Jg; guest lecture by Dan Fu, *serving models (inference)*: https://www.youtube.com/watch?v=9EEm4iMAF5s
@@ -844,6 +848,8 @@ Newest first. Every change to this file is listed here, with its reason.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-30 | Chapters 10 and 16: four sources on the length of the training windows, optional (Sun et al. 2021, Pouransari et al. 2024, Xiong et al. 2023, and a section of the Llama 3 report) | I asked in 0.1c how this length is chosen; the roadmap covered its cost, but not its effect on training time and quality |
+| 2026-12-30 | Chapter 16: conversations longer than the context window, with compaction, and one source | It came up in 0.1c, question 8; no chapter covered it |
 | 2026-12-30 | Section 2: a notes file for the whole chapter, named like its folder (`00-orientation.md`) | I keep an overview of the chapter next to the notes of its subchapters |
 | 2026-12-30 | Section 2, "Study and notes": Claude adds the glossary entries and references, when reviewing a unit | So that it agrees with the new `/review-unit` skill |
 | 2026-12-30 | Chapter 10: Tao et al. 2024 (scaling laws with vocabulary size) added, optional | I asked in 0.1b how a vocabulary size is chosen; no source in the roadmap covered it |

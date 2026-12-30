@@ -2,6 +2,12 @@
 
 Single bibliography for every chapter, in alphabetical order of keys. Link to an entry with its key: `[Karpathy 2023](references.md#karpathy2023intro)`.
 
+### anthropic2026compaction
+Anthropic, *Compaction overview*, documentation, accessed 2026-12-30. [Link](https://platform.claude.com/docs/en/build-with-claude/compaction)
+
+### anthropic2026context
+Anthropic, *Context windows*, documentation, accessed 2026-12-30. [Link](https://platform.claude.com/docs/en/build-with-claude/context-windows)
+
 ### gpt2card
 OpenAI and Hugging Face, *GPT-2 model card*, web page, accessed 2026-12-29. [Link](https://huggingface.co/openai-community/gpt2)
 
@@ -14,11 +20,20 @@ Andrej Karpathy, *Deep Dive into LLMs like ChatGPT*, video, February 2025. [Link
 ### llama3report
 Llama Team, AI @ Meta, *The Llama 3 Herd of Models*, paper, 2024. [Link](https://arxiv.org/abs/2407.21783)
 
+### pouransari2024decomposition
+Hadi Pouransari et al., *Dataset Decomposition: Faster LLM Training with Variable Sequence Length Curriculum*, paper, NeurIPS 2024. [Link](https://arxiv.org/abs/2405.13226)
+
 ### sanderson2024llm
 Grant Sanderson (3Blue1Brown), *Large Language Models explained briefly*, video and text, November 2024. [Link](https://www.3blue1brown.com/lessons/mini-llm)
+
+### sun2021context
+Simeng Sun et al., *Do Long-Range Language Models Actually Use Long-Range Context?*, paper, EMNLP 2021. [Link](https://arxiv.org/abs/2109.09115)
 
 ### tao2024vocabulary
 Chaofan Tao, Qian Liu et al., *Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies*, paper, NeurIPS 2024. [Link](https://arxiv.org/abs/2407.13623)
 
 ### tiktokenizer
 dqbd, *Tiktokenizer*, online tool, accessed 2026-12-30. [Link](https://tiktokenizer.vercel.app/)
+
+### xiong2023longcontext
+Wenhan Xiong et al., *Effective Long-Context Scaling of Foundation Models*, paper, 2023. [Link](https://arxiv.org/abs/2309.16039)

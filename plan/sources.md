@@ -115,9 +115,9 @@ Lengths and chapter marks checked on YouTube on 2026-12-29. For the Dubois lectu
 |---|---|---|---|
 | 0:00–7:47 | Introduction; pretraining data | 0.3 | planned |
 | 7:47–14:27 | Tokenization | 0.1 (unit 0.1b) | done |
-| 14:27–20:11 | Input and output of the network | 0.1 (unit 0.1c) | planned |
+| 14:27–20:11 | Input and output of the network | 0.1 (unit 0.1c) | done |
 | 20:11–26:01 | Inside the network | 0.2 | planned |
-| 26:01–31:09 | Inference | 0.1 (unit 0.1c) | planned |
+| 26:01–31:09 | Inference | 0.1 (unit 0.1c) | done |
 | 31:09–42:52 | GPT-2: training and inference | 0.2 | planned |
 | 42:52–59:23 | Llama 3.1, a base model | 0.3 | planned |
 | 59:23–2:07:28 | Conversations, hallucinations, other weaknesses | 0.4 | planned |

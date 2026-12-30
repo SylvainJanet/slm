@@ -1,4 +1,4 @@
-# 0.1 What is an LLM? (Time: 1h55)
+# 0.1 What is an LLM? (Time: 2h20)
 
 **Goal:** explain precisely what goes into a language model, what comes out, and how text is generated from it. The inside of the model stays a black box until 0.2.
 
@@ -151,27 +151,92 @@ The model receives `9906, 11, 4037, 2065, 0`. Another tokenizer could cut the te
 
 ### 0.1.4.1 Karpathy, [*Deep Dive into LLMs like ChatGPT*, 14:27–20:11](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=867s)
 
+**The input is a sequence of tokens, called the context.** Its length can vary, up to a maximum chosen by the designers, for example 8,000 tokens. There is a maximum because long sequences are expensive to compute.
+
+**The output is one probability per token of the vocabulary.** With the vocabulary of GPT-4, that is 100,277 numbers, for one position only: the next one. In the video, the context is `|Viewing Single`, which is four tokens: `|` (91), `View` (860), `ing` (287) and ` Single` (11579). Here are three of the 100,277 probabilities, with the video's illustrative values:
+
+| Possible next token | ID | Probability |
+|---|---|---|
+| ` Direction` | 19438 | 4% |
+| ` Post` | 3962 | 3% |
+| ` Case` | 11799 | 2% |
+
+**Training adjusts these probabilities (0.2).** At first, the parameters are random, so the probabilities are too. But the context was taken from a real text, so the true next token is known: here, ` Post`. The parameters are changed slightly so that its probability goes up and the others go down. This is repeated over the whole training text, until the probabilities reflect how tokens really follow each other.
+
 ### 0.1.4.2 Karpathy, [*Deep Dive into LLMs like ChatGPT*, 26:01–31:09](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=1561s)
 
-### 0.1.4.3 Questions
+**Inference is using the finished model to generate text.** The parameters no longer change. When we talk to ChatGPT, there is only inference: the training was finished long before.
+
+**Generating is a loop.** Give the model a first sequence of tokens, draw the next token at random according to the probabilities, add it to the sequence, and start again:
+
+| Step | Input | Token drawn |
+|---|---|---|
+| 1 | `\|` | `View` |
+| 2 | `\|View` | `ing` |
+| 3 | `\|Viewing` | ` Single` |
+| 4 | `\|Viewing Single` | ` Article` |
+
+**Drawing is like flipping a biased coin,** with one side per token: a likely token comes out more often, but not always. In step 4, the original text continued with ` Post`, but the draw gave ` Article`, which is also plausible.
+
+**One different token changes everything after it.** The token drawn becomes part of the next input, so all the following probabilities change too. The generated text therefore moves away quickly from the training texts: it resembles them statistically, and only sometimes repeats a short passage of them.
+
+**The program and the model have different roles.** The model only computes probabilities. The program around it draws the token, extends the sequence, and makes sure that the sequence is never longer than the context window (question 8).
+
+### 0.1.4.3 What we will cover later
+
+**How is the length of the training windows chosen?** (Chapters 5, 6, 10 and 16)
+
+- It is a compromise settled by experiments and by the limits of the hardware. We found no theory that gives the best value. "8K" usually means 8,192 = 2¹³: powers of two are a habit.
+- **A longer window costs more.** For a window of $n$ tokens, the work of attention grows like $n^2$. The training text has a fixed size, so doubling $n$ also halves the number of windows: over the whole text, the work of attention doubles, and the rest does not change. Longer windows also need more memory.
+- **A longer window is useful, but less and less.** The model cannot learn a link between two tokens that are never in the same window. But in two models that accepted 8K tokens, the context beyond the previous 2K improved the prediction of only a small set of tokens ([Sun et al. 2021](https://arxiv.org/abs/2109.09115)).
+- **The length does not have to be fixed.** Starting with short windows and finishing with long ones is more efficient than long ones from the start, and similarly effective ([Xiong et al. 2023](https://arxiv.org/abs/2309.16039)). Llama 3 was trained this way: 8K first, then up to 128K at the end ([Llama 3 report](https://arxiv.org/abs/2407.21783)). Mixing lengths also saves time: an 8K model was trained for the cost of a 2K one ([Pouransari et al. 2024](https://arxiv.org/abs/2405.13226)).
+
+**What can a program do with a conversation that is too long?** (Chapter 16) Compaction and the other choices of question 8, and what each one loses.
+
+### 0.1.4.4 Questions
 
 <details>
 <summary>6. For a vocabulary of 50,257 tokens, how many numbers does the model return for the next token, and what do they add up to?</summary>
+
+The model returns a probability distribution for the next token: one number for each token of the vocabulary $V$, so $|V|$ = 50,257 numbers. Since it is a probability distribution, they add up to 1.
+
+These numbers are for a single position, the next one. For the token after that, the model must be called again.
 
 </details>
 
 <details>
 <summary>7. Why can the same prompt give two different answers?</summary>
 
+Because each token is sampled: it is drawn at random from a distribution given by the model. Generation is a stochastic (random) process.
+
+- The model itself is not random: the same prompt always gives the same distribution. The draw is.
+- One different token is enough to make the rest of the answer different, because it becomes part of the next input.
+- If the most likely token were always chosen, the answer would always be the same.
+
+The distribution used for the draw is the model's, or one closely related to it: settings can modify it before the draw (0.1.5.2).
+
 </details>
 
 <details>
 <summary>8. What happens to the beginning of a conversation longer than the context window?</summary>
 
+The model cannot process it, and cannot ignore it either. The function $f_\theta$ of question 1 is only defined for sequences of at most $n$ tokens, where $n$ is the context window: for a longer sequence, it is undefined. The program around the model must therefore act before calling it. It can:
+
+- **return an error,** as many web APIs do. For example, the Claude API answers "prompt is too long" ([documentation](https://platform.claude.com/docs/en/build-with-claude/context-windows), accessed 2026-12-30);
+- **cut off the oldest tokens,** and keep the most recent ones;
+- **use compaction:** replace the oldest part by a shorter summary, usually written by a language model ([documentation](https://platform.claude.com/docs/en/build-with-claude/compaction), accessed 2026-12-30).
+
+The model only knows what is in its input. Suppose I gave my name at the beginning of a long conversation. If that message was cut off, the model no longer has my name, unless it was repeated later. With compaction, it has it only if the summary kept it.
+
+The tokens that the model generates count too, since they are added to the input.
+
 </details>
 
 <details>
 <summary>9. What changes in the model between the first and the last token it generates? What stays the same?</summary>
+
+- **What stays the same:** the parameters $\theta$, so the function $f_\theta$ itself. Nothing changes inside the model.
+- **What changes:** its input. It starts as the prompt, or the conversation so far, and each step adds the token just generated. Since the input changes, the output distribution changes too.
 
 </details>
 
