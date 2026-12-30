@@ -33,7 +33,7 @@ slm/
 ├── notes/                    # (a) my own textbook, written by hand
 │   ├── 00-orientation/
 │   ├── 01-math-toolbox/
-│   ├── ...                   # one folder per chapter, one file per subchapter
+│   ├── ...                   # one folder per chapter: one file for the whole chapter, one per subchapter
 │   ├── glossary.md           # running glossary: term, definition, chapter, source
 │   ├── references.md         # single bibliography for every chapter
 │   └── figures/
@@ -59,7 +59,7 @@ slm/
   | | Chapter 0 | Subchapter 0.3 | Subchapter 0.3.1 |
   |---|---|---|---|
   | Primer, in `plan/primers/` | `ch00.md` | `ch00-3-pretraining.md` | `ch00-3-1-<name>.md` |
-  | Notes, in `notes/00-orientation/` | – | `03-pretraining.md` | `03-1-<name>.md` |
+  | Notes, in `notes/00-orientation/` | `00-orientation.md` | `03-pretraining.md` | `03-1-<name>.md` |
 
 **Per-chapter workflow** (summary; who writes what, example prompts and session habits are in `plan/workflow.md`). The chapter is first divided into subchapters, in a chapter primer; steps 1 to 3 are then done for each subchapter.
 
@@ -844,6 +844,7 @@ Newest first. Every change to this file is listed here, with its reason.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-30 | Section 2: a notes file for the whole chapter, named like its folder (`00-orientation.md`) | I keep an overview of the chapter next to the notes of its subchapters |
 | 2026-12-30 | Chapter 10: Tao et al. 2024 (scaling laws with vocabulary size) added, optional | I asked in 0.1b how a vocabulary size is chosen; no source in the roadmap covered it |
 | 2026-12-29 | `notes/references.bib` (BibTeX) replaced by `notes/references.md`; notes link directly to their sources instead of citing keys | Markdown cannot link to a BibTeX entry, and I read my notes directly in Markdown |
 | 2026-12-29 | Stanford CS336 (2026): all 18 recorded lectures have a chapter. The 11 that had none are added as "extra" to Chapters 4, 8, 10, 14, 15, 16 and 17 (≈15 h more) | Same as below; the extras are not needed for "Done when" |
