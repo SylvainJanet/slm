@@ -31,8 +31,7 @@ The kind of unit decides which steps apply:
 | Study (video, text) | All, except 4 |
 | Exploration without code | 4, then 5 to 9 |
 | Exercise | `/review-exercises $unit`, then 5 to 9 |
-| Write the notes | Review the whole notes file against the subchapter's goal: errors, gaps, copied passages. Point them out without rewriting. Then 6 to 9 |
-| Check | The check of the subchapter, step 5 of "The subchapter loop" in `plan/workflow.md`: review the notes, then quiz without notes, one question at a time. Then 7 to 9 |
+| Check | The check of the subchapter, step 5 of "The subchapter loop" in `plan/workflow.md`: review the whole notes file against the subchapter's goal (errors, gaps, copied passages), pointing them out without rewriting, then quiz without notes, one question at a time. Then 7 to 9 |
 | Project milestone | Not covered here. Review it against the primer's criteria, without rewriting the user's code |
 
 ## Step 2. Look at the material

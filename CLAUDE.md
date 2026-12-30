@@ -73,7 +73,7 @@ For each subchapter (`/start-subchapter N.M` does step 1, detailed in
 3. Explorations without code (predict, then observe) or exercises, one at a time.
    A unit can contain several exercises. `/start-exercise N.Mx [description]`
    creates one when I reach its unit.
-4. I write my notes.
+4. I write my notes during each unit: they have no unit of their own.
    After each unit of steps 2 to 4, I ask for a review with `/review-unit N.Mx`
    (detailed in `.claude/skills/review-unit/`). It uses `/review-questions` and
    `/review-exercises`, which I can also run alone.

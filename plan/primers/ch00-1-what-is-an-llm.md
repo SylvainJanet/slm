@@ -2,7 +2,7 @@
 
 **Goal:** explain precisely what goes into a language model, what comes out, and how text is generated from it. The inside of the model stays a black box until 0.2.
 
-**Time:** about 3 hours. **Prerequisites:** none, beyond knowing what a probability distribution is.
+**Time:** about 3 hours, including the notes, written during each unit. **Prerequisites:** none, beyond knowing what a probability distribution is.
 
 ---
 
@@ -58,17 +58,11 @@ See section 4.
 
 **Result:** your predictions and observations, in the notes file.
 
-### 0.1e: write the notes (≈40 min)
+### 0.1e: check (≈20 min)
 
-- `notes/00-orientation/01-what-is-an-llm.md`: your explanation of the subject, in your own words, for someone who knows nothing about it. One page is enough. Include the exploration results.
-- `notes/glossary.md`: written during the reviews of the units. Check that each term in section 2 is there, and that you could define it yourself.
-- `notes/references.md`: also written during the reviews. Check that each source used is there. Details are in section 6 of [the chapter primer](ch00.md).
+First check that you could define each term of section 2 yourself.
 
-Write from memory first, then check against the sources.
-
-### 0.1f: check (≈20 min)
-
-Command: `/review-unit 0.1f`. Your notes are reviewed, then you are quizzed one question at a time. Then report your hours, and tell me which questions to park for later chapters.
+Command: `/review-unit 0.1e`. Your notes are reviewed as a whole, then you are quizzed one question at a time. Then report your hours, and tell me which questions to park for later chapters.
 
 ---
 

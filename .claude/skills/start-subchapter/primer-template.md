@@ -53,17 +53,9 @@ See section 4.
 
 **Result:** <function or program>, with all its tests passing.
 
-### <N.M>x: write the notes (≈<X> min)
-
-- `notes/<NN-name>/<MM-short-name>.md`: your explanation of the subject, in your own words. The skeleton is ready.
-- `notes/glossary.md`: written during the reviews of the units. Check that each term in section 2 is there, and that you could define it yourself.
-- `notes/references.md`: also written during the reviews. Check that each source used is there. Details are in section 6 of [the chapter primer](ch<NN>.md).
-
-Write from memory first, then check against the sources.
-
 ### <N.M>x: check (≈<X> min)
 
-Your notes are reviewed, then you answer questions without notes. Report your hours, and say which questions to park for later chapters.
+First check that you could define each term of section 2 yourself. Your notes are reviewed as a whole, then you answer questions without notes. Report your hours, and say which questions to park for later chapters.
 
 ---
 
@@ -124,6 +116,7 @@ Your notes are reviewed, then you answer questions without notes. Report your ho
 ## Writing the parts
 
 - **Units** keep the names and letters agreed in `progress.md`. Each study unit has its own questions.
+- **No unit for writing the notes:** they are written during each unit. The time of a unit includes them.
 - **Time:** use the hours really spent on earlier units. Studying a video, answering and reviewing take several times its length.
 - **Questions** come in two kinds, for every study unit, numbered in one sequence through the subchapter. There is no fixed number: write as many as the unit needs. A dense unit may need many more than a light one. Cover every idea that matters in the unit, without repeating the same question to fill a list.
   - *Practice*: specific, with one clear answer, a few minutes each. They apply one idea to a concrete case, from easy to harder. Not recall of a sentence from the source.
