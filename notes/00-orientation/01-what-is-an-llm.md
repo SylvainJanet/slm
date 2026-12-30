@@ -1,4 +1,4 @@
-# 0.1 What is an LLM? (Time: 1h35)
+# 0.1 What is an LLM? (Time: 1h55)
 
 **Goal:** explain precisely what goes into a language model, what comes out, and how text is generated from it. The inside of the model stays a black box until 0.2.
 
@@ -91,15 +91,59 @@ For an 8B model, the parameter file takes 8 × 10⁹ parameters × 2 bytes = 16 
 
 ### 0.1.3.1 Karpathy, [*Deep Dive into LLMs like ChatGPT*, 7:47–14:27](https://www.youtube.com/watch?v=7xTGNNLPyMI&t=467s)
 
-### 0.1.3.2 Questions
+**What a neural network needs.** Its input must be a one-dimensional sequence of symbols taken from a finite set. Text is already a sequence, read from left to right and top to bottom. What remains is to choose the symbols.
+
+**The trade-off.** The fewer the symbols, the longer the sequence. Sequence length is a scarce resource, because the context window is limited. So we accept a larger vocabulary in exchange for shorter sequences:
+
+| Symbols | Vocabulary size | Sequence length |
+|---|---|---|
+| Bits, as the computer stores the text (in an encoding called UTF-8) | 2 | very long |
+| Bytes (groups of 8 bits) | 2⁸ = 256 | 8 times shorter |
+| Tokens (GPT-4) | 100,277 | shorter still |
+
+The numbers from 0 to 255 are only names for the bytes. They could be replaced by 256 different emojis: their order and size mean nothing.
+
+**Byte pair encoding** goes from bytes to tokens (Chapter 4). Find a pair of consecutive symbols that is very frequent, for example 116 followed by 32. Create a new symbol for it, number 256, and replace the pair everywhere. Each step makes the sequence shorter and the vocabulary larger by one symbol. Repeat until the vocabulary has the chosen size, in practice about 100,000.
+
+**Tokenization** is the conversion of a text into these symbols, the tokens. [Tiktokenizer](https://tiktokenizer.vercel.app/) shows the result: with `cl100k_base`, the tokenizer of GPT-4, `hello world` becomes two tokens, `hello` (15339) and ` world` (1917). The space belongs to the second one. Changing the spaces or the capital letters can change the tokens: `Hello` is number 9906, not 15339.
+
+### 0.1.3.2 What we will cover later
+
+**How is the vocabulary size chosen?** (Chapters 4 and 10)
+
+- It is a compromise found by experience and experiments, not given by a theory. Byte pair encoding does not find a best size: someone decides when to stop. For GPT-4, it was after 100,000 merges. With the 256 bytes and 21 numbers set aside for special tokens (markers such as "end of text"), this gives 100,277.
+- The gain gets smaller and smaller. From Llama 2 to Llama 3, the vocabulary became 4 times larger, but English sequences only about 20% shorter ([Llama 3 report](https://arxiv.org/abs/2407.21783)). Besides, rare tokens are seen too few times in training to be learned well.
+- Formulas fitted to experiments suggest that larger models should have larger vocabularies ([Tao et al. 2024](https://arxiv.org/abs/2407.13623)).
+
+**How does the cost depend on the vocabulary size $V$ and the sequence length $n$?** (Chapters 5, 6 and 16)
+
+- A larger $V$ adds parameters, because each token has its own list of numbers, and adds computation for each token, because the model returns $V$ probabilities.
+- A longer $n$ adds little or no parameters, but more computation: one part grows like $n$, and attention grows like $n^2$, because it compares pairs of tokens.
+
+### 0.1.3.3 Questions
 
 <details>
 <summary>4. Why not give the model whole words, or single characters? One drawback of each.</summary>
+
+- **Whole words:** the vocabulary would be enormous, and still incomplete: a new name or a typing mistake would not be in it.
+- **Single characters:** the sequences would be very long, so the context window would hold much less text.
+
+Tokens are a compromise between vocabulary size and sequence length. A frequent word is often a single token, and a rare one is cut into several.
 
 </details>
 
 <details>
 <summary>5. What does the model actually receive when you type <code>Hello</code>?</summary>
+
+A sequence of numbers, the IDs of the tokens, and not letters. `Hello` is frequent enough to be a single token, so the model receives a sequence of one number: `9906`.
+
+A longer example, `Hello, tokenization!`, with the tokenizer `cl100k_base`:
+
+| Token | `Hello` | `,` | ` token` | `ization` | `!` |
+|---|---|---|---|---|---|
+| **ID** | 9906 | 11 | 4037 | 2065 | 0 |
+
+The model receives `9906, 11, 4037, 2065, 0`. Another tokenizer could cut the text differently and use other numbers.
 
 </details>
 

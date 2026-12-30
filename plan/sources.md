@@ -28,7 +28,7 @@ List checked on 2026-12-29 against the site's [Neural Networks topic](https://ww
 | 3 | [*Analyzing our neural network*](https://www.3blue1brown.com/lessons/neural-network-analysis) (text only) | Ch. 2, extra | planned |
 | 4 | [*Backpropagation, intuitively*](https://www.3blue1brown.com/lessons/backpropagation) | Ch. 2 | planned |
 | 5 | [*Backpropagation calculus*](https://www.3blue1brown.com/lessons/backpropagation-calculus) | Ch. 2 | planned |
-| 6 | [*Large Language Models explained briefly*](https://www.3blue1brown.com/lessons/mini-llm) | 0.1 (unit 0.1a) | planned |
+| 6 | [*Large Language Models explained briefly*](https://www.3blue1brown.com/lessons/mini-llm) | 0.1 (unit 0.1a) | done |
 | 7 | [*Transformers, the tech behind LLMs*](https://www.3blue1brown.com/lessons/gpt) | Ch. 5 | planned |
 | 8 | [*Attention in transformers, step-by-step*](https://www.3blue1brown.com/lessons/attention) | Ch. 5 | planned |
 | 9 | [*How might LLMs store facts*](https://www.3blue1brown.com/lessons/mlp) | Ch. 5 | planned |
@@ -102,7 +102,7 @@ Lengths and chapter marks checked on YouTube on 2026-12-29. For the Dubois lectu
 
 | Range | Subject | Where | Status |
 |---|---|---|---|
-| 0:00–4:17 | A model is two files; inference | 0.1 (unit 0.1a) | planned |
+| 0:00–4:17 | A model is two files; inference | 0.1 (unit 0.1a) | done |
 | 4:17–14:14 | Training; what the network "dreams"; how it works | 0.3 | planned |
 | 14:14–21:05 | Fine-tuning into an assistant; summary | 0.4 | planned |
 | 21:05–25:43 | Comparisons, RLHF, synthetic data, leaderboard | 0.6 | planned |
@@ -114,7 +114,7 @@ Lengths and chapter marks checked on YouTube on 2026-12-29. For the Dubois lectu
 | Range | Subject | Where | Status |
 |---|---|---|---|
 | 0:00–7:47 | Introduction; pretraining data | 0.3 | planned |
-| 7:47–14:27 | Tokenization | 0.1 (unit 0.1b) | planned |
+| 7:47–14:27 | Tokenization | 0.1 (unit 0.1b) | done |
 | 14:27–20:11 | Input and output of the network | 0.1 (unit 0.1c) | planned |
 | 20:11–26:01 | Inside the network | 0.2 | planned |
 | 26:01–31:09 | Inference | 0.1 (unit 0.1c) | planned |

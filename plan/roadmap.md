@@ -456,6 +456,7 @@ Each chapter lists: why it exists, the questions it answers, the concepts it int
 - Stanford CS336 (2026), lecture 9, *Scaling laws (first lecture)*: https://www.youtube.com/watch?v=Q15rhEWZPQ4; lecture 11, *Scaling laws (second lecture)*: https://www.youtube.com/watch?v=vTfEyOyzV9E
 - Stanford CS336, Assignment 3: https://cs336.stanford.edu/
 - Extra: Stanford CS336 (2026), lecture 3, *Architectures, hyperparameters*: https://www.youtube.com/watch?v=lVynu4bo1rY
+- Optional: Tao et al. 2024, *Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies* (choosing the vocabulary size for a compute budget): https://arxiv.org/abs/2407.13623
 
 **Exercises:** RoPE, RMSNorm, SwiGLU and grouped-query attention, each implemented and tested in isolation (including checking RoPE's relative-position property numerically). *Optional:* load the published weights of SmolLM2-135M (a Llama-style model) into my own code and match the outputs of the `transformers` library, the same test as GPT-2 in Ch. 6.
 
@@ -843,6 +844,7 @@ Newest first. Every change to this file is listed here, with its reason.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-30 | Chapter 10: Tao et al. 2024 (scaling laws with vocabulary size) added, optional | I asked in 0.1b how a vocabulary size is chosen; no source in the roadmap covered it |
 | 2026-12-29 | `notes/references.bib` (BibTeX) replaced by `notes/references.md`; notes link directly to their sources instead of citing keys | Markdown cannot link to a BibTeX entry, and I read my notes directly in Markdown |
 | 2026-12-29 | Stanford CS336 (2026): all 18 recorded lectures have a chapter. The 11 that had none are added as "extra" to Chapters 4, 8, 10, 14, 15, 16 and 17 (≈15 h more) | Same as below; the extras are not needed for "Done when" |
 | 2026-12-29 | Every video is watched entirely: the rest of the Dubois lecture spread over Chapters 3, 4, 6, 10, 11, 12 and 14; videos and lessons of `plan/sources.md` no longer optional; seconds left out of Karpathy's *Intro* talk included | I want no gap, neither in the list of videos nor in their running time |

@@ -4,6 +4,8 @@
 
 | Term | Definition | Chapter | Source |
 |---|---|---|---|
+| **Byte** | A group of 8 bits (zeros and ones), so one of 2⁸ = 256 possible values. A computer stores text as a sequence of bytes | 0.1 | [Karpathy 2025](references.md#karpathy2025deepdive) |
+| **Byte pair encoding** (BPE) | The algorithm that builds a vocabulary from data: starting from bytes, it repeatedly replaces a very frequent pair of consecutive symbols with a new symbol. Details in Chapter 4 | 0.1 | [Karpathy 2025](references.md#karpathy2025deepdive) |
 | **Context window** (context length) | The maximum number of tokens the model can take into account at once: 1,024 for GPT-2 | 0.1 | [GPT-2 card](references.md#gpt2card), [Karpathy 2025](references.md#karpathy2025deepdive) |
 | **Inference** | Using a finished model to generate text. Its parameters do not change, unlike in training | 0.1 | [Karpathy 2025](references.md#karpathy2025deepdive) |
 | **Language model** | A function that takes a sequence of tokens and returns a probability for every possible next token | 0.1 | [Sanderson 2024](references.md#sanderson2024llm) |
@@ -13,4 +15,6 @@
 | **Prompt** | The text given to the model, which it continues or answers | 0.1 | [Sanderson 2024](references.md#sanderson2024llm) |
 | **Sampling** | Drawing the next token at random according to the model's probabilities, instead of always taking the most likely one | 0.1 | [Karpathy 2025](references.md#karpathy2025deepdive) |
 | **Token** | A piece of text: a word, part of a word, a character or punctuation. The model receives its number, not its letters | 0.1 | [Karpathy 2025](references.md#karpathy2025deepdive) |
+| **Token ID** | The number that identifies a token in the vocabulary. It is only a name: its size means nothing | 0.1 | [Karpathy 2025](references.md#karpathy2025deepdive) |
+| **Tokenization** | Converting a text into a sequence of tokens. The program that does it is a **tokenizer** | 0.1 | [Karpathy 2025](references.md#karpathy2025deepdive), [Tiktokenizer](references.md#tiktokenizer) |
 | **Vocabulary** | The fixed, finite set of all the tokens a model knows: 50,257 for GPT-2, 100,277 for GPT-4 | 0.1 | [GPT-2 card](references.md#gpt2card), [Karpathy 2025](references.md#karpathy2025deepdive) |
