@@ -2,7 +2,7 @@
 
 **Current:** Chapter 0 (Orientation), subchapter 0.1 (What is an LLM?).
 
-**Next step:** unit 0.1e (check), described in `plan/primers/ch00-1-what-is-an-llm.md`.
+**Next step:** the check of 0.1, with `/review-subchapter 0.1`.
 
 ## Units of the current chapter
 
@@ -14,7 +14,7 @@ Details of each unit are in its subchapter's primer. When the chapter closes, th
 - [x] 0.1b tokens
 - [x] 0.1c probabilities and generation
 - [x] 0.1d explore
-- [ ] 0.1e check
+- [ ] check: `/review-subchapter 0.1`
 
 ### 0.2 Neural networks and training (≈3 h; spent: –)
 
@@ -22,7 +22,7 @@ Details of each unit are in its subchapter's primer. When the chapter closes, th
 - [ ] 0.2b how it learns
 - [ ] 0.2c a real training run, and GPUs
 - [ ] 0.2d explore
-- [ ] 0.2e check
+- [ ] check: `/review-subchapter 0.2`
 
 ### 0.3 Pretraining: from the web to a base model (≈3 h; spent: –)
 
@@ -30,7 +30,7 @@ Details of each unit are in its subchapter's primer. When the chapter closes, th
 - [ ] 0.3b base models
 - [ ] 0.3c scaling laws
 - [ ] 0.3d explore
-- [ ] 0.3e check
+- [ ] check: `/review-subchapter 0.3`
 
 ### 0.4 From base model to assistant (≈3.5 h; spent: –)
 
@@ -38,21 +38,21 @@ Details of each unit are in its subchapter's primer. When the chapter closes, th
 - [ ] 0.4b other weaknesses
 - [ ] 0.4c mid-training and SFT
 - [ ] 0.4d explore
-- [ ] 0.4e check
+- [ ] check: `/review-subchapter 0.4`
 
 ### 0.5 Learning from rewards (≈3.5 h; spent: –)
 
 - [ ] 0.5a RL and reasoning
 - [ ] 0.5b RLHF and DPO
 - [ ] 0.5c explore
-- [ ] 0.5d check
+- [ ] check: `/review-subchapter 0.5`
 
 ### 0.6 Measuring and running a model (≈2 h; spent: –)
 
 - [ ] 0.6a evaluation
 - [ ] 0.6b inference efficiency
 - [ ] 0.6c explore
-- [ ] 0.6d check
+- [ ] check: `/review-subchapter 0.6`
 
 ### 0.7 The map, and the final check (≈2.5 h; spent: –)
 
@@ -103,6 +103,7 @@ Newest first.
 
 | Date | Done | Hours |
 |---|---|---|
+| 2026-12-30 | Skill `/review-subchapter` written: notes as a whole, coverage of the primer, quiz with mostly new questions, new exercises where relevant, then questions, exercises and answers added to the notes. The check of a subchapter is no longer a unit and has no letter. Workflow, `CLAUDE.md`, skills and templates updated accordingly | not reported |
 | 2026-12-30 | Units "write the notes" removed from 0.1 to 0.6: the notes are written during each unit and reviewed with it. The check takes the freed letter (0.1f becomes 0.1e). Workflow, `CLAUDE.md`, skills and templates updated accordingly | not reported |
 | 2026-12-30 | Unit 0.1d: explorations, reviewed. How text is cut: predictions and observations. What comes next: explored freely, at my choice without the five written items, then discussed (what the probabilities measure). Claude wrote the explanations after the discussion, made 1 glossary entry more precise and added 3 references. `CLAUDE.md` now allows a short, attributed quotation | 1 h |
 | 2026-12-30 | Unit 0.1c: probabilities and generation, answers to questions 6 to 9, reviewed. Claude wrote the summaries of the two video ranges, the final answers, a section on what comes later, 2 glossary entries (2 others made more precise) and 5 references. Compaction and four sources on the length of the training windows added to the roadmap | 25 min |

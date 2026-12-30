@@ -28,7 +28,7 @@ How I use Claude Code to go through `plan/roadmap.md`, one subchapter at a time.
 ```
 slm/
 ├── CLAUDE.md             # instructions Claude Code loads at the start of every session
-├── .claude/skills/       # commands for Claude Code: /start-chapter, /start-subchapter, /start-exercise, /review-unit, /review-questions, /review-exercises
+├── .claude/skills/       # commands for Claude Code: /start-chapter, /start-subchapter, /start-exercise, /review-unit, /review-questions, /review-exercises, /review-subchapter
 ├── plan/
 │   ├── roadmap.md        # what to learn and build
 │   ├── workflow.md       # this file
@@ -69,7 +69,7 @@ It stops there: the subchapters are started one at a time, with `/start-subchapt
 
 ### The subchapter loop
 
-Each unit belongs to step 2, 3 or 5. Step 4 has no unit of its own: it is part of each unit of steps 2 and 3. Subchapter primers are written one at a time, when the subchapter starts, so that my questions on one can shape the next.
+Each unit belongs to step 2 or 3. Step 4 is part of each unit, and step 5 comes after the last one. Subchapter primers are written one at a time, when the subchapter starts, so that my questions on one can shape the next.
 
 Command for step 1: `/start-subchapter 0.2`, with the subchapter's number (skill `.claude/skills/start-subchapter/`). It only prepares the work. The units were agreed when the chapter started, so Claude asks again only if something agreed must change: a source, a unit, a division. It never overwrites a primer or notes that I have started.
 
@@ -79,7 +79,7 @@ Command for step 1: `/start-subchapter 0.2`, with the subchapter's number (skill
 | 2. Study | I read or watch the sources, with the primer's questions beside me. | "I don't understand this part of the video: ...", then `/review-unit 0.2a` |
 | 3. Explore or exercise | *Exploration* (Chapter 0, or wherever useful): a short experiment without code, described in the primer. I write my prediction before observing. *Exercise* (from Chapter 1): Claude prepares the README, tests and empty functions; I write the solution; Claude reviews it. One at a time. | `/start-exercise 1.3c`, then `/review-unit 1.3c` |
 | 4. Write | During each unit, I complete its part of the notes: answers, predictions, observations, explanations, from memory first. They are reviewed with the unit. | Included in `/review-unit 0.2a` |
-| 5. Check | Claude reviews the notes as a whole, pointing out errors without rewriting, then quizzes me without notes. We record parked questions, hours and progress, then commit. | `/review-unit 0.2e`, with the letter of the check unit |
+| 5. Check | Claude reviews the notes as a whole, checks that the primer is covered, then quizzes me without notes, mostly with new questions, and gives me new exercises where relevant. See "Checking a subchapter" below. | `/review-subchapter 0.2` |
 
 **Questions** are of two kinds: *practice*, short and specific, answered right after the reading; and *understanding*, broader, answered without notes at the check.
 
@@ -98,12 +98,23 @@ Command: `/review-unit 0.1c`, when I have finished the unit. It takes several me
 5. **Further questions:** Claude asks if I have any. Each one is answered now, parked for a later chapter and summarized in the notes under "What we will cover later", or becomes extra practice, a new unit or a division of the subchapter.
 6. Claude updates the glossary, the references, `progress.md` and `sources.md`, then proposes a commit. I write the time spent in the title of the notes.
 
+### Checking a subchapter
+
+Command: `/review-subchapter 0.1`, when all the units are reviewed (skill `.claude/skills/review-subchapter/`). It is not a unit: it has a box in `progress.md`, but no letter. In order:
+
+1. **Notes as a whole:** contradictions, gaps between units, errors that the review of one unit cannot see.
+2. **Coverage:** every item of the primer (terms, readings, explorations, exercises, common mistakes, questions) is found in the notes. Gaps are settled before going on.
+3. **Quiz,** in the chat, without notes, one question at a time. The questions are mostly new, and together they test every idea of the subchapter. A wrong answer is discussed with hints, then tested again on a different case.
+4. **Exercises,** new too, when the subject suits them: a calculation or proof on paper, an exploration without code (predict, then observe), or, from Chapter 1, a short program. A coding exercise gets its own folder, `exercises/chNN-check-M-name/`, with tests; I write the solution.
+5. **Result:** passed when every idea is understood, if necessary after discussion, and every exercise is finished. Otherwise, I study again what is missing, and the next quiz is about that.
+6. **Only then,** Claude adds the questions (C1, C2, ...), the exercises (E1, E2, ...) and their answers to the "Check" section of my notes, updates `progress.md`, and proposes a commit.
+
 ### Extra practice
 
 I can ask for more at any time: "Give me three more practice questions on 0.1b", "Add an exercise on broadcasting to 1.1". When a clarification shows a gap, Claude offers a specific question or exercise on it, and I decide.
 
 - **Extra question:** added to the primer (section 6) and to my notes, under its unit, with the next free number of the subchapter and the mark "(extra)".
-- **Extra exercise or exploration:** added to the unit it belongs to, marked "extra": in the primer (sections 3 and 4), in my notes and in the unit's line of `progress.md`. If that unit is already ticked, or if the extra needs a place of its own, it becomes a new unit instead, with the next free letter, listed before the unit "check" even if its letter comes later. Then `/start-exercise` creates the exercise.
+- **Extra exercise or exploration:** added to the unit it belongs to, marked "extra": in the primer (sections 3 and 4), in my notes and in the unit's line of `progress.md`. If that unit is already ticked, or if the extra needs a place of its own, it becomes a new unit instead, with the next free letter, listed after the others and before the check. Then `/start-exercise` creates the exercise.
 - **Nothing is renumbered,** and what I already wrote is not changed.
 - **After the check of a subchapter,** extras can still be added to it. They are done like the others, without passing the check again.
 - Once added, an extra is part of the chapter: it is done, or dropped by my decision, before the chapter closes.

@@ -71,7 +71,7 @@ Keep track of what you could not verify: it goes into "Still open" (step 5). Nev
 
 **Units** (N.1a, N.1b, ...)
 - 30 to 90 minutes, one action, one visible result. A unit with several exercises may take longer.
-- Each subchapter except the closing one has: study (one or more), explore or exercise, check. The notes are written during each unit: never plan a unit for them, but count their time.
+- Each subchapter except the closing one has: study (one or more), explore or exercise. It ends with a check, which is not a unit: in `progress.md`, a last box without a letter, ``check: `/review-subchapter N.M` ``, about one hour, or an hour and a half where a coding exercise is likely. The notes are written during each unit: never plan a unit for them, but count their time.
 - A unit can contain several exercises, and a long exercise can span several units. Put exercises right after the theory they use. Plan as many as the subject deserves: practice matters more than a short plan. In `progress.md`, the line of a unit names its exercises.
 - Place the extras too, marked "extra": they must be watched before the chapter closes.
 

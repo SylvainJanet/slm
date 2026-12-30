@@ -58,11 +58,11 @@ See section 4.
 
 **Result:** your predictions and observations, in the notes file.
 
-### 0.1e: check (≈20 min)
+### Check (≈1 h)
 
 First check that you could define each term of section 2 yourself.
 
-Command: `/review-unit 0.1e`. Your notes are reviewed as a whole, then you are quizzed one question at a time. Then report your hours, and tell me which questions to park for later chapters.
+Command: `/review-subchapter 0.1`. Your notes are reviewed as a whole and compared with this primer, then you are quizzed without notes, one question at a time, mostly with new questions, and given new short explorations or calculations. Questions, exercises and answers are then added to your notes. Report your hours, and tell me which questions to park for later chapters.
 
 ---
 

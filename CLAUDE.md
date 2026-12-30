@@ -27,7 +27,8 @@ learning project: my understanding matters more than finishing quickly.
   (tokenizer, model, gradients, optimizers, training loop).
 - Do not write my part unless I explicitly ask for it. Leave a function
   signature and docstring for me to fill in.
-- When reviewing a unit (`/review-unit`), you also write the summary that
+- When reviewing a unit or a subchapter (`/review-unit`,
+  `/review-subchapter`), you also write the summary that
   replaces a transcript I pasted, the glossary entries, the references, and the
   final answers to the questions, but only once I have understood them.
 - When I am stuck, give one hint at a time. Show a solution only if I ask.
@@ -77,7 +78,11 @@ For each subchapter (`/start-subchapter N.M` does step 1, detailed in
    After each unit of steps 2 to 4, I ask for a review with `/review-unit N.Mx`
    (detailed in `.claude/skills/review-unit/`). It uses `/review-questions` and
    `/review-exercises`, which I can also run alone.
-5. Check: review my notes, quiz me without notes, update `progress.md`.
+5. Check, once all units are reviewed: `/review-subchapter N.M` (detailed in
+   `.claude/skills/review-subchapter/`). Review the notes as a whole, verify that
+   the primer is covered, quiz me in chat without notes, mostly with new
+   questions, give me new exercises where relevant, then add the questions,
+   exercises and answers to the notes.
 
 When I ask for more practice, or when a clarification shows a gap and I agree,
 add questions or exercises as described in "Extra practice" in

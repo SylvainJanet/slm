@@ -1,6 +1,6 @@
 ---
 name: review-questions
-description: Review the user's answers to the questions of a unit of the SLM project - say what is right, wrong or incomplete, discuss it with hints and clarifying questions, and write the final answers only once the user has understood. Use only when the user asks to review their answers, e.g. "/review-questions 0.1c", or as a step of review-unit. Not for the quiz without notes that ends a subchapter.
+description: Review the user's answers to the questions of a unit of the SLM project - say what is right, wrong or incomplete, discuss it with hints and clarifying questions, and write the final answers only once the user has understood. Use only when the user asks to review their answers, e.g. "/review-questions 0.1c", or as a step of review-unit. Not for the quiz without notes that ends a subchapter (review-subchapter).
 argument-hint: "[unit, e.g. 0.1c]"
 arguments: unit
 ---
@@ -60,5 +60,5 @@ Show the user what changed in substance, so that they can object.
 
 ## Step 5. End
 
-- **As a step of `/review-unit`:** go back to it. It updates the glossary, the progress and the commit.
+- **As a step of `/review-unit` or `/review-subchapter`:** go back to it. It updates the glossary, the progress and the commit.
 - **Alone:** report which answers are final and which points were difficult. Do not tick the unit. Say that `/review-unit $unit` does the rest.

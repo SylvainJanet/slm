@@ -53,9 +53,11 @@ See section 4.
 
 **Result:** <function or program>, with all its tests passing.
 
-### <N.M>x: check (≈<X> min)
+### Check (≈<X> min)
 
-First check that you could define each term of section 2 yourself. Your notes are reviewed as a whole, then you answer questions without notes. Report your hours, and say which questions to park for later chapters.
+First check that you could define each term of section 2 yourself.
+
+Command: `/review-subchapter <N.M>`. Your notes are reviewed as a whole and compared with this primer, then you are quizzed without notes, mostly with new questions, and given new exercises if the subject suits them. Questions, exercises and answers are then added to your notes. Report your hours, and say which questions to park for later chapters.
 
 ---
 
@@ -117,6 +119,7 @@ First check that you could define each term of section 2 yourself. Your notes ar
 
 - **Units** keep the names and letters agreed in `progress.md`. Each study unit has its own questions.
 - **No unit for writing the notes:** they are written during each unit. The time of a unit includes them.
+- **The check is not a unit:** it has no letter, and comes after the last unit. Count about one hour, or an hour and a half where a coding exercise is likely. Do not prepare its questions and exercises in the primer: `/review-subchapter` finds them when the time comes.
 - **Time:** use the hours really spent on earlier units. Studying a video, answering and reviewing take several times its length.
 - **Questions** come in two kinds, for every study unit, numbered in one sequence through the subchapter. There is no fixed number: write as many as the unit needs. A dense unit may need many more than a light one. Cover every idea that matters in the unit, without repeating the same question to fill a list.
   - *Practice*: specific, with one clear answer, a few minutes each. They apply one idea to a concrete case, from easy to harder. Not recall of a sentence from the source.

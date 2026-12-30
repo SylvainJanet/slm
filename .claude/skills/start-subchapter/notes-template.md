@@ -57,6 +57,8 @@ For each one, **write your prediction before looking.** A wrong prediction is th
 
 ### <N.M>.<k+1>.1 Questions
 
+<Empty: filled by `/review-subchapter` after the quiz, which also adds a section "Exercises" at the end if there are any>
+
 ### <N.M>.<k+1>.2 Common mistakes
 
 <copied from the primer>

@@ -18,7 +18,7 @@ Stop and tell the user, without changing anything, if:
 - **The number is missing or not listed** in "Units of the current chapter" in `plan/progress.md`. Say which subchapter comes next. For a plain chapter number, point to `/start-chapter`. For a number like 0.3.1 that is not listed, 0.3 must first be divided: see "Dividing further" below.
 - **The chapter was not started:** `plan/primers/chNN.md` does not exist. Point to `/start-chapter`.
 - **It was already prepared:** its primer exists. Never overwrite it. Say where it is and which unit comes next. If something is missing (skeleton of the notes, updates to other files), list it and offer to complete only that.
-- **The previous subchapter's check is not passed:** its last unit is unchecked in `progress.md`. List the units left. If the user explicitly decides to start anyway, continue, and record that decision in the session log.
+- **The previous subchapter's check is not passed:** its "check" box is unticked in `progress.md`. List what is left, and point to `/review-unit` or `/review-subchapter`. If the user explicitly decides to start anyway, continue, and record that decision in the session log.
 - **The files disagree about the previous subchapter:** its boxes are ticked, but its notes still have unanswered questions, or "Next step" still points to one of its units. Say what disagrees and ask which is right.
 
 Also run `git status`. If there are uncommitted changes, mention them, so that they are not mixed with this work.
@@ -98,7 +98,7 @@ Check each point by reading the files or running a command, and correct what fai
 - [ ] No answer, prediction or result is given away, in the primer or in the notes.
 - [ ] Every term is defined before it is used, or explained in one line with its chapter.
 - [ ] Every link opens, and every time range matches `plan/sources.md`.
-- [ ] Unit letters, names and times are the same in the primer, the skeleton and `progress.md`. The units add up to the subchapter's time, and the subchapters to the chapter's total.
+- [ ] Unit letters, names and times are the same in the primer, the skeleton and `progress.md`. The units and the check add up to the subchapter's time, and the subchapters to the chapter's total.
 - [ ] No "Still open" row of N.M is still "open".
 - [ ] No text written by the user was changed (`git diff`).
 
