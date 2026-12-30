@@ -8,6 +8,12 @@ Anthropic, *Compaction overview*, documentation, accessed 2026-12-30. [Link](htt
 ### anthropic2026context
 Anthropic, *Context windows*, documentation, accessed 2026-12-30. [Link](https://platform.claude.com/docs/en/build-with-claude/context-windows)
 
+### cho2024explainer
+Aeree Cho et al., *Transformer Explainer*, online tool and paper, 2024, accessed 2026-12-30. [Tool](https://poloclub.github.io/transformer-explainer/), [paper](https://arxiv.org/abs/2408.04619)
+
+### googletranslate
+Google, *Google Translate*, online tool, accessed 2026-12-30. [Link](https://translate.google.com/)
+
 ### gpt2card
 OpenAI and Hugging Face, *GPT-2 model card*, web page, accessed 2026-12-29. [Link](https://huggingface.co/openai-community/gpt2)
 
@@ -22,6 +28,9 @@ Llama Team, AI @ Meta, *The Llama 3 Herd of Models*, paper, 2024. [Link](https:/
 
 ### pouransari2024decomposition
 Hadi Pouransari et al., *Dataset Decomposition: Faster LLM Training with Variable Sequence Length Curriculum*, paper, NeurIPS 2024. [Link](https://arxiv.org/abs/2405.13226)
+
+### rowling1997stone
+J. K. Rowling, *Harry Potter and the Philosopher's Stone*, novel, Bloomsbury, 1997. Beginning of chapter 2, quoted in 0.1 to compare token counts
 
 ### sanderson2024llm
 Grant Sanderson (3Blue1Brown), *Large Language Models explained briefly*, video and text, November 2024. [Link](https://www.3blue1brown.com/lessons/mini-llm)

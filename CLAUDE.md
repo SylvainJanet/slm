@@ -115,8 +115,8 @@ in the repository; section 5 of `plan/workflow.md` says where.
 - Platform: Windows, RTX 3080 12 GB.
 - Do not start a training run longer than a few minutes without asking me.
 - Never commit datasets, checkpoints or token files.
-- Never commit a transcript or a text copied from a source: the repository is
-  public.
+- Never commit a transcript or a text copied from a source, except a short,
+  attributed quotation: the repository is public.
 
 ## End of a session
 

@@ -1,4 +1,4 @@
-# 0.1 What is an LLM? (Time: 2h20)
+# 0.1 What is an LLM? (Time: 3h20)
 
 **Goal:** explain precisely what goes into a language model, what comes out, and how text is generated from it. The inside of the model stays a black box until 0.2.
 
@@ -246,17 +246,83 @@ For each one, **write your prediction before looking.** A wrong prediction is th
 
 ### 0.1.5.1 How is text cut?
 
-Open [Tiktokenizer](https://tiktokenizer.vercel.app/) and choose **`cl100k_base`** in the menu at the top right. This is the plain tokenizer with nothing added around your text. The default choice, `gpt-4o`, adds the markers of a chat conversation, which come in 0.4.
+Tool: [Tiktokenizer](https://tiktokenizer.vercel.app/), with the tokenizer `cl100k_base`. Predict the number of tokens, and where the cuts are, for:
 
-Predict the number of tokens, and where the cuts are, for:
+<details>
+<summary>1. <code>The children are playing in the garden.</code></summary>
 
-1. `The children are playing in the garden.`
-2. `strawberry`, then `Strawberry`, then ` strawberry` with a space before it. Are they the same tokens? Compare the numbers.
-3. `1234567`
-4. `antidisestablishmentarianism`
-5. A paragraph of about 100 words in English, then its translation into French. Which needs more tokens?
+- **Prediction:** 'The' ' children' ' are' ' play' 'ing' ' in' ' the' ' garden' '.'
+- **Observation:** almost correct, ' playing' is a single token. 8 tokens instead of 9.
 
-Then: how would you explain to someone that a model may struggle to count the letters of a word?
+</details>
+
+<details>
+<summary>2. <code>strawberry</code>, then <code>Strawberry</code>, then <code> strawberry</code> with a space before it. Are they the same tokens? Compare the numbers.</summary>
+
+- **Prediction:** They are not the same token, they are case-sensitive.
+- **Observation:** indeed, they are different:
+
+| Text | Tokens | IDs |
+|---|---|---|
+| `strawberry` | 'str' 'aw' 'berry' | 496, 675, 15717 |
+| `Strawberry` | 'Str' 'aw' 'berry' | 2645, 675, 15717 |
+| ` strawberry` | ' strawberry' | 73700 |
+
+- **Explanation:** the version with the space is longer, but it is a single token. A word without a capital letter is usually in the middle of a sentence, so with a space before it. This form is the frequent one, so byte pair encoding merged it completely.
+
+</details>
+
+<details>
+<summary>3. <code>1234567</code></summary>
+
+- **Prediction:** one token per number. Maybe a token with multiple digits by I find it unlikely.
+- **Observation:** '123' '456' '7'
+- **Explanation:** this does not come from frequent patterns. `cl100k_base` has a fixed rule that first cuts digits into groups of at most three, starting from the left.
+
+</details>
+
+<details>
+<summary>4. <code>antidisestablishmentarianism</code></summary>
+
+- **Prediction:** 'anti' 'dis' 'establish' 'mentarian' 'ism'. This is too long and too uncommon to be a token by itself. However, the "anti" prefix and the "ism" (or maybe "ianism") suffix is more common. I don't really know about the rest, except maybe the word 'establish' that is part of the whole word.
+- **Observation:** 'ant' 'idis' 'establish' 'ment' 'arian' 'ism'
+- **Explanation:** a rare word is cut into several frequent pieces. The cuts follow frequency, not meaning: the prefix "anti" is split between two tokens.
+
+</details>
+
+<details>
+<summary>5. A paragraph of about 100 words in English, then its translation into French. Which needs more tokens?</summary>
+
+- **Prediction:** French may need more token, especially if the training is heavily skewed towards the English language. The Byte pair encoding process looks for common patterns, and language influence the patterns present in the training data. If most of the training data (especially the data used to set the vocabulary) is in English, it'll be more token efficient to use English.
+- **Observation:** French needs 37% more tokens, for almost the same number of words:
+
+| | Words | Tokens | Tokens per word |
+|---|---|---|---|
+| English | 92 | 113 | 1.23 |
+| French | 94 | 155 | 1.65 |
+
+The English text is a quotation from J. K. Rowling, *Harry Potter and the Philosopher's Stone* (1997), beginning of chapter 2:
+
+> Nearly ten years had passed since the Dursleys had woken up to find their nephew on the front step, but Privet Drive had hardly changed at all. The sun rose on the same tidy front gardens and lit up the brass number four on the Dursleys' front door; it crept into their living room, which was almost exactly the same as it had been on the night when Mr. Dursley had seen that fateful news report about the owls. Only the photographs on the mantelpiece really showed how much time had passed.
+
+French translation, by [Google Translate](https://translate.google.com/):
+
+> Près de dix ans s’étaient écoulés depuis que les Dursley avaient découvert leur neveu sur le pas de leur porte, mais Privet Drive n’avait pratiquement pas changé. Le soleil se levait sur les mêmes jardins impeccables et illuminait le numéro quatre en laiton fixé sur la porte d’entrée des Dursley ; il se glissait dans leur salon, qui était resté quasiment identique à ce qu’il était la nuit où M. Dursley avait vu ce fameux reportage au sujet des hiboux. Seules les photographies posées sur la cheminée témoignaient réellement du temps qui avait passé.
+
+</details>
+
+Then:
+
+<details>
+<summary>How would you explain to someone that a model may struggle to count the letters of a word?</summary>
+
+The model never sees letters. Before it, the tokenizer breaks the text down into tokens, small units that often contain several letters, and the model only receives their numbers.
+
+For example, `strawberry` alone is cut into 'str' 'aw' 'berry', but the model receives 496, 675, 15717. In the question `How many r are in strawberry?`, the word has a space before it, so the model receives a single number for it: 73700. Nothing in these numbers says which letters the tokens contain, or how many.
+
+The model would need to learn the letters of each token separately, from its training data. It is like asking you how many pixels a word uses on a screen: you do not read in this way. You could learn the number of pixels of each letter, but you do not know it immediately, and it would be expensive knowledge with little value on its face.
+
+</details>
 
 ### 0.1.5.2 What comes next?
 
@@ -264,18 +330,15 @@ Open [Transformer Explainer](https://poloclub.github.io/transformer-explainer/).
 
 **Settings first:** Temperature `1`, Sampling `Top-p`, and `p=1`. The other settings change the probabilities before drawing: with the default (`Top-k`, `k=5`), all tokens but five show 0%.
 
-Predict the most likely next tokens and roughly how probable the first one is, then click Generate:
-
-1. `Once upon a`
-2. `The capital of France is`
-3. `I went to the`
-
-Then, for one of them:
-
-4. Put the same text back and click Generate several times. What changes, and what does not?
-5. Keep clicking Generate about ten times without resetting. Does the text stay sensible?
-
 **Limits of this tool.** It keeps only the 50 most likely tokens out of 50,257 and rescales them to add up to 100% ([source code](https://github.com/poloclub/transformer-explainer/blob/main/src/utils/data.ts)). The real probabilities are therefore lower than those shown. The order is right.
+
+**What I did.** I explored the tool freely, without written predictions.
+
+**What the probabilities measure.** After `The capital of France is`, ` Paris` is not the most likely next token. The probabilities do not measure whether a sentence is true. They estimate how often each token follows this context in texts like the training data.
+
+For example, imagine two identical networks. One is trained only on geography quizzes, the other only on travel blogs full of sentences like "The capital of France is a wonderful place". The first would put ` Paris` first, and the second probably ` a`, although the fact is the same for both. A true statement gets a high probability only if texts often state it in that form.
+
+It is an estimate, not a stored count: most inputs never appear word for word in the training data, so the model has to generalize from similar ones (0.2).
 
 ## 0.1.6 Check
 

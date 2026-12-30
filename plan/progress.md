@@ -2,18 +2,18 @@
 
 **Current:** Chapter 0 (Orientation), subchapter 0.1 (What is an LLM?).
 
-**Next step:** unit 0.1d, described in `plan/primers/ch00-1-what-is-an-llm.md`.
+**Next step:** unit 0.1e, described in `plan/primers/ch00-1-what-is-an-llm.md`.
 
 ## Units of the current chapter
 
 Details of each unit are in its subchapter's primer. When the chapter closes, this list is removed and only its row in the table below remains.
 
-### 0.1 What is an LLM? (≈3 h; spent: 2 h 20)
+### 0.1 What is an LLM? (≈3 h; spent: 3 h 20)
 
 - [x] 0.1a overview videos
 - [x] 0.1b tokens
 - [x] 0.1c probabilities and generation
-- [ ] 0.1d explore
+- [x] 0.1d explore
 - [ ] 0.1e write the notes
 - [ ] 0.1f check
 
@@ -84,7 +84,7 @@ Hours are the ones I report. Estimates are the roadmap's, at about 10 h/week.
 
 | Chapter | Status | Estimate | Hours spent |
 |---|---|---|---|
-| 0. Orientation | in progress | ≈2 weeks | 2 h 25 |
+| 0. Orientation | in progress | ≈2 weeks | 3 h 25 |
 | 1. The mathematical and numerical toolbox | not started | ≈3–4 weeks | 0 |
 | 2. Machine learning and neural networks | not started | ≈4 weeks | 0 |
 | 3. Automatic differentiation and first language models | not started | ≈4 weeks | 0 |
@@ -109,6 +109,7 @@ Newest first.
 
 | Date | Done | Hours |
 |---|---|---|
+| 2026-12-30 | Unit 0.1d: explorations, reviewed. How text is cut: predictions and observations. What comes next: explored freely, at my choice without the five written items, then discussed (what the probabilities measure). Claude wrote the explanations after the discussion, made 1 glossary entry more precise and added 3 references. `CLAUDE.md` now allows a short, attributed quotation | 1 h |
 | 2026-12-30 | Unit 0.1c: probabilities and generation, answers to questions 6 to 9, reviewed. Claude wrote the summaries of the two video ranges, the final answers, a section on what comes later, 2 glossary entries (2 others made more precise) and 5 references. Compaction and four sources on the length of the training windows added to the roadmap | 25 min |
 | 2026-12-30 | Skills `/review-unit`, `/review-questions` and `/review-exercises` written; workflow and `CLAUDE.md` updated accordingly | not reported |
 | 2026-12-30 | Skill `/start-exercise` written. Rules added: specific and broad questions, extra practice, a closing subchapter for every chapter | not reported |
