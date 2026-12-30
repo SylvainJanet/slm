@@ -53,7 +53,9 @@ its result.
 | `\enquote{...}` | Short quotation, followed by its citation. For a longer one: `sourcequote`, below |
 | `\begin{question}{id}`, `\begin{answer}{id}` | Linked in both directions by the same `id`, numbered automatically |
 | `\begin{exercise}{id}`, `\begin{solution}{id}` | The same for exercises |
-| `\exercisecode{ch01-name}` | Links to the problem and the solution on GitHub |
+| `\exercisecode{numpy-basics}` | Links to the problem and the solution on GitHub |
+| `\topic{maths}` | What a part teaches: `llm`, `maths` or `software`. On the line before `\chapter` if the whole chapter has one topic; otherwise before each of its `\section`, and not before the chapter. The build warns if this is not followed. An icon before the title, and the name in small grey letters, also in the contents |
+| `\partlink{sec:name}` | Number, title and page of a chapter or subchapter that exists, with a link. Used for the descriptions of the chapters in the introduction |
 | `\studytime{1h25}` | On the line before a `\chapter`, `\section` or `\subsection`: the time to study it, small and grey, at the end of the title and in the contents. Write `1h25`, `0h25`, `2h` or `25m` |
 | `\tok{ the}` | A token, with its spaces visible |
 | `\towrite{...}` | Placeholder: replace it by the text |
@@ -66,22 +68,46 @@ its result.
 | Quotation | `\begin{sourcequote}[ch. 1]{key}` | The exact words of a source, when a summary would only reword them |
 | Summary | `\begin{sourcesummary}[7:47--14:27]{key}` | The ideas of a source, in the author's words. A reader who knows the source can skip it |
 | Side remark | `\begin{remark}[title]` | A small point beside the subject, or what a source does not say |
-| From the future | `\begin{future}[Chapter 16]{sec:name}` | Needs concepts introduced later. Shows a link to the section with this label or, until it is written, the text between brackets |
+| From the future | `\begin{future}[Inference and efficiency]{sec:name}` | Needs concepts introduced later. Shows a link to the section with this label or, until it is written, the text between brackets |
 | For the software engineer | `\begin{engineer}[title]` | What the subject changes or explains in the daily use of LLMs |
 | For the mathematician | `\begin{mathematician}[title]` | What to skip, how to interpret something, where to read further |
+| Maths basics | `\begin{mathsbasics}[title]` | The few lines of maths needed by a reader who does not know them |
+| Software basics | `\begin{softwarebasics}[title]` | The same for software development and Python |
 
 - Each one ends with `\end{...}`. The parts between brackets are optional, but
-  give the chapter in `future` as long as the section does not exist.
+  give the title of the chapter in `future` as long as the section does not exist.
+- `\learnmore{sec:name}`, as the last line of a panel, links to the chapter or
+  subchapter that explains the subject.
 - A bar marks what comes from a source, a panel what the author adds. An addition
   based on another source cites it.
 - Any voice can be inside any other. One level is usually enough. An inner voice
   is never split between two pages, so keep it well under a page.
-- `\futureref[Chapter 16]{sec:name}` gives the link of `future` in normal text.
+- `\futureref[Inference and efficiency]{sec:name}` gives the link of `future` in normal text.
 
 `key` is an
 entry of `backmatter/references.bib`, and the terms are in
 `backmatter/glossary.tex`. In LaTeX, `%`, `#`, `&`, `_` and `$` are written with a
 backslash before them.
+
+## Chapters and subchapters on maths and software
+
+The book teaches LLMs, but also the maths and the software development that its
+readers may lack. They can skip what they know, and the links bring them back.
+
+- **Size decides the form:** a `mathsbasics` or `softwarebasics` panel for a few
+  lines, a subchapter for several pages, a chapter for a large subject. A panel
+  that is not enough links to the subchapter or chapter with `\learnmore`.
+- **Place:** where the need appears, once the reader has seen why it is useful.
+  The idea comes first in words, then the formula.
+- **Plan:** a subchapter or chapter has no notes. `/plan-lesson maths notations`
+  prepares it, in `plan/lessons/`.
+- **Numbers:** they start at Chapter 1 and follow the order of the book, whatever
+  the topic, so they differ from those of `notes/`, which start at 0. In the text, link with `\ref` and labels, and
+  never write a number by hand. The table "Textbook" of `plan/progress.md` gives
+  both numbers.
+- **Files:** `chapters/NN-name/maths-name.tex` for a subchapter,
+  `chapters/maths-name/maths-name.tex` for the opening of a chapter, or
+  `software-`. The others keep the names of the notes, numbers included.
 
 ## Sources and copyright
 

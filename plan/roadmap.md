@@ -53,6 +53,7 @@ slm/
 
 - **Notes:** Markdown with LaTeX math (`$…$`, `$$…$$`), in English, each source linked directly where it is used, and listed once in `notes/references.md`, under a heading that other files can link to. Organized in chapters and subchapters, with explanations, quotations and citations. Excerpts from chats may be pasted in.
 - **Textbook:** LaTeX, in English, with a glossary, a bibliography, and answers at the end. Every claim has a source or is my own. Commands and rules in `textbook/README.md`. Its code exercises (`textbook/exercises/`) are separate from `exercises/`, each with an empty and a solved version.
+- **Maths and software in the textbook:** the book also explains to its readers the maths and the software development they may lack, in panels, subchapters or chapters of their own. These have no notes, and are not in this roadmap. `/plan-lesson` prepares them. The book starts at Chapter 1 and has these extra parts, so its numbers differ from those used here.
 - **Licences:** CC BY-SA 4.0 for the textbook, GNU GPL v3 for the code.
 - **Shared numbering:** `exercises/ch05-…` belongs to `notes/05-…`.
 - **Independence rule:** `exercises/` never imports code from `project/`, and `project/` never imports code from `exercises/`. When an exercise serves as a reference (the NumPy version of the Transformer, the model architecture built by hand in Chapter 5), its outputs are saved as data files and copied into `project/tests/`, where the project's own code must reproduce them.
@@ -852,6 +853,7 @@ Newest first. Every change to this file is listed here, with its reason.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-30 | Section 2: the textbook also has parts on maths and software, without notes, and its chapters start at 1 | A reader may lack what I already know, such as the notation of functions; I accept a longer book |
 | 2026-12-30 | Section 2: new folder `textbook/`, written after the check of each subchapter; `notes/` are study notes; licences chosen | I want a real book, entirely in my own words; the notes contain text written by Claude. The time to write it is not in the estimates of the chapters |
 | 2026-12-30 | Chapters 10 and 16: four sources on the length of the training windows, optional (Sun et al. 2021, Pouransari et al. 2024, Xiong et al. 2023, and a section of the Llama 3 report) | I asked in 0.1c how this length is chosen; the roadmap covered its cost, but not its effect on training time and quality |
 | 2026-12-30 | Chapter 16: conversations longer than the context window, with compaction, and one source | It came up in 0.1c, question 8; no chapter covered it |

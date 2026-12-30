@@ -50,6 +50,9 @@
 \definecolor{futurecolour}{HTML}{6A4C93}
 \definecolor{engineercolour}{HTML}{0F6E6E}
 \definecolor{mathscolour}{HTML}{8F5E00}
+% For a reader who learns the subject: not the colours of those who know it.
+\definecolor{learnmathscolour}{HTML}{A0326E}
+\definecolor{learnsoftwarecolour}{HTML}{2563B0}
 \definecolor{timecolour}{HTML}{6B6B6B}
 \definecolor{todocolour}{HTML}{B00020}
 
@@ -111,17 +114,44 @@
 \makeglossaries
 \setglossarystyle{altlist}
 
-% --- Study times -------------------------------------------------------------
+% --- Topics and study times ----------------------------------------------------
+
+% \topic{maths}, on the line before a \chapter or \section: what it teaches.
+% Accepted: llm, maths, software. An icon before the title, and the name in small
+% grey letters at the end of its line and in the contents (without icon there).
+% If a whole chapter has one topic, only the chapter has it. If its topics are
+% mixed, only its sections have one. The build warns when this is not followed.
+\newif\iftopiccheck \topicchecktrue
 
 % \studytime{1h25}, on the line before a \chapter, \section, \subsection or
 % \subsubsection: the time, small and grey, at the end of the line of the title
 % and in the contents. Accepted: 1h25, 0h25, 2h, 25m. The title itself is not
 % changed, so running heads, bookmarks and references do not show the time.
 \RequirePackage{fontawesome5}
+% #1: topic, #2: name, #3: colour, #4: icon
+\newcommand{\definetopic}[4]{%
+  \csdef{topicname@#1}{#2}%
+  \csdef{topicicon@#1}{{\normalfont\color{#3}#4}}}
+\definetopic{llm}{LLMs}{black}{\faProjectDiagram}
+\definetopic{maths}{Maths}{learnmathscolour}{\faCalculator}
+\definetopic{software}{Software}{learnsoftwarecolour}{\faCode}
+
 \ExplSyntaxOn
 \tl_new:N \g__textbook_next_time_tl     % given for the next heading
 \tl_new:N \g__textbook_heading_time_tl  % of the current heading
 \seq_new:N \l__textbook_time_seq
+\tl_new:N \g__textbook_next_topic_tl
+\tl_new:N \g__textbook_heading_topic_tl
+\tl_new:N \g__textbook_heading_note_tl  % topic and time, for the contents
+\NewDocumentCommand { \topic } { m }
+  {
+    \cs_if_exist:cTF { topicname@#1 }
+      { \tl_gset:Nn \g__textbook_next_topic_tl {#1} }
+      {
+        \PackageError { textbook } { Unknown~ topic:~ #1 }
+          { Write~ llm,~ maths~ or~ software. }
+      }
+  }
 \cs_generate_variant:Nn \tl_if_empty:nTF { e }
 \NewDocumentCommand { \studytime } { m }
   {
@@ -160,22 +190,80 @@
   {
     \tl_gset_eq:NN \g__textbook_heading_time_tl \g__textbook_next_time_tl
     \tl_gclear:N \g__textbook_next_time_tl
+    \tl_gset_eq:NN \g__textbook_heading_topic_tl \g__textbook_next_topic_tl
+    \tl_gclear:N \g__textbook_next_topic_tl
+    \tl_gset_eq:NN \g__textbook_heading_note_tl \g__textbook_heading_time_tl
+    \tl_if_empty:NF \g__textbook_heading_topic_tl
+      {
+        \tl_gset:Ne \g__textbook_heading_note_tl
+          {
+            \use:c { topicname@ \g__textbook_heading_topic_tl }
+            \tl_if_empty:NF \g__textbook_heading_time_tl
+              { ,~ \exp_not:V \g__textbook_heading_time_tl }
+          }
+      }
   }
-\newcommand { \headingtime }
+\newcommand { \headingicon }
   {
-    \tl_if_empty:NF \g__textbook_heading_time_tl
-      { \printheadingtime { \g__textbook_heading_time_tl } }
+    \tl_if_empty:NF \g__textbook_heading_topic_tl
+      { \use:c { topicicon@ \g__textbook_heading_topic_tl } \enspace }
   }
-% Adds the time to the title written in the contents.
+\newcommand { \headingnote }
+  {
+    \tl_if_empty:NF \g__textbook_heading_note_tl
+      {
+        \printheadingnote
+          {
+            \tl_if_empty:NF \g__textbook_heading_topic_tl
+              { \use:c { topicname@ \g__textbook_heading_topic_tl } }
+            \bool_lazy_or:nnF
+              { \tl_if_empty_p:N \g__textbook_heading_topic_tl }
+              { \tl_if_empty_p:N \g__textbook_heading_time_tl }
+              { \quad }
+            \tl_if_empty:NF \g__textbook_heading_time_tl
+              { \faClock[regular] \, \g__textbook_heading_time_tl }
+          }
+      }
+  }
+\tl_new:N \g__textbook_chapter_topic_tl
+\cs_new_protected:Npn \__textbook_topic_warning:nn #1#2
+  { \PackageWarning { textbook } { Topic~ of~ section~ #1:~ #2 } }
+% #1: level, #2: number (empty for a title without number)
+\cs_new_protected:Npn \__textbook_check_topic:nn #1#2
+  {
+    \str_if_eq:nnT {#1} { chapter }
+      { \tl_gset_eq:NN \g__textbook_chapter_topic_tl \g__textbook_heading_topic_tl }
+    \bool_lazy_and:nnT { \str_if_eq_p:nn {#1} { section } } { ! \tl_if_blank_p:n {#2} }
+      {
+        \tl_if_empty:NTF \g__textbook_chapter_topic_tl
+          {
+            \tl_if_empty:NT \g__textbook_heading_topic_tl
+              { \__textbook_topic_warning:nn {#2} { missing,~ here~ or~ on~ the~ chapter } }
+          }
+          {
+            \tl_if_empty:NF \g__textbook_heading_topic_tl
+              {
+                \tl_if_eq:NNTF \g__textbook_heading_topic_tl \g__textbook_chapter_topic_tl
+                  { \__textbook_topic_warning:nn {#2} { already~ given~ by~ the~ chapter } }
+                  {
+                    \__textbook_topic_warning:nn {#2}
+                      { mixed~ chapter,~ put~ it~ on~ each~ section~ and~ not~ on~ the~ chapter }
+                  }
+              }
+          }
+      }
+  }
+% Adds the topic and the time to the title written in the contents.
 \cs_new_protected:Npn \__textbook_toc_entry:nnn #1#2#3
   {
-    \tl_if_empty:NTF \g__textbook_heading_time_tl
+    \iftopiccheck \__textbook_check_topic:nn {#1} {#2} \fi
+    \tl_if_empty:NTF \g__textbook_heading_note_tl
       { \addtocentrydefault {#1} {#2} {#3} }
       {
         \use:e
           {
             \exp_not:n { \addtocentrydefault {#1} {#2} }
-              { \exp_not:n {#3} \exp_not:N \toctime { \exp_not:V \g__textbook_heading_time_tl } }
+              { \exp_not:n {#3} \exp_not:N \tocnote { \exp_not:V \g__textbook_heading_note_tl } }
           }
       }
   }
@@ -187,17 +275,18 @@
   }
 \ExplSyntaxOff
 
-\newcommand{\timestyle}[1]{%
-  {\normalfont\sffamily\footnotesize\color{timecolour}\faClock[regular]\,#1}}
+\newcommand{\notestyle}[1]{%
+  {\normalfont\sffamily\footnotesize\color{timecolour}#1}}
 % At the right end of the title, on a line of its own if there is no room.
-\newcommand{\printheadingtime}[1]{%
-  \unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfill\mbox{\timestyle{#1}}}
-\newrobustcmd{\toctime}[1]{\enspace\mbox{\timestyle{#1}}}
-\pdfstringdefDisableCommands{\def\toctime#1{}}
-% The class ends the title of a chapter with \@@par: the time comes before it.
-\def\textbook@beforepar#1\@@par{#1\headingtime\@@par}
+\newcommand{\printheadingnote}[1]{%
+  \unskip\nobreak\hfil\penalty50\hskip1em\null\nobreak\hfill\mbox{\notestyle{#1}}}
+% In the contents, a vertical line separates the title from the topic and time.
+\newrobustcmd{\tocnote}[1]{\enspace\mbox{\notestyle{\textbar\enspace#1}}}
+\pdfstringdefDisableCommands{\def\tocnote#1{}}
+% The class ends the title of a chapter with \@@par: the note comes before it.
+\def\textbook@beforepar#1\@@par{\headingicon#1\headingnote\@@par}
 \renewcommand{\chapterlinesformat}[3]{\@hangfrom{#2}{\textbook@beforepar#3}}
-\renewcommand{\sectionlinesformat}[4]{\@hangfrom{\hskip#2#3}{#4\headingtime}}
+\renewcommand{\sectionlinesformat}[4]{\@hangfrom{\hskip#2#3}{\headingicon#4\headingnote}}
 
 % --- Placeholders ------------------------------------------------------------
 
@@ -233,10 +322,10 @@
   \printglossary[title={Glossary}]}
 
 % --- Voices --------------------------------------------------------------------
-% Seven voices. The author's own words are the normal text, without a command.
-% The six others can be placed inside each other. commands.tex shows them all.
+% The author's own words are the normal text, without a command. The others can be placed inside each other. commands.tex shows them all.
 %   With a bar, what comes from a source:  sourcequote, sourcesummary
-%   In a panel, what the author adds:      remark, future, engineer, mathematician
+%   In a panel, what the author adds:      remark, future, engineer, mathematician,
+%                                          mathsbasics, softwarebasics
 
 \tcbset{
   voice/.style={
@@ -283,8 +372,8 @@
    \voiceheading{remarkcolour}{\faComment[regular]}{Side remark}{#1}}
   {\end{panelbox}}
 
-% \begin{future}[Chapter 16]{sec:name}: needs concepts introduced later. Links to
-% the section with this label or, until it is written, prints "Chapter 16".
+% \begin{future}[The title]{sec:name}: needs concepts introduced later. Links to
+% the section with this label or, until it is written, prints the text between brackets.
 \NewDocumentEnvironment{future}{O{} m}
   {\begin{futurebox}%
    \voiceheading{futurecolour}{\faForward}{From the future}{\futureref[#1]{#2}}}
@@ -300,7 +389,26 @@
    \voiceheading{mathscolour}{\faIcon{square-root-alt}}{For the mathematician}{#1}}
   {\end{panelbox}}
 
-% \futureref[Chapter 16]{sec:name}: the same link, anywhere in the text.
+% \begin{mathsbasics}[title], \begin{softwarebasics}[title]: the few lines needed
+% by a reader who does not know the subject. Same icon and colour as the topic.
+\NewDocumentEnvironment{mathsbasics}{O{}}
+  {\begin{panelbox}{learnmathscolour}%
+   \voiceheading{learnmathscolour}{\faCalculator}{Maths basics}{#1}}
+  {\end{panelbox}}
+\NewDocumentEnvironment{softwarebasics}{O{}}
+  {\begin{panelbox}{learnsoftwarecolour}%
+   \voiceheading{learnsoftwarecolour}{\faCode}{Software basics}{#1}}
+  {\end{panelbox}}
+
+% \learnmore{sec:name}: last line of a panel, link to the chapter or subchapter
+% that explains the subject. If it does not exist, LaTeX reports it.
+\newcommand{\learnmore}[1]{%
+  \par\smallskip\noindent{\sffamily\small\faArrowRight\enspace\partlink{#1}}\par}
+
+% \partlink{sec:name}: number, title and page of a chapter or subchapter.
+\newrobustcmd{\partlink}[1]{\hyperref[#1]{\ref*{#1} \nameref*{#1}}, p.~\pageref{#1}}
+
+% \futureref[The title]{sec:name}: the same link, anywhere in the text.
 \newrobustcmd{\futureref}[2][]{%
   \ifcsundef{r@#2}
     {\ifblank{#1}
@@ -354,7 +462,7 @@
 \newcommand{\codefolder}[2]{%
   \href{\repositoryurl/tree/\repositoryref/textbook/exercises/#1/#2}}
 
-% \exercisecode{ch01-name}: links to the empty problem and to the solution.
+% \exercisecode{numpy-basics}: links to the empty problem and to the solution.
 \newcommand{\exercisecode}[1]{%
   \par\noindent{\sffamily\small Code:
   \codefolder{#1}{problem}{problem}, \codefolder{#1}{solution}{solution}}\par}

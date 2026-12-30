@@ -33,6 +33,9 @@ learning project: my understanding matters more than finishing quickly.
   definition, a question or a copy of the notes. You prepare its structure
   (headings, commands, names of terms, bibliography, empty code exercises) and
   proofread it, reporting problems without editing my text.
+- The book also has chapters and subchapters on maths and software, for its
+  readers, that have no notes: `/plan-lesson` prepares them with me, in
+  `plan/lessons/`. The book starts at Chapter 1 and the notes at 0: numbers here and in commands are always those of the notes.
 - When reviewing a unit, a subchapter or a chapter (`/review-unit`,
   `/review-subchapter`, `/review-chapter`), you also write the summary that
   replaces a transcript I pasted, the glossary entries, the references, and the

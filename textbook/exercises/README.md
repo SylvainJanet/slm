@@ -1,6 +1,6 @@
 # Exercises of the textbook
 
-One folder per code exercise, `chNN-name/`, with two versions:
+One folder per code exercise, `name/`, with two versions:
 
 - `problem/`: a README, the functions to write (empty) and their tests, which
   fail until the functions are written;
@@ -9,7 +9,7 @@ One folder per code exercise, `chNN-name/`, with two versions:
 Run the tests of one version, from the root of the repository:
 
 ```powershell
-uv run pytest textbook/exercises/chNN-name/problem
+uv run pytest textbook/exercises/name/problem
 ```
 
 Test one version at a time: both have the same file names. For the same reason,

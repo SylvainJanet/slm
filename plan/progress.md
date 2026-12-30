@@ -82,10 +82,10 @@ Questions that belong to a later chapter. They are read when that chapter's prim
 
 Hours of writing, counted apart from the study hours below.
 
-| Part | Status | Hours of writing |
-|---|---|---|
-| Dedication, copyright page and introduction | to write | 0 |
-| 0.1 What is an LLM? | to write | 0 |
+| Part, with its number in the notes | Topic | Number in the book | Status | Hours of writing |
+|---|---|---|---|---|
+| Dedication, copyright page and introduction | – | – | to write | 0 |
+| 0.1 What is an LLM? | LLMs | 1.1 | to write | 0 |
 
 ## Chapters
 
@@ -118,6 +118,7 @@ Newest first.
 
 | Date | Done | Hours |
 |---|---|---|
+| 2026-12-30 | Textbook: each chapter and subchapter has a topic (LLMs, maths, software), numbered together in the order of the book, from Chapter 1. Skill `/plan-lesson` written, for the subjects I know and have no notes on. Parts on maths and software are added for the reader, or short panels when a few lines are enough. Workflow, `CLAUDE.md`, roadmap and skills updated accordingly | not reported |
 | 2026-12-30 | Textbook: seven voices replace the first three (direct, quotation, summary, side remark, from the future, for the software engineer, for the mathematician), which can all be placed inside each other; examples of every command in `textbook/design.pdf`, built from `commands.tex`. Title and subtitle chosen. Copyright notice written by Claude at my request. VS Code settings for LaTeX | not reported |
 | 2026-12-30 | Time recorded for each unit and check of 0.1, not only for the subchapter: rules in `plan/workflow.md`, "Recording time"; skills and templates updated. The textbook shows the study times next to its titles and in the contents (`\studytime`) | not reported |
 | 2026-12-30 | Textbook created, without content: LaTeX setup (TeX Live 2026, built and tested), structure of 0.1, bibliography, licences (CC BY-SA 4.0 for the book, GPL v3 for the code). Design of the three voices chosen among three: a bar for a source, a panel for an addition, which can also stand inside a source. Skills `/start-textbook` and `/review-textbook` written; workflow, `CLAUDE.md`, roadmap and skills updated accordingly. In the book, *Alice's Adventures in Wonderland* and its French translation (public domain) replace the *Harry Potter* passage: tokens to predict and count again | not reported |

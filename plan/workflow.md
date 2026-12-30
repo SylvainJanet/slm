@@ -29,13 +29,14 @@ How I use Claude Code to go through `plan/roadmap.md`, one subchapter at a time.
 ```
 slm/
 ├── CLAUDE.md             # instructions Claude Code loads at the start of every session
-├── .claude/skills/       # commands for Claude Code: /start-chapter, /start-subchapter, /start-exercise, /review-unit, /review-questions, /review-exercises, /review-subchapter, /review-chapter, /start-textbook, /review-textbook
+├── .claude/skills/       # commands for Claude Code: /start-chapter, /start-subchapter, /start-exercise, /plan-lesson, /review-unit, /review-questions, /review-exercises, /review-subchapter, /review-chapter, /start-textbook, /review-textbook
 ├── plan/
 │   ├── roadmap.md        # what to learn and build
 │   ├── workflow.md       # this file
 │   ├── sources.md        # series to cover completely, each item with its chapter
 │   ├── progress.md       # current subchapter, units done, what is next, parked questions, hours spent
-│   └── primers/          # ch00.md for a chapter, ch00-1-what-is-an-llm.md for a subchapter
+│   ├── primers/          # ch00.md for a chapter, ch00-1-what-is-an-llm.md for a subchapter
+│   └── lessons/          # plans of the lessons of the textbook that have no notes: maths-notations.md
 ├── notes/                # study notes, written by me and by Claude
 ├── textbook/             # the book, in LaTeX, written by me; textbook.pdf is its final version
 ├── exercises/
@@ -120,6 +121,14 @@ After the check of a subchapter, and before the next one. The notes are for stud
 2. **Writing:** I write, with the notes and the sources beside me, and check whether more recent information exists. The commands are in `textbook/README.md`.
 3. **Proofreading:** `/review-textbook 0.1` (skill `.claude/skills/review-textbook/`). Claude reports errors, omissions, unclear sentences and problems of sources or copyright, and never edits my text. I correct, and it checks again.
 4. **Publication:** when nothing important is left, the box is ticked. If no placeholder remains in the book, `latexmk final.tex` builds the final PDF, `textbook/textbook.pdf`, which is then committed.
+
+**Maths and software for the reader.** The book also teaches what I already know but a reader may not: maths, software development, Python. A few lines fit in a panel; otherwise it is a subchapter, or a chapter, placed where the need appears. There are no notes to start from, so these lessons are planned first:
+
+1. `/plan-lesson maths notations` (skill `.claude/skills/plan-lesson/`): we prepare the lesson together. Claude finds which passages need the subject, looks for sources, proposes concepts and examples, and refreshes what I have forgotten. I bring my experience and decide. It also points out what I take for granted. We agree on the concepts, their order, the exercises and the sources. The plan is written in `plan/lessons/maths-notations.md`.
+2. `/start-textbook maths notations` creates the structure from this plan. I write.
+3. `/review-textbook maths notations` proofreads.
+
+The rules are in `textbook/README.md`. The book starts at Chapter 1 and the notes at 0, so the numbers differ. The commands, `progress.md` and everything outside the book keep the numbers of the notes.
 
 The same commands take a chapter (`0`, for its opening, written after its last subchapter) or `introduction`. Hours of writing are counted apart from the hours of study, so that the roadmap's estimates stay comparable. An extra added after the proofreading is also added to the textbook, if it is useful to a reader.
 

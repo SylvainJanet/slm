@@ -1,7 +1,7 @@
 ---
 name: review-textbook
-description: Proofread a part of the textbook of the SLM project written by the user - language, mathematics, facts, outdated information, sources and copyright, omissions, terms, links, code - and report the problems without ever editing the text; once all is settled, build the final PDF. Use only when the user asks to proofread, review or check the textbook, e.g. "/review-textbook 0.1", "/review-textbook 0" or "/review-textbook introduction". Not for creating its structure (start-textbook), nor for the notes (review-unit, review-subchapter).
-argument-hint: "[subchapter, chapter or introduction, e.g. 0.1]"
+description: Proofread a part of the textbook of the SLM project written by the user - language, mathematics, facts, outdated information, sources and copyright, omissions, terms, links, code - and report the problems without ever editing the text; once all is settled, build the final PDF. Use only when the user asks to proofread, review or check the textbook, e.g. "/review-textbook 0.1", "/review-textbook 0" "/review-textbook introduction" or "/review-textbook maths notations". Not for creating its structure (start-textbook), nor for the notes (review-unit, review-subchapter).
+argument-hint: "[subchapter, chapter, introduction, or maths/software and a subject, e.g. 0.1]"
 arguments: part
 ---
 
@@ -13,7 +13,7 @@ Find what is wrong, unclear, missing or not properly attributed, and explain it,
 - If they ask how to say something, explain the idea and the difficulty. Do not dictate a sentence to copy.
 - You may repair a LaTeX command, a label or a bibliography entry, after telling them.
 
-Below, `N.M` is the subchapter. For a chapter, review its opening, then what links its subchapters: order, repetitions, contradictions.
+Below, `N.M` is the subchapter, with its number in the notes: the number in the book can differ. A lesson on maths or software has no notes or primer: compare it with its plan in `plan/lessons/` and with the passages that need it. For a chapter, review its opening, then what links its subchapters: order, repetitions, contradictions.
 
 ## Step 1. Check that it can be reviewed
 
@@ -38,7 +38,7 @@ Read the PDF, not only the source: the reader knows only the earlier parts of th
 **Sources and copyright.** Apply every rule of that section in `textbook/README.md`, by opening the sources:
 - Each claim has a source, or is clearly the user's reasoning or experiment. A fact that comes only from the notes may come from you: it needs a real source.
 - The source really says what the text claims, at the page or time given.
-- Each passage has the right voice: normal text for the user's own words, `sourcequote` for exact words, `sourcesummary` only for what is in that source, and the panels (`remark`, `future`, `engineer`, `mathematician`) for the user's additions, with their own citation if they rely on a source ("Voices" in `textbook/README.md`). A voice inside another one is short: it is not split between pages.
+- Each passage has the right voice: normal text for the user's own words, `sourcequote` for exact words, `sourcesummary` only for what is in that source, and the panels (`remark`, `future`, `engineer`, `mathematician`, `mathsbasics`, `softwarebasics`) for the user's additions, with their own citation if they rely on a source ("Voices" in `textbook/README.md`). A voice inside another one is short: it is not split between pages.
 - Each `future` is understandable without the later chapter, and names the right one. If its section now exists, its label is the right one and the link appears: a wrong label is not reported by the build.
 - Compare each summary with its source. Report sentences that follow it too closely.
 - Quotations are exact, short and located. Figures are listed in `textbook/figures/README.md`, and their licence allows the use.
@@ -50,14 +50,17 @@ Read the PDF, not only the source: the reader knows only the earlier parts of th
 **Structure**
 - Each new term is marked once with `\newterm`, where it is first explained, in the whole book; its definition is correct and agrees with the text. No term is used before it is introduced.
 - Each question can be answered from the text before it, and has a correct and complete answer. Each exercise has a solution.
-- Cross-references lead to the right place.
+- Cross-references lead to the right place, and no number of a chapter or subchapter is written by hand.
+- The introduction describes the part, and the description agrees with its content.
+- The topics are right, and the build gives no warning about them.
+- **Read it as someone who knows neither the maths nor the tools:** each notation is explained before it is used, in the text, in a short panel, or by a link to an earlier part. The idea is understandable in words, without the formula. A part on maths or software first says which problem it solves.
 - Each `\studytime` is the time given in the notes, and none is missing.
 
 **Language**
 - Spelling (British, like the rest), grammar, punctuation, repetitions, ambiguous sentences. Consistent words for the same thing.
 
 **Code**
-- `uv run pytest textbook/exercises/chNN-name/solution` passes; the same with `problem` fails only with `NotImplementedError`.
+- `uv run pytest textbook/exercises/name/solution` passes; the same with `problem` fails only with `NotImplementedError`.
 - The statement, the README and the tests agree. The links to GitHub open (only once pushed).
 
 **Build**
