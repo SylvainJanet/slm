@@ -1,0 +1,7 @@
+{
+  // Textbook, extension "LaTeX Workshop": build with textbook/.latexmkrc
+  // (LuaLaTeX). The default recipe forces pdfLaTeX, which cannot build the book.
+  "latex-workshop.latex.recipe.default": "latexmk (latexmkrc)",
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.latex.autoBuild.run": "onSave"
+}

@@ -46,7 +46,10 @@
 \definecolor{linkcolour}{HTML}{1F4E79}
 \definecolor{termcolour}{HTML}{8A3B12}
 \definecolor{sourcecolour}{HTML}{1F4E79}
-\definecolor{beyondcolour}{HTML}{4A5A3C}
+\definecolor{remarkcolour}{HTML}{4A5A3C}
+\definecolor{futurecolour}{HTML}{6A4C93}
+\definecolor{engineercolour}{HTML}{0F6E6E}
+\definecolor{mathscolour}{HTML}{8F5E00}
 \definecolor{timecolour}{HTML}{6B6B6B}
 \definecolor{todocolour}{HTML}{B00020}
 
@@ -229,36 +232,82 @@
   \ifdefined\finalversion\else\glsaddallunused\fi
   \printglossary[title={Glossary}]}
 
-% --- The three voices ----------------------------------------------------------
-% The author's own words are the normal text.
+% --- Voices --------------------------------------------------------------------
+% Seven voices. The author's own words are the normal text, without a command.
+% The six others can be placed inside each other. commands.tex shows them all.
+%   With a bar, what comes from a source:  sourcequote, sourcesummary
+%   In a panel, what the author adds:      remark, future, engineer, mathematician
 
-\newcommand{\voicelabel}[2]{%
-  {\sffamily\small\color{#1}\textbf{#2}}}
+\tcbset{
+  voice/.style={
+    enhanced, breakable, parbox=false,
+    before skip=\bigskipamount, after skip=\bigskipamount},
+  voice panel/.style={
+    voice, sharp corners, boxrule=0.4pt, colframe=#1!40, colback=#1!6,
+    left=3.5mm, right=3.5mm, top=1.5mm, bottom=1.5mm}}
 
-\newtcolorbox{sourcebox}{
-  blanker, breakable, left=4mm, top=0.5mm, bottom=0.5mm,
-  before skip=\bigskipamount, after skip=\bigskipamount,
+\newtcolorbox{quotebox}{
+  voice, blanker, breakable, left=6mm, right=6mm, top=0.5mm, bottom=0.5mm,
+  borderline west={1.2pt}{0pt}{sourcecolour},
+  borderline west={1.2pt}{2.4pt}{sourcecolour}}
+\newtcolorbox{summarybox}{
+  voice, blanker, breakable, left=4mm, top=0.5mm, bottom=0.5mm,
   borderline west={1.2pt}{0pt}{sourcecolour}}
+\newtcolorbox{panelbox}[1]{voice panel=#1}
+\newtcolorbox{futurebox}{
+  voice panel=futurecolour, frame hidden,
+  borderline={0.6pt}{0pt}{futurecolour!70, dashed}}
 
-\newtcolorbox{beyondbox}{
-  enhanced, breakable, sharp corners, boxrule=0pt, frame hidden,
-  colback=beyondcolour!8, left=4mm, right=4mm, top=2mm, bottom=2mm,
-  before skip=\bigskipamount, after skip=\bigskipamount}
+% #1: colour, #2: icon, #3: name of the voice, #4: source, title or link.
+\newcommand{\voiceheading}[4]{%
+  \noindent{\sffamily\small\color{#1}\makebox[1.9em][l]{#2}\textbf{#3}}%
+  \ifblank{#4}{}{\enspace{\sffamily\small #4}}%
+  \par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\voicesource}[2]{\ifblank{#1}{\textcite{#2}}{\textcite[#1]{#2}}}
 
-% \begin{fromsource}[7:47--14:27]{key}: summary of a source.
-\NewDocumentEnvironment{fromsource}{O{} m}
-  {\begin{sourcebox}%
-   \voicelabel{sourcecolour}{From the source}\enspace
-   {\sffamily\small\ifblank{#1}{\textcite{#2}}{\textcite[#1]{#2}}}%
-   \par\nobreak\smallskip\noindent\ignorespaces}
-  {\end{sourcebox}}
+% \begin{sourcequote}[ch. 1]{key}: the words of a source, exactly.
+\NewDocumentEnvironment{sourcequote}{O{} m}
+  {\begin{quotebox}%
+   \voiceheading{sourcecolour}{\faQuoteLeft}{Quotation}{\voicesource{#1}{#2}}}
+  {\end{quotebox}}
 
-% \begin{beyond}: addition that is not in the source just summarized.
-\NewDocumentEnvironment{beyond}{}
-  {\begin{beyondbox}%
-   \voicelabel{beyondcolour}{Beyond the source}%
-   \par\nobreak\smallskip\noindent\ignorespaces}
-  {\end{beyondbox}}
+% \begin{sourcesummary}[7:47--14:27]{key}: the ideas of a source, reworded.
+\NewDocumentEnvironment{sourcesummary}{O{} m}
+  {\begin{summarybox}%
+   \voiceheading{sourcecolour}{\faBookOpen}{Summary}{\voicesource{#1}{#2}}}
+  {\end{summarybox}}
+
+% \begin{remark}[title]: side remark, for instance on what a source says.
+\NewDocumentEnvironment{remark}{O{}}
+  {\begin{panelbox}{remarkcolour}%
+   \voiceheading{remarkcolour}{\faComment[regular]}{Side remark}{#1}}
+  {\end{panelbox}}
+
+% \begin{future}[Chapter 16]{sec:name}: needs concepts introduced later. Links to
+% the section with this label or, until it is written, prints "Chapter 16".
+\NewDocumentEnvironment{future}{O{} m}
+  {\begin{futurebox}%
+   \voiceheading{futurecolour}{\faForward}{From the future}{\futureref[#1]{#2}}}
+  {\end{futurebox}}
+
+% \begin{engineer}[title], \begin{mathematician}[title]: for these readers.
+\NewDocumentEnvironment{engineer}{O{}}
+  {\begin{panelbox}{engineercolour}%
+   \voiceheading{engineercolour}{\faLaptopCode}{For the software engineer}{#1}}
+  {\end{panelbox}}
+\NewDocumentEnvironment{mathematician}{O{}}
+  {\begin{panelbox}{mathscolour}%
+   \voiceheading{mathscolour}{\faIcon{square-root-alt}}{For the mathematician}{#1}}
+  {\end{panelbox}}
+
+% \futureref[Chapter 16]{sec:name}: the same link, anywhere in the text.
+\newrobustcmd{\futureref}[2][]{%
+  \ifcsundef{r@#2}
+    {\ifblank{#1}
+       {\PackageWarning{textbook}{No section and no chapter given for future: #2}}
+       {\PackageInfo{textbook}{Future section not written yet: #2}}%
+     #1}
+    {\hyperref[#2]{\ref*{#2} \nameref*{#2}, p.~\pageref*{#2}}}}
 
 % --- Questions and exercises ---------------------------------------------------
 % An answer has the same id as its question, a solution as its exercise.

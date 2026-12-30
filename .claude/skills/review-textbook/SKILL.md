@@ -38,7 +38,8 @@ Read the PDF, not only the source: the reader knows only the earlier parts of th
 **Sources and copyright.** Apply every rule of that section in `textbook/README.md`, by opening the sources:
 - Each claim has a source, or is clearly the user's reasoning or experiment. A fact that comes only from the notes may come from you: it needs a real source.
 - The source really says what the text claims, at the page or time given.
-- Each passage has the right voice: normal text for the user's own words, `fromsource` only for what is in that source, `beyond` for the rest, with its own citation. A `beyond` inside a `fromsource` is fine if it is short: it is not split between pages.
+- Each passage has the right voice: normal text for the user's own words, `sourcequote` for exact words, `sourcesummary` only for what is in that source, and the panels (`remark`, `future`, `engineer`, `mathematician`) for the user's additions, with their own citation if they rely on a source ("Voices" in `textbook/README.md`). A voice inside another one is short: it is not split between pages.
+- Each `future` is understandable without the later chapter, and names the right one. If its section now exists, its label is the right one and the link appears: a wrong label is not reported by the build.
 - Compare each summary with its source. Report sentences that follow it too closely.
 - Quotations are exact, short and located. Figures are listed in `textbook/figures/README.md`, and their licence allows the use.
 - Bibliography entries are complete and correct, and their links open.

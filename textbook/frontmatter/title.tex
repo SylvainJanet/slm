@@ -3,6 +3,8 @@
   \null\vfill
   \makeatletter
   {\sffamily\bfseries\Huge\@title\par}
+  \ifdefempty{\@subtitle}{}{%
+    \vspace{5mm}{\sffamily\Large\@subtitle\par}}
   \vspace{2cm}
   {\Large\@author\par}
   \makeatother
@@ -23,5 +25,8 @@ Code of the exercises:
 Repository: \url{https://github.com/SylvainJanet/slm}
 
 \medskip\noindent
-\towrite{Quotations and figures by others are not covered by these licences}
+% Standard notice, written by Claude at the author's request.
+Unless otherwise stated, these licences do not cover quotations, figures and
+other material by third parties, which are credited where they appear and remain
+subject to the rights or licences of their respective owners.
 \clearpage

@@ -1,0 +1,325 @@
+% Every command of the book: the text to copy, then its result.
+% `latexmk commands.tex` updates design.pdf. Not part of the book.
+% The example texts were written by Claude.
+\documentclass[11pt, a4paper, oneside, numbers=noenddot]{scrbook}
+\usepackage{textbook}
+\usepackage{fancyvrb}
+\usepackage{needspace}
+\addbibresource{backmatter/references.bib}
+\input{backmatter/glossary}
+\hypersetup{pdftitle={Commands of the textbook}}
+
+% \begin{sample} ... \end{sample}: prints its content as code, then its result.
+% \begin{codeonly} ... \end{codeonly}: prints the code only.
+\newtcolorbox{codebox}{
+  enhanced, sharp corners, boxrule=0pt, frame hidden, colback=black!5,
+  left=2mm, right=2mm, top=1mm, bottom=1mm,
+  before skip=\medskipamount, after skip=\medskipamount}
+\newcommand{\printcode}{%
+  \begin{codebox}\VerbatimInput[fontsize=\small]{\jobname.sample}\end{codebox}}
+\newenvironment{sample}
+  {\VerbatimEnvironment\begin{VerbatimOut}{\jobname.sample}}
+  {\end{VerbatimOut}\printcode\nobreak\input{\jobname.sample}\par\addvspace{\medskipamount}}
+\newenvironment{codeonly}
+  {\VerbatimEnvironment\begin{VerbatimOut}{\jobname.sample}}
+  {\end{VerbatimOut}\printcode}
+% Starts on the next page if there is no room for the code and its result.
+\newcommand{\command}[1]{\Needspace{14\baselineskip}\subsection*{#1}}
+\newcommand{\group}[1]{\Needspace{18\baselineskip}\section{#1}}
+\DefineShortVerb{\|}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+\mainmatter
+\setcounter{chapter}{-1}
+\chapter{Commands of the textbook}
+
+For each command: the code to copy, on a grey background, then its result. The
+parts between square brackets are optional: the text says what to write without
+them. This document is not part of the book, and Claude wrote its example texts,
+except the quotations from \textcite{carroll1865alice}.
+
+\group{Voices}
+\label{sec:voices}
+
+\command{Direct voice}
+No command: this is the normal text, the author's own words.
+
+\begin{sample}
+The model gives a probability to each token.
+\end{sample}
+
+\command{Quotation}
+The exact words of a source.
+
+\begin{sample}
+\begin{sourcequote}[ch.~1]{carroll1865alice}
+Alice was beginning to get very tired of sitting by her sister on
+the bank, and of having nothing to do.
+\end{sourcequote}
+\end{sample}
+
+Optional: the place in the source. Without it:
+\begin{codeonly}
+\begin{sourcequote}{carroll1865alice}
+\end{codeonly}
+
+\command{Summary}
+The ideas of a source, in the author's words.
+
+\begin{sample}
+\begin{sourcesummary}[ch.~1]{carroll1865alice}
+Alice is bored: her sister's book does not interest her, since it
+is only text.
+\end{sourcesummary}
+\end{sample}
+
+Optional: the place in the source; for a video, |[7:47--14:27]|. Without it:
+\begin{codeonly}
+\begin{sourcesummary}{carroll1865alice}
+\end{codeonly}
+
+\command{Side remark}
+A small point beside the subject, or what a source does not say.
+
+\begin{sample}
+\begin{remark}[Where the word comes from]
+A small point beside the main subject.
+\end{remark}
+\end{sample}
+
+Optional: the title. Without it:
+\begin{codeonly}
+\begin{remark}
+\end{codeonly}
+
+\command{From the future}
+Needs concepts introduced later. As long as the later section does not exist,
+the heading shows the text between square brackets:
+
+\begin{sample}
+\begin{future}[Chapter 16]{sec:sampling}
+The token is not always drawn from exactly these probabilities: the
+\emph{temperature} can change them before the draw.
+\end{future}
+\end{sample}
+
+Once a section has the label between braces, the same command shows a link to it:
+
+\begin{sample}
+\begin{future}[Chapter 0]{sec:references}
+The number, the title and the page are added automatically.
+\end{future}
+\end{sample}
+
+Optional: the chapter, but only once the section exists. Without it:
+\begin{codeonly}
+\begin{future}{sec:references}
+\end{codeonly}
+
+\command{Link to a future section, in the text}
+
+\begin{sample}
+We come back to this later (\futureref[Chapter 16]{sec:sampling}),
+and to the citations too (\futureref[Chapter 0]{sec:references}).
+\end{sample}
+
+Optional: the chapter, but only once the section exists. Without it:
+\begin{codeonly}
+\futureref{sec:references}
+\end{codeonly}
+
+\command{For the software engineer}
+What the subject changes or explains in the daily use of LLMs.
+
+\begin{sample}
+\begin{engineer}[Why the same test can fail once in ten]
+The next token is drawn at random, so a test that expects an exact
+text can fail without any change in the code.
+\end{engineer}
+\end{sample}
+
+Optional: the title. Without it:
+\begin{codeonly}
+\begin{engineer}
+\end{codeonly}
+
+\command{For the mathematician}
+What to skip, how to interpret something, where to read further.
+
+\begin{sample}
+\begin{mathematician}[A stochastic process]
+Each token $t_{k+1}$ is drawn from the conditional distribution
+$f_\theta(t_1, \dots, t_k)$.
+\end{mathematician}
+\end{sample}
+
+Optional: the title. Without it:
+\begin{codeonly}
+\begin{mathematician}
+\end{codeonly}
+
+\command{One voice inside another}
+Any voice can be inside any other. The inner one is never split between two
+pages: keep it short.
+
+\begin{sample}
+\begin{sourcesummary}[ch.~1]{carroll1865alice}
+Alice is bored, because her sister's book is only text.
+\begin{remark}
+This is not in the source.
+\end{remark}
+The summary continues.
+\end{sourcesummary}
+\end{sample}
+
+\group{Terms, citations and tokens}
+\label{sec:references}
+
+\command{First use of a term}
+Emphasized, with a link to the glossary. The term, here |token|, has an entry in
+the file |backmatter/glossary.tex|.
+
+\begin{sample}
+The text is cut into \newterm[tokens]{token}.
+\end{sample}
+
+Optional: the form to print, here the plural. Without it:
+\begin{codeonly}
+\newterm{token}
+\end{codeonly}
+
+\command{Later use of a term}
+Looks like normal text, with the same link.
+
+\begin{sample}
+Counting \term[tokens]{token} is not counting words.
+\end{sample}
+
+Optional: the form to print. Without it:
+\begin{codeonly}
+\term{token}
+\end{codeonly}
+
+\command{Entry of the glossary}
+In |backmatter/glossary.tex|, in alphabetical order. |name| is printed in the
+glossary, |text| by the two commands above.
+
+\begin{codeonly}
+\newglossaryentry{sampling}{
+  name={Sampling},
+  text={sampling},
+  description={The definition}}
+\end{codeonly}
+
+\command{Citation in the sentence}
+|karpathy2025deepdive| is the name of an entry of |backmatter/references.bib|.
+
+\begin{sample}
+\textcite[7:47--14:27]{karpathy2025deepdive} explains tokens.
+\end{sample}
+
+Optional: the page or time range. Without it:
+\begin{codeonly}
+\textcite{karpathy2025deepdive}
+\end{codeonly}
+
+\command{Citation in parentheses}
+
+\begin{sample}
+Text is cut into tokens \parencite[7:47--14:27]{karpathy2025deepdive}.
+\end{sample}
+
+Optional: the page or time range. Without it:
+\begin{codeonly}
+\parencite{karpathy2025deepdive}
+\end{codeonly}
+
+\command{Short quotation in a sentence}
+Adds the quotation marks. The citation follows.
+
+\begin{sample}
+The book has no \enquote{pictures or conversations}
+\parencite[ch.~1]{carroll1865alice}.
+\end{sample}
+
+\command{Token}
+Shows the spaces. Write |\%|, |\#|, |\_| and |\&| for these characters.
+
+\begin{sample}
+\tok{ the} and \tok{the} are different tokens, like \tok{ 50\%}.
+\end{sample}
+
+\group{Questions and exercises}
+\label{sec:questions}
+
+\command{Question and its answer}
+Linked by the name between braces, which must be the same. The numbers are
+automatic. The answer goes in the file |...-answers.tex|.
+
+\begin{sample}
+\begin{question}{sample-question}
+Is a token always a word?
+\end{question}
+\end{sample}
+
+\begin{sample}
+\begin{answer}{sample-question}
+No: it can also be a part of a word.
+\end{answer}
+\end{sample}
+
+\command{Exercise and its solution}
+The same, for exercises.
+
+\begin{sample}
+\begin{exercise}{sample-exercise}
+Cut a sentence into tokens.
+\end{exercise}
+\end{sample}
+
+\begin{sample}
+\begin{solution}{sample-exercise}
+The result depends on the tokenizer.
+\end{solution}
+\end{sample}
+
+\command{Code of an exercise}
+Inside an exercise: links to its two folders on GitHub, in
+|textbook/exercises/|. The folder of this example does not exist.
+
+\begin{sample}
+\exercisecode{ch01-name}
+\end{sample}
+
+\command{Heading of a subchapter in the answers}
+At the top of the file |...-answers.tex|, with the label of the subchapter. Here,
+it prints the number and title of the section above.
+
+\begin{sample}
+\answersfor{sec:questions}
+\end{sample}
+
+\group{Titles and placeholders}
+
+\command{Study time}
+On the line before |\chapter|, |\section| or |\subsection|. The time is also
+shown in the contents. Write |1h25|, |0h25|, |2h| or |25m|.
+
+\begin{sample}
+\studytime{1h25}
+\subsection{Overview}
+\end{sample}
+
+Optional: the whole line. Without it, the title shows no time.
+
+\command{Placeholder}
+To replace by the text. The final version cannot be built while one remains.
+
+\begin{sample}
+\towrite{What to write here}
+\end{sample}
+
+\printbookglossary
+\printbibliography[title={Bibliography}]
+\end{document}

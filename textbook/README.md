@@ -8,8 +8,9 @@ author.** Claude only prepares the structure (`/start-textbook`) and proofreads
 
 [TeX Live](https://tug.org/texlive/windows.html) 2026 or later, full installation.
 Then restart the programs that will use it (terminal, VS Code, Claude). In VS Code, the extension "LaTeX Workshop" builds the
-book and shows the PDF: choose its recipe "latexmk (latexmkrc)", because the
-default one uses another LaTeX engine and fails.
+book each time a file is saved, and shows the PDF. Open the root of the
+repository in VS Code: `.vscode/settings.json` selects the recipe that uses
+LuaLaTeX. The default recipe uses another LaTeX engine and fails.
 
 ## Build
 
@@ -19,11 +20,13 @@ From this folder:
 |---|---|
 | `latexmk` | The draft, with the placeholders in red: `build/main.pdf` |
 | `latexmk final.tex` | The final version, copied to `textbook.pdf`. It stops at the first placeholder left, and then leaves `textbook.pdf` unchanged |
+| `latexmk commands.tex` | The commands, with examples, copied to [`design.pdf`](design.pdf) |
 | `latexmk -C` | Deletes the generated files |
 
 `build/` is ignored by git. `textbook.pdf` is the public version: commit it only
 when a section has been proofread, because git keeps every copy. Close it in PDF
-readers that lock files before building the final version.
+readers that lock files before building the final version. `design.pdf` is
+committed too: build it again when a command changes.
 
 ## Files
 
@@ -39,14 +42,15 @@ readers that lock files before building the final version.
 
 ## Commands
 
+[`design.pdf`](design.pdf) shows every command below, with the code to copy and
+its result.
+
 | Command | Effect |
 |---|---|
 | `\newterm{token}`, `\newterm[tokens]{token}` | First use of a term: emphasized, linked to the glossary. The optional text replaces the printed form |
 | `\term{token}`, `\term[tokens]{token}` | Later use, optional: looks like normal text, still linked |
-| `\begin{fromsource}[7:47--14:27]{key}` ... `\end{fromsource}` | Summary of a source. The part between brackets (pages, time range) is optional |
-| `\begin{beyond}` ... `\end{beyond}` | Addition that is not in the source just summarized. Cite where it comes from |
 | `\textcite[p. 3]{key}`, `\parencite[p. 3]{key}` | Citation in the sentence, or in parentheses. Only the sources cited are in the bibliography, with every page where they are cited |
-| `\enquote{...}` | Short quotation, followed by its citation. For a longer one: `\begin{displayquote}` |
+| `\enquote{...}` | Short quotation, followed by its citation. For a longer one: `sourcequote`, below |
 | `\begin{question}{id}`, `\begin{answer}{id}` | Linked in both directions by the same `id`, numbered automatically |
 | `\begin{exercise}{id}`, `\begin{solution}{id}` | The same for exercises |
 | `\exercisecode{ch01-name}` | Links to the problem and the solution on GitHub |
@@ -54,11 +58,27 @@ readers that lock files before building the final version.
 | `\tok{ the}` | A token, with its spaces visible |
 | `\towrite{...}` | Placeholder: replace it by the text |
 
-A `beyond` block can stand after a `fromsource` block, or inside it, to add
-something in the middle of a summary: the bar of the source continues beside it.
-Inside, it is never split between two pages, so keep it short, well under a page.
+### Voices
 
-The author's own words are the normal text, without any command. `key` is an
+| Voice | Command | Use |
+|---|---|---|
+| Direct voice | none | The author's own words: the normal text |
+| Quotation | `\begin{sourcequote}[ch. 1]{key}` | The exact words of a source, when a summary would only reword them |
+| Summary | `\begin{sourcesummary}[7:47--14:27]{key}` | The ideas of a source, in the author's words. A reader who knows the source can skip it |
+| Side remark | `\begin{remark}[title]` | A small point beside the subject, or what a source does not say |
+| From the future | `\begin{future}[Chapter 16]{sec:name}` | Needs concepts introduced later. Shows a link to the section with this label or, until it is written, the text between brackets |
+| For the software engineer | `\begin{engineer}[title]` | What the subject changes or explains in the daily use of LLMs |
+| For the mathematician | `\begin{mathematician}[title]` | What to skip, how to interpret something, where to read further |
+
+- Each one ends with `\end{...}`. The parts between brackets are optional, but
+  give the chapter in `future` as long as the section does not exist.
+- A bar marks what comes from a source, a panel what the author adds. An addition
+  based on another source cites it.
+- Any voice can be inside any other. One level is usually enough. An inner voice
+  is never split between two pages, so keep it well under a page.
+- `\futureref[Chapter 16]{sec:name}` gives the link of `future` in normal text.
+
+`key` is an
 entry of `backmatter/references.bib`, and the terms are in
 `backmatter/glossary.tex`. In LaTeX, `%`, `#`, `&`, `_` and `$` are written with a
 backslash before them.

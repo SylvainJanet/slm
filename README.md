@@ -6,7 +6,7 @@ A small language model built from scratch, to understand how LLMs are made.
 |---|---|
 | `plan/` | Roadmap, workflow, progress and chapter primers |
 | `notes/` | My study notes, with glossary and bibliography |
-| `textbook/` | The book made from the notes: [read the PDF](textbook/textbook.pdf), or [build it](textbook/README.md) from its LaTeX source |
+| `textbook/` | The book made from the notes: [read the PDF](textbook/textbook.pdf), or [build it](textbook/README.md) from its LaTeX source. Its commands, with examples: [design.pdf](textbook/design.pdf) |
 | `exercises/` | Small self-contained exercises, one folder each |
 | `project/` | The actual model (from Chapter 4) |
 
