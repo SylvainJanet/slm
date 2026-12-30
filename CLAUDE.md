@@ -46,27 +46,32 @@ A chapter (0) is divided into subchapters (0.1, 0.2, ...), and those into units
 of 30 to 90 minutes (0.1a, 0.1b, ...), tracked as checkboxes in `progress.md`.
 A subchapter that needs more depth is divided further (0.3.1, 0.3.2, ...).
 
-Starting a chapter:
+Starting a chapter (`/start-chapter N`, detailed in
+`.claude/skills/start-chapter/`):
 
 1. Read the roadmap's "Postponed content" and "Deferred decisions" tables, and
    "Parked questions" in `progress.md`, for anything left to this chapter, and
    its items in `sources.md`.
-2. Agree with me on the subchapters and units.
+2. Agree with me on the subchapters and units before writing any file.
 3. Write the chapter primer: overview, subchapters, reading list, coverage of
-   every concept in the roadmap's chapter, common mistakes, final check, and any
-   decision the roadmap defers to this chapter.
+   every concept in the roadmap's chapter, common mistakes, final check, any
+   decision the roadmap defers to this chapter, and what is still open.
 
 For each subchapter:
 
-1. Primer, written only when the subchapter starts: prerequisites, new terms
-   with definitions, units with ordered readings (what to read, what to skip),
-   common mistakes, questions I should be able to answer.
+1. Settle its rows in "Still open" (section 7 of the chapter primer).
+   Then its primer, written only when the subchapter starts: prerequisites, new
+   terms with definitions, units with ordered readings (what to read, what to
+   skip), common mistakes, questions I should be able to answer.
 2. I study.
 3. Explorations without code (predict, then observe) or exercises, one at a time.
 4. I write my notes.
 5. Check: review my notes, quiz me without notes, update `progress.md`.
 
 The project milestone, if the chapter has one, gets its own subchapter.
+
+The last subchapter of every chapter closes it: summary from memory, final
+check, closing. It introduces nothing new.
 
 Closing a chapter: check every "Done when" criterion, with evidence (test output,
 plots, or my own explanation), and the chapter's items in `sources.md`. Do not

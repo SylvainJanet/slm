@@ -27,6 +27,7 @@ How I use Claude Code to go through `plan/roadmap.md`, one subchapter at a time.
 ```
 slm/
 ├── CLAUDE.md             # instructions Claude Code loads at the start of every session
+├── .claude/skills/       # commands for Claude Code: /start-chapter
 ├── plan/
 │   ├── roadmap.md        # what to learn and build
 │   ├── workflow.md       # this file
@@ -48,20 +49,22 @@ The copies in git are the main ones. A Claude Code session started in a terminal
 |---|---|---|
 | Chapter | 0 | Has a primer: overview, order, division into subchapters |
 | Subchapter | 0.3 | 2–4 hours on one theme. Has its own primer, one notes file and one check |
-| Unit | 0.3b | 30–90 minutes, one action, one visible result. A checkbox in `progress.md` |
+| Unit | 0.3b | 30–90 minutes, one action, one visible result; longer if it has several exercises. A checkbox in `progress.md` |
 
 - **Numbers mean subchapters, letters mean units.**
 - **Dividing further:** if I need more depth on 0.3, it becomes 0.3.1, 0.3.2, ..., each with its own primer and notes file. The other subchapters keep their numbers.
-- **File names:** `plan/primers/ch00-3-pretraining.md` and `notes/00-orientation/03-pretraining.md` for 0.3; `ch00-3-1-<name>.md` and `03-1-<name>.md` for 0.3.1.
+- **File names:** `plan/primers/ch00-3-pretraining.md` and `notes/00-orientation/03-pretraining.md` for 0.3; `ch00-3-1-<name>.md` and `03-1-<name>.md` for 0.3.1. The overview of the whole chapter is `plan/primers/ch00.md` and `notes/00-orientation/00-orientation.md`.
 
 ### Starting a chapter
 
-Example prompt: "Let's start Chapter 1. Divide it into subchapters."
+Command: `/start-chapter 1`, with the chapter's number. The detailed procedure is the skill `.claude/skills/start-chapter/`; in short:
 
-1. Claude reads the chapter in the roadmap, and what earlier chapters left for it: the "Postponed content" and "Deferred decisions" tables of the roadmap, "Parked questions" in `progress.md`, and the chapter's items in `sources.md`.
-2. Claude proposes the subchapters and their units. We agree on them.
-3. Claude writes the chapter primer: overview, subchapters in order, reading list, table showing that every concept of the roadmap is covered, common mistakes, final check. It also covers any decision the roadmap defers to this chapter.
-4. Claude adds the units to `progress.md`, lists the subchapters in the roadmap, and creates the notes files with only their titles.
+1. Claude checks that the previous chapter is closed, then reads the chapter in the roadmap and what earlier chapters left for it: the "Postponed content" and "Deferred decisions" tables of the roadmap, "Parked questions" in `progress.md`, and the chapter's items in `sources.md`.
+2. Claude checks the sources, then proposes the subchapters, their units and any change to the roadmap. **Nothing is written until we agree.**
+3. Claude writes the chapter primer: overview, subchapters in order, reading list, table showing that every concept of the roadmap is covered, common mistakes, final check. It also covers any decision the roadmap defers to this chapter. Its last section, "Still open", lists what each subchapter must still settle.
+4. Claude adds the units to `progress.md`, lists the subchapters in the roadmap, makes the chapter's items in `sources.md` point to them, and creates the notes files with only their titles.
+
+It stops there: the subchapters are started one at a time.
 
 ### The subchapter loop
 
@@ -69,7 +72,7 @@ Each unit belongs to one of these steps. Subchapter primers are written one at a
 
 | Step | What happens | Example prompt |
 |---|---|---|
-| 1. Primer | Claude writes the subchapter's primer: prerequisites, new terms, units with precise readings, common mistakes, questions to answer. | "Write the primer for 0.2." |
+| 1. Primer | Claude settles the subchapter's rows in "Still open" (chapter primer, section 7), then writes the subchapter's primer: prerequisites, new terms, units with precise readings, common mistakes, questions to answer. | "Write the primer for 0.2." |
 | 2. Study | I read or watch the sources, with the primer's questions beside me. | "I don't understand this part of the video: ..." |
 | 3. Explore or exercise | *Exploration* (Chapter 0, or wherever useful): a short experiment without code, described in the primer. I write my prediction before observing. *Exercise* (from Chapter 1): Claude prepares the README, tests and empty functions; I write the solution; Claude reviews it. One at a time. | "Set up the softmax exercise: README, tests and empty functions." |
 | 4. Write | I write the notes file, the glossary entries and the bibliography entries. | – |
@@ -82,6 +85,8 @@ The next subchapter starts when the check is passed. If it is not, we go back to
 From Chapter 4, when the chapter has one. It gets its own subchapter. Agree on the design in plan mode before any file changes: "Here is the milestone. Let's agree on the design first."
 
 ### Closing a chapter
+
+**The last subchapter of every chapter closes it.** It introduces nothing new: I summarize the chapter from memory, pass the final check without notes, then we close the chapter:
 
 1. Check every "Done when" criterion with evidence: test output, plots, or my own explanation. "Check each 'Done when' criterion and show me the evidence."
 2. Check that every concept in the chapter primer's coverage table was covered.
