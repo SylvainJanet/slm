@@ -148,7 +148,7 @@ If the quiz showed that a passage of the notes is unclear or incomplete, propose
 ## Step 9. Progress
 
 - **Time:** as in step 8 of `/review-unit`: the user gives it, never estimate it.
-- **`plan/progress.md`:** tick the check if it is passed. Update "Current", "Next step" (`/start-subchapter` with the next number), the times and the session log: result, number of questions and exercises, difficult points to ask again in the chapter's final check, what you wrote.
+- **`plan/progress.md`:** tick the check if it is passed. Update "Current", "Next step" (`/start-textbook N.M`: the textbook section comes before the next subchapter), the times and the session log: result, number of questions and exercises, difficult points to ask again in the chapter's final check, what you wrote.
 - **`plan/sources.md`:** every item of N.M is `done`, or its new place is written there.
 - Parked questions raised here are in `progress.md`, with their chapter.
 
@@ -161,6 +161,6 @@ If the quiz showed that a passage of the notes is unclear or incomplete, propose
 - [ ] No copied passage. The times agree everywhere.
 - [ ] `git diff` shows only intended changes, and no text of the user's lost by accident.
 
-Report briefly: the result, what is solid, what to look at again, and the next subchapter. Remind the user to update the claude.ai Project copies of the changed plan files.
+Report briefly: the result, what is solid, what to look at again, and the next step, `/start-textbook N.M`. Remind the user to update the claude.ai Project copies of the changed plan files.
 
 Then ask whether to commit, directly on `main`, as "Complete subchapter $subchapter: <title>". Do not push, and do not start the next subchapter.

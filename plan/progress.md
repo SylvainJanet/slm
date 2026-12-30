@@ -1,8 +1,8 @@
 # Progress
 
-**Current:** Chapter 0 (Orientation), subchapter 0.2 (Neural networks and training), not started yet.
+**Current:** Chapter 0 (Orientation), textbook section of 0.1 (What is an LLM?). Its structure is ready.
 
-**Next step:** prepare 0.2, with `/start-subchapter 0.2`.
+**Next step:** write `textbook/chapters/00-orientation/01-what-is-an-llm.tex`, its answers and its definitions in `textbook/backmatter/glossary.tex`, then `/review-textbook 0.1`. The first PDF also needs the dedication and the introduction. After that, `/start-subchapter 0.2`.
 
 ## Units of the current chapter
 
@@ -15,6 +15,7 @@ Details of each unit are in its subchapter's primer. When the chapter closes, th
 - [x] 0.1c probabilities and generation
 - [x] 0.1d explore
 - [x] check: `/review-subchapter 0.1`
+- [ ] textbook: `/start-textbook 0.1`, write, `/review-textbook 0.1`
 
 ### 0.2 Neural networks and training (≈3 h; spent: –)
 
@@ -23,6 +24,7 @@ Details of each unit are in its subchapter's primer. When the chapter closes, th
 - [ ] 0.2c a real training run, and GPUs
 - [ ] 0.2d explore
 - [ ] check: `/review-subchapter 0.2`
+- [ ] textbook: `/start-textbook 0.2`, write, `/review-textbook 0.2`
 
 ### 0.3 Pretraining: from the web to a base model (≈3 h; spent: –)
 
@@ -31,6 +33,7 @@ Details of each unit are in its subchapter's primer. When the chapter closes, th
 - [ ] 0.3c scaling laws
 - [ ] 0.3d explore
 - [ ] check: `/review-subchapter 0.3`
+- [ ] textbook: `/start-textbook 0.3`, write, `/review-textbook 0.3`
 
 ### 0.4 From base model to assistant (≈3.5 h; spent: –)
 
@@ -39,6 +42,7 @@ Details of each unit are in its subchapter's primer. When the chapter closes, th
 - [ ] 0.4c mid-training and SFT
 - [ ] 0.4d explore
 - [ ] check: `/review-subchapter 0.4`
+- [ ] textbook: `/start-textbook 0.4`, write, `/review-textbook 0.4`
 
 ### 0.5 Learning from rewards (≈3.5 h; spent: –)
 
@@ -46,6 +50,7 @@ Details of each unit are in its subchapter's primer. When the chapter closes, th
 - [ ] 0.5b RLHF and DPO
 - [ ] 0.5c explore
 - [ ] check: `/review-subchapter 0.5`
+- [ ] textbook: `/start-textbook 0.5`, write, `/review-textbook 0.5`
 
 ### 0.6 Measuring and running a model (≈2.5 h; spent: –)
 
@@ -54,12 +59,14 @@ Details of each unit are in its subchapter's primer. When the chapter closes, th
 - [ ] 0.6c end of the *Deep Dive* video
 - [ ] 0.6d explore
 - [ ] check: `/review-subchapter 0.6`
+- [ ] textbook: `/start-textbook 0.6`, write, `/review-textbook 0.6`
 
 ### 0.7 The map, and the final check (≈2.5 h; spent: –)
 
 - [ ] 0.7a draw the map from memory
 - [ ] 0.7b write "Map of the pipeline"
 - [ ] check of the chapter: `/review-chapter 0`
+- [ ] textbook: 0.7 if it is useful to a reader, and the opening of Chapter 0 (`/start-textbook 0`), before the chapter closes
 
 ## Parked questions
 
@@ -70,6 +77,15 @@ Questions that belong to a later chapter. They are read when that chapter's prim
 | Vocabulary size against sequence length: how much shorter do sequences get as the vocabulary grows, and how is the size chosen? | 0.1b | Ch. 4 (measure it on my tokenizer), Ch. 10 (choosing a size for a compute budget) |
 | How do computation and memory depend on the vocabulary size and on the sequence length? | 0.1b | Ch. 5 (operations and parameters), Ch. 6 (cost of training), Ch. 16 (cost of generating) |
 | How is the length of the training windows chosen, and how does it affect training time and quality? | 0.1c | Ch. 5 and 6 (cost in computation and memory), Ch. 10 (effect on quality at equal cost), Ch. 16 (extending it after training) |
+
+## Textbook
+
+Hours of writing, counted apart from the study hours below.
+
+| Part | Status | Hours of writing |
+|---|---|---|
+| Dedication, copyright page and introduction | to write | 0 |
+| 0.1 What is an LLM? | to write | 0 |
 
 ## Chapters
 
@@ -102,6 +118,7 @@ Newest first.
 
 | Date | Done | Hours |
 |---|---|---|
+| 2026-12-30 | Textbook created, without content: LaTeX setup (TeX Live 2026, built and tested), structure of 0.1, bibliography, licences (CC BY-SA 4.0 for the book, GPL v3 for the code). Design of the three voices chosen among three: a bar for a source, a panel for an addition, which can also stand inside a source. Skills `/start-textbook` and `/review-textbook` written; workflow, `CLAUDE.md`, roadmap and skills updated accordingly. In the book, *Alice's Adventures in Wonderland* and its French translation (public domain) replace the *Harry Potter* passage: tokens to predict and count again | not reported |
 | 2026-12-30 | Check of 0.1: passed, with 11 questions and 2 exercises (one on paper, one exploration). To ask again in the chapter's final check: probabilities are conditional on the context, and do not measure truth or how common an idea is (most difficult point); characters, bytes and tokens (a token can be less than a character; explained by Claude, then a variant solved alone); which tokens the model receives at each call. Claude wrote the 12 questions (C1 to C12, one of them a follow-up), the 2 exercises and their answers in the notes, a note on the "two files", 1 glossary entry (1 other made more precise) and 1 reference, and made the symbols of 0.1.3.2 consistent | 1 h 15 |
 | 2026-12-30 | Skill `/review-chapter` written: completeness, test on every concept and on the links between subchapters, exercises, "Done when" with evidence, closing. The last subchapter of a chapter now only sums up: the end of the *Deep Dive* video moves from 0.7 to 0.6 (new unit 0.6c), and 0.7d and 0.7e become `/review-chapter 0`. Workflow, `CLAUDE.md`, skills and templates updated accordingly | not reported |
 | 2026-12-30 | Skill `/review-subchapter` written: notes as a whole, coverage of the primer, quiz with mostly new questions, new exercises where relevant, then questions, exercises and answers added to the notes. The check of a subchapter is no longer a unit and has no letter. Workflow, `CLAUDE.md`, skills and templates updated accordingly | not reported |

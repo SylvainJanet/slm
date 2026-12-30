@@ -104,12 +104,12 @@ Correct the notes of the other subchapters, the glossary and the references wher
 
 ## Step 10. Close the chapter
 
-Only if it is passed:
+Only if it is passed, **and the textbook is up to date.** Every textbook box of the chapter must be ticked in `progress.md`. If not, tick the check of the chapter, commit as in step 11, say that the chapter stays open, and set "Next step" to `/start-textbook` for what is missing (N.L, if it is useful to a reader, then the opening of the chapter, `/start-textbook N`). Come back to this step when it is proofread. The user may decide to close anyway: record it in the session log.
 
 1. **What the next chapter needs:** check the tools by running them (the primer, section 5, "Closing"), and the knowledge from the results of the test.
 2. **`plan/roadmap.md`:** items of "Postponed content" due here become done. Compare the hours spent with the estimate; if later estimates should change, propose it, then log the change in "Changes to this roadmap".
 3. **`plan/sources.md`:** statuses up to date.
-4. **`plan/progress.md`:** remove the chapter's list of units and its answered parked questions; its row in "Chapters" becomes "done", with the total hours given by the user. "Current" says that chapter N is closed; "Next step" is `/start-chapter` with the next number. Session log: result, difficult points to look at again and in which chapter they matter, what you wrote.
+4. **`plan/progress.md`:** remove the chapter's list of units and its answered parked questions, and its rows in "Textbook", replaced by one row for the chapter with the total hours of writing; its row in "Chapters" becomes "done", with the total hours given by the user. "Current" says that chapter N is closed; "Next step" is `/start-chapter` with the next number. Session log: result, difficult points to look at again and in which chapter they matter, what you wrote.
 
 ## Step 11. Verify, report, commit
 

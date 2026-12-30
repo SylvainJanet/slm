@@ -22,7 +22,7 @@ Stop and tell the user, without changing anything, if:
 
 - **The number is missing or not in the roadmap** (chapters 0 to 17). Say which chapter comes next according to `plan/progress.md`.
 - **The chapter was already started:** `plan/primers/chNN.md` exists, or `progress.md` says "in progress" or "done". Never overwrite its files. Say what exists and what the next unit is. If files are missing because an earlier run was interrupted, list them and offer to complete only those.
-- **The previous chapter is not closed:** its row in `progress.md` is not "done". Point to `/review-chapter`, and list what is left: unchecked units, "Done when" criteria, its items in `plan/sources.md` that are still `planned`. The next chapter starts only when these are met. If the user explicitly decides to start anyway, continue, and record that decision and what was left in the session log.
+- **The previous chapter is not closed:** its row in `progress.md` is not "done". Point to `/review-chapter`, and list what is left: unchecked units, textbook sections not proofread, "Done when" criteria, its items in `plan/sources.md` that are still `planned`. The next chapter starts only when these are met. If the user explicitly decides to start anyway, continue, and record that decision and what was left in the session log.
 
 Also run `git status`. If there are uncommitted changes, mention them, so that they are not mixed with this work.
 
@@ -72,6 +72,7 @@ Keep track of what you could not verify: it goes into "Still open" (step 5). Nev
 **Units** (N.1a, N.1b, ...)
 - 30 to 90 minutes, one action, one visible result. A unit with several exercises may take longer.
 - Each subchapter except the closing one has: study (one or more), explore or exercise. It ends with a check, which is not a unit: in `progress.md`, a last box without a letter, ``check: `/review-subchapter N.M` ``, about one hour, or an hour and a half where a coding exercise is likely. The notes are written during each unit: never plan a unit for them, but count their time.
+- After its check, each subchapter has another box without a letter in `progress.md`: ``textbook: `/start-textbook N.M`, write, `/review-textbook N.M` ``. After the check of the chapter, the box also covers the opening of the chapter (`/start-textbook N`). Writing time is not part of the estimates.
 - A unit can contain several exercises, and a long exercise can span several units. Put exercises right after the theory they use. Plan as many as the subject deserves: practice matters more than a short plan. In `progress.md`, the line of a unit names its exercises.
 - Place the extras too, marked "extra": they must be watched before the chapter closes.
 

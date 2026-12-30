@@ -12,12 +12,13 @@ How I use Claude Code to go through `plan/roadmap.md`, one subchapter at a time.
 | Claude writes | I write |
 |---|---|
 | Primers; skeleton of the notes: titles, headings, questions without answers | Content of the notes |
+| Structure of the textbook: headings, commands, names of terms, bibliography, empty code exercises; proofreading | **Every sentence of the textbook,** including definitions, questions, answers and captions; solutions of its code exercises |
 | Exercise READMEs, tests, empty functions | Exercise solutions |
 | Repository setup and tooling | Core project code: tokenizer, model, gradients, optimizers, training loop |
 | Reviews, hints, quizzes | Explanations and derivations |
 | When reviewing a unit: the summary of a transcript or text I pasted, the final answers once I have understood them, glossary entries and references | First answers to the questions, predictions and observations |
 
-- **Exceptions are explicit.** Claude writes my part only when I ask for it.
+- **Exceptions are explicit.** Claude writes my part only when I ask for it. The textbook has no exception: when I use a sentence of the notes, I type it myself.
 - **Decisions live in the repository.** A decision made in a conversation or in a plan does not count until it is written here, because conversations are not kept. Section 5 says where each kind goes.
 - **`CLAUDE.md` guides Claude but does not enforce anything.** If Claude starts solving something that is mine, stop it and remind it of the split.
 
@@ -28,14 +29,15 @@ How I use Claude Code to go through `plan/roadmap.md`, one subchapter at a time.
 ```
 slm/
 ├── CLAUDE.md             # instructions Claude Code loads at the start of every session
-├── .claude/skills/       # commands for Claude Code: /start-chapter, /start-subchapter, /start-exercise, /review-unit, /review-questions, /review-exercises, /review-subchapter, /review-chapter
+├── .claude/skills/       # commands for Claude Code: /start-chapter, /start-subchapter, /start-exercise, /review-unit, /review-questions, /review-exercises, /review-subchapter, /review-chapter, /start-textbook, /review-textbook
 ├── plan/
 │   ├── roadmap.md        # what to learn and build
 │   ├── workflow.md       # this file
 │   ├── sources.md        # series to cover completely, each item with its chapter
 │   ├── progress.md       # current subchapter, units done, what is next, parked questions, hours spent
 │   └── primers/          # ch00.md for a chapter, ch00-1-what-is-an-llm.md for a subchapter
-├── notes/
+├── notes/                # study notes, written by me and by Claude
+├── textbook/             # the book, in LaTeX, written by me; textbook.pdf is its final version
 ├── exercises/
 └── project/              # from Chapter 4
 ```
@@ -69,7 +71,7 @@ It stops there: the subchapters are started one at a time, with `/start-subchapt
 
 ### The subchapter loop
 
-Each unit belongs to step 2 or 3. Step 4 is part of each unit, and step 5 comes after the last one. Subchapter primers are written one at a time, when the subchapter starts, so that my questions on one can shape the next.
+Each unit belongs to step 2 or 3. Step 4 is part of each unit, and steps 5 and 6 come after the last one. Subchapter primers are written one at a time, when the subchapter starts, so that my questions on one can shape the next.
 
 Command for step 1: `/start-subchapter 0.2`, with the subchapter's number (skill `.claude/skills/start-subchapter/`). It only prepares the work. The units were agreed when the chapter started, so Claude asks again only if something agreed must change: a source, a unit, a division. It never overwrites a primer or notes that I have started.
 
@@ -80,12 +82,13 @@ Command for step 1: `/start-subchapter 0.2`, with the subchapter's number (skill
 | 3. Explore or exercise | *Exploration* (Chapter 0, or wherever useful): a short experiment without code, described in the primer. I write my prediction before observing. *Exercise* (from Chapter 1): Claude prepares the README, tests and empty functions; I write the solution; Claude reviews it. One at a time. | `/start-exercise 1.3c`, then `/review-unit 1.3c` |
 | 4. Write | During each unit, I complete its part of the notes: answers, predictions, observations, explanations, from memory first. They are reviewed with the unit. | Included in `/review-unit 0.2a` |
 | 5. Check | Claude reviews the notes as a whole, checks that the primer is covered, then quizzes me without notes, mostly with new questions, and gives me new exercises where relevant. See "Checking a subchapter" below. | `/review-subchapter 0.2` |
+| 6. Textbook | Claude creates the empty structure, I write the text, Claude proofreads it. See "Writing the textbook" below. | `/start-textbook 0.2`, then `/review-textbook 0.2` |
 
 **Questions** are of two kinds: *practice*, short and specific, answered right after the reading; and *understanding*, broader, answered without notes at the check.
 
 **Exercises** are planned with the chapter, specified in the subchapter's primer, and created only when I reach their unit, with `/start-exercise` and the unit's number. A unit can contain several: I add a few words to choose one (`/start-exercise 1.3c gradient checker`), and without them Claude lists the exercises and asks. The unit's box is ticked when all of them are finished. A long exercise can also span several units, with a single folder. Claude checks the tests against a private solution, which it does not show me or keep.
 
-The next subchapter starts when the check is passed. If it is not, we go back to the part that is unclear, or divide the subchapter further.
+The next subchapter starts when the check is passed and the textbook section is proofread. If the check is not passed, we go back to the part that is unclear, or divide the subchapter further.
 
 ### Reviewing a unit
 
@@ -108,6 +111,17 @@ Command: `/review-subchapter 0.1`, when all the units are reviewed (skill `.clau
 4. **Exercises,** new too, when the subject suits them: a calculation or proof on paper, an exploration without code (predict, then observe), or, from Chapter 1, a short program. A coding exercise gets its own folder, `exercises/chNN-check-M-name/`, with tests; I write the solution.
 5. **Result:** passed when every idea is understood, if necessary after discussion, and every exercise is finished. Otherwise, I study again what is missing, and the next quiz is about that.
 6. **Only then,** Claude adds the questions (C1, C2, ...), the exercises (E1, E2, ...) and their answers to the "Check" section of my notes, updates `progress.md`, and proposes a commit.
+
+### Writing the textbook
+
+After the check of a subchapter, and before the next one. The notes are for studying; the textbook is for a reader, and every word of it is mine. It has a box in `progress.md`, but no letter.
+
+1. **Structure:** `/start-textbook 0.1` (skill `.claude/skills/start-textbook/`). Claude proposes the headings and says what cannot be published as it is, such as a copyrighted text. Once I agree, it creates the files with placeholders that only say where to look, and builds the draft.
+2. **Writing:** I write, with the notes and the sources beside me, and check whether more recent information exists. The commands are in `textbook/README.md`.
+3. **Proofreading:** `/review-textbook 0.1` (skill `.claude/skills/review-textbook/`). Claude reports errors, omissions, unclear sentences and problems of sources or copyright, and never edits my text. I correct, and it checks again.
+4. **Publication:** when nothing important is left, the box is ticked. If no placeholder remains in the book, `latexmk final.tex` builds the final PDF, `textbook/textbook.pdf`, which is then committed.
+
+The same commands take a chapter (`0`, for its opening, written after its last subchapter) or `introduction`. Hours of writing are counted apart from the hours of study, so that the roadmap's estimates stay comparable. An extra added after the proofreading is also added to the textbook, if it is useful to a reader.
 
 ### Extra practice
 
@@ -138,6 +152,7 @@ From Chapter 4, when the chapter has one. It gets its own subchapter. Agree on t
 | Exercises | One or two, combining several subchapters, when the chapter suits them |
 | "Done when" | Every criterion of the roadmap, one at a time, with its evidence: test output, plots, or my own explanation |
 | Notes | Only then, Claude adds the questions, exercises, answers and evidence to the notes of the last subchapter |
+| Textbook | The last subchapter, if it is useful to a reader, and the opening of the chapter are written and proofread |
 | Closing | What the next chapter needs is ready; hours are compared with the estimate, and the next estimates revised if needed; the chapter's list of units leaves `progress.md`, and its row becomes "done" |
 
 It can take several sessions. The next chapter starts only when every criterion is met. If one is not, I go back to the subchapter concerned.
@@ -170,4 +185,5 @@ If the roadmap turns out to be wrong, outdated, too basic or too detailed, Claud
 | Details of a chapter or subchapter | Its primer |
 | Extra question, exercise or exploration | The subchapter's primer, my notes and, except for a question, `progress.md` (section 3, "Extra practice") |
 | Question that belongs to a later chapter | `progress.md`, "Parked questions", with its chapter |
+| Design, commands and rules of the textbook | `textbook/README.md`, `textbook/textbook.sty` |
 | What is done, what is next, hours | `progress.md` |

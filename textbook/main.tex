@@ -1,0 +1,28 @@
+% Order of the parts of the book. Design and commands are in textbook.sty.
+\documentclass[11pt, a4paper, oneside, numbers=noenddot]{scrbook}
+\usepackage{textbook}
+
+\title{Title}
+\author{Sylvain Janet}
+
+\addbibresource{backmatter/references.bib}
+\input{backmatter/glossary}
+
+\begin{document}
+
+\frontmatter
+\input{frontmatter/title}
+\input{frontmatter/dedication}
+\tableofcontents
+\input{frontmatter/introduction}
+
+\mainmatter
+\setcounter{chapter}{-1} % the first chapter is Chapter 0
+\input{chapters/00-orientation/00-orientation}
+
+\backmatter
+\input{backmatter/solutions}
+\printbookglossary
+\printbibliography[heading=bibintoc, title={Bibliography}]
+
+\end{document}

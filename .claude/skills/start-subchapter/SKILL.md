@@ -19,6 +19,7 @@ Stop and tell the user, without changing anything, if:
 - **The chapter was not started:** `plan/primers/chNN.md` does not exist. Point to `/start-chapter`.
 - **It was already prepared:** its primer exists. Never overwrite it. Say where it is and which unit comes next. If something is missing (skeleton of the notes, updates to other files), list it and offer to complete only that.
 - **The previous subchapter's check is not passed:** its "check" box is unticked in `progress.md`. List what is left, and point to `/review-unit` or `/review-subchapter`. If the user explicitly decides to start anyway, continue, and record that decision in the session log.
+- **The previous subchapter is not in the textbook:** its "textbook" box is unticked. Point to `/start-textbook` or `/review-textbook`. If the user explicitly decides to start anyway, continue, and record that decision in the session log.
 - **The files disagree about the previous subchapter:** its boxes are ticked, but its notes still have unanswered questions, or "Next step" still points to one of its units. Say what disagrees and ask which is right.
 
 Also run `git status`. If there are uncommitted changes, mention them, so that they are not mixed with this work.

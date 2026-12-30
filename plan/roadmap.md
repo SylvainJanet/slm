@@ -26,17 +26,18 @@
 
 ## 2. Repository and conventions
 
-One git repository, three working folders (plus `CLAUDE.md` and `plan/`, described in `plan/workflow.md`):
+One git repository, four working folders (plus `CLAUDE.md` and `plan/`, described in `plan/workflow.md`):
 
 ```
 slm/
-├── notes/                    # (a) my own textbook, written by hand
+├── notes/                    # (a) my study notes
 │   ├── 00-orientation/
 │   ├── 01-math-toolbox/
 │   ├── ...                   # one folder per chapter: one file for the whole chapter, one per subchapter
 │   ├── glossary.md           # running glossary: term, definition, chapter, source
 │   ├── references.md         # single bibliography for every chapter
 │   └── figures/
+├── textbook/                 # (d) the book made from the notes, in LaTeX, written entirely by me; same folder names
 ├── exercises/                # (b) course material: small, self-contained, bare-bones
 │   ├── ch01-numpy-basics/
 │   ├── ch02-gradient-descent-by-hand/
@@ -51,6 +52,8 @@ slm/
 **Conventions**
 
 - **Notes:** Markdown with LaTeX math (`$…$`, `$$…$$`), in English, each source linked directly where it is used, and listed once in `notes/references.md`, under a heading that other files can link to. Organized in chapters and subchapters, with explanations, quotations and citations. Excerpts from chats may be pasted in.
+- **Textbook:** LaTeX, in English, with a glossary, a bibliography, and answers at the end. Every claim has a source or is my own. Commands and rules in `textbook/README.md`. Its code exercises (`textbook/exercises/`) are separate from `exercises/`, each with an empty and a solved version.
+- **Licences:** CC BY-SA 4.0 for the textbook, GNU GPL v3 for the code.
 - **Shared numbering:** `exercises/ch05-…` belongs to `notes/05-…`.
 - **Independence rule:** `exercises/` never imports code from `project/`, and `project/` never imports code from `exercises/`. When an exercise serves as a reference (the NumPy version of the Transformer, the model architecture built by hand in Chapter 5), its outputs are saved as data files and copied into `project/tests/`, where the project's own code must reproduce them.
 
@@ -68,6 +71,7 @@ slm/
 3. **Exercises:** small implementations isolating one concept.
 4. **Project milestone**, when the chapter has one.
 5. **Check:** the chapter's "done when" criteria before moving on.
+6. **Textbook (me):** after the check of each subchapter, and before the next one, I write its section. Claude creates the empty structure and proofreads.
 
 ---
 
@@ -848,6 +852,7 @@ Newest first. Every change to this file is listed here, with its reason.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-30 | Section 2: new folder `textbook/`, written after the check of each subchapter; `notes/` are study notes; licences chosen | I want a real book, entirely in my own words; the notes contain text written by Claude. The time to write it is not in the estimates of the chapters |
 | 2026-12-30 | Chapters 10 and 16: four sources on the length of the training windows, optional (Sun et al. 2021, Pouransari et al. 2024, Xiong et al. 2023, and a section of the Llama 3 report) | I asked in 0.1c how this length is chosen; the roadmap covered its cost, but not its effect on training time and quality |
 | 2026-12-30 | Chapter 16: conversations longer than the context window, with compaction, and one source | It came up in 0.1c, question 8; no chapter covered it |
 | 2026-12-30 | Section 2: a notes file for the whole chapter, named like its folder (`00-orientation.md`) | I keep an overview of the chapter next to the notes of its subchapters |

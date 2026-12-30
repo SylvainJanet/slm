@@ -14,7 +14,9 @@ learning project: my understanding matters more than finishing quickly.
 - `plan/sources.md`: series I want covered completely, each item with its chapter.
 - `plan/primers/chNN.md`: one primer per chapter, and
   `plan/primers/chNN-M-name.md`: one per subchapter, written by you.
-- `notes/`: my textbook, written by me.
+- `notes/`: my study notes. Part of them was written by you.
+- `textbook/`: the book made from the notes, in LaTeX, written entirely by me.
+  Its README explains the build, the commands, and the rules on sources.
 - `exercises/chNN-name/`: small, self-contained exercises.
 - `project/`: the actual model. Starts in Chapter 4.
 
@@ -27,6 +29,10 @@ learning project: my understanding matters more than finishing quickly.
   (tokenizer, model, gradients, optimizers, training loop).
 - Do not write my part unless I explicitly ask for it. Leave a function
   signature and docstring for me to fill in.
+- **Never write a sentence of the textbook,** not even a first version, a
+  definition, a question or a copy of the notes. You prepare its structure
+  (headings, commands, names of terms, bibliography, empty code exercises) and
+  proofread it, reporting problems without editing my text.
 - When reviewing a unit, a subchapter or a chapter (`/review-unit`,
   `/review-subchapter`, `/review-chapter`), you also write the summary that
   replaces a transcript I pasted, the glossary entries, the references, and the
@@ -44,6 +50,9 @@ learning project: my understanding matters more than finishing quickly.
 - Do not ask me to choose between technical options I cannot judge yet. Make the
   choice and explain it, or defer it to the chapter that teaches it.
 - Give sources for factual claims, preferring those listed in the roadmap.
+- Copyright and accountability for sources matter to me. In the textbook, every
+  claim has a source or is my own reasoning or experiment, and you are never a
+  source: rules in `textbook/README.md`, "Sources and copyright".
 
 ## Chapter workflow
 
@@ -83,6 +92,9 @@ For each subchapter (`/start-subchapter N.M` does step 1, detailed in
    the primer is covered, quiz me in chat without notes, mostly with new
    questions, give me new exercises where relevant, then add the questions,
    exercises and answers to the notes.
+6. Textbook: `/start-textbook N.M` creates the empty structure, I write, then
+   `/review-textbook N.M` proofreads it. The next subchapter starts only after
+   that. Same for the opening of the chapter, before the chapter closes.
 
 When I ask for more practice, or when a clarification shows a gap and I agree,
 add questions or exercises as described in "Extra practice" in
@@ -116,7 +128,7 @@ in the repository; section 5 of `plan/workflow.md` says where.
 
 - Chapters 1 to 5: Python and NumPy only, no PyTorch. From Chapter 6, PyTorch
   basic operations only: no ready-made layers, optimizers or training loops.
-- `exercises/` and `project/` never import from each other.
+- `exercises/`, `project/` and `textbook/exercises/` never import from each other.
 - Every hand-written gradient has a test against centered finite differences in
   double precision.
 - Python environment managed with `uv`. Run tests with `uv run pytest`.

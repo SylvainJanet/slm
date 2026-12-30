@@ -1,0 +1,241 @@
+% Design and commands of the textbook. The commands name what a passage IS;
+% what it looks like is decided here only. They are explained in README.md.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{textbook}[2026/12/30 Design and commands of the textbook]
+
+% --- Languages and fonts -----------------------------------------------------
+
+\RequirePackage[french, british]{babel} % the last one is the main language
+\RequirePackage{csquotes}               % \enquote, displayquote
+\RequirePackage{amsmath}
+\RequirePackage{unicode-math}
+\RequirePackage{microtype}
+
+% Characters that the main fonts lack (Chinese, emoji, visible space) come
+% from these fonts.
+\directlua{
+  luaotfload.add_fallback("bookfallback", {
+    "file:FandolSong-Regular.otf:mode=node;",
+    "file:NotoColorEmoji.ttf:mode=harf;",
+    "file:lmmono10-regular.otf:mode=node;"
+  })
+}
+\setmainfont{LibertinusSerif}[
+  Extension = .otf, UprightFont = *-Regular, ItalicFont = *-Italic,
+  BoldFont = *-Bold, BoldItalicFont = *-BoldItalic,
+  RawFeature = {fallback=bookfallback}]
+\setsansfont{LibertinusSans}[
+  Extension = .otf, UprightFont = *-Regular, ItalicFont = *-Italic,
+  BoldFont = *-Bold, RawFeature = {fallback=bookfallback}]
+\setmonofont{LibertinusMono-Regular.otf}[
+  BoldFont = LibertinusMono-Regular.otf, BoldFeatures = {FakeBold=1.5},
+  Scale = MatchLowercase, RawFeature = {fallback=bookfallback}]
+\setmathfont{LibertinusMath-Regular.otf}
+
+% --- Layout ------------------------------------------------------------------
+
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\graphicspath{{figures/}}
+\RequirePackage{booktabs}
+\RequirePackage{etoolbox}
+\RequirePackage{enumitem}
+\setlist{itemsep=2pt, parsep=0pt, topsep=4pt}
+\RequirePackage[most]{tcolorbox}
+
+\definecolor{linkcolour}{HTML}{1F4E79}
+\definecolor{termcolour}{HTML}{8A3B12}
+\definecolor{sourcecolour}{HTML}{1F4E79}
+\definecolor{beyondcolour}{HTML}{4A5A3C}
+\definecolor{todocolour}{HTML}{B00020}
+
+\setcounter{secnumdepth}{3} % numbers down to 0.1.2.1
+\setcounter{tocdepth}{2}    % contents down to 0.1.2
+
+% --- Bibliography, links, glossary (in this order) -----------------------------
+
+\RequirePackage[
+  backend=biber, style=authoryear, sorting=nyt,
+  maxcitenames=2, maxbibnames=99, backref=true, backrefstyle=none, dashed=false
+]{biblatex}
+% A page without a date is cited as "n.d.", not with the year it was visited.
+\DeclareLabeldate{\field{date}\field{year}\literal{nodate}}
+% The whole citation is a link, with its page or time range, not only the year.
+\DeclareFieldFormat{citehyperref}{%
+  \DeclareFieldAlias{bibhyperref}{noformat}% no link inside the link
+  \bibhyperref{#1}}
+\newbibmacro*{lastpostnote}{%
+  \ifnumequal{\value{citecount}}{\value{citetotal}}{\usebibmacro{postnote}}{}}
+\DeclareCiteCommand{\cite}
+  {\usebibmacro{prenote}}
+  {\usebibmacro{citeindex}%
+   \printtext[citehyperref]{\usebibmacro{cite}\usebibmacro{lastpostnote}}}
+  {\multicitedelim}
+  {}
+\DeclareCiteCommand{\parencite}[\mkbibparens]
+  {\usebibmacro{prenote}}
+  {\usebibmacro{citeindex}%
+   \printtext[citehyperref]{\usebibmacro{cite}\usebibmacro{lastpostnote}}}
+  {\multicitedelim}
+  {}
+\DeclareCiteCommand{\textcite}
+  {}
+  {\usebibmacro{citeindex}%
+   \printtext[citehyperref]{%
+     \ifnameundef{labelname}
+       {\usebibmacro{cite:label}}
+       {\printnames{labelname}}%
+     \setunit{\printdelim{nameyeardelim}}%
+     \printtext[parens]{%
+       \usebibmacro{prenote}%
+       \usebibmacro{cite:labeldate+extradate}%
+       \usebibmacro{lastpostnote}}}}
+  {\textcitedelim}
+  {}
+% Long addresses are cut at the end of a line.
+\setcounter{biburllcpenalty}{7000}
+\setcounter{biburlucpenalty}{8000}
+\setcounter{biburlnumpenalty}{8000}
+
+\RequirePackage[
+  colorlinks, allcolors=linkcolour, bookmarksnumbered, bookmarksdepth=3
+]{hyperref}
+\urlstyle{same}
+\AtBeginDocument{\hypersetup{pdftitle={\@title}, pdfauthor={\@author}}}
+
+\RequirePackage[toc, nopostdot, nogroupskip]{glossaries}
+\makeglossaries
+\setglossarystyle{altlist}
+
+% --- Placeholders ------------------------------------------------------------
+
+% \towrite{where to look}: something is still to be written here.
+\ifdefined\finalversion
+  \newrobustcmd{\towrite}[1]{%
+    \PackageError{textbook}{Still to write: #1}%
+      {The final version cannot contain a \string\towrite.}}
+\else
+  \newrobustcmd{\towrite}[1]{%
+    {\normalfont\sffamily\small\color{todocolour}[To write. #1]}}
+\fi
+
+% --- Terms -------------------------------------------------------------------
+
+% \newterm{key}, \newterm[text]{key}: first use of a term, emphasized and
+% linked to the glossary. The glossary gives the page in bold.
+\newrobustcmd{\newterm}[2][]{%
+  \begingroup\hypersetup{linkcolor=termcolour}%
+  \glsdisp[format=hyperbf]{#2}{%
+    \textbf{\textit{\ifblank{#1}{\glsentrytext{#2}}{#1}}}}%
+  \endgroup}
+
+% \term{key}, \term[text]{key}: later use. Looks like normal text, still linked.
+\newrobustcmd{\term}[2][]{%
+  \begingroup\hypersetup{linkcolor=.}%
+  \glslink{#2}{\ifblank{#1}{\glsentrytext{#2}}{#1}}%
+  \endgroup}
+
+% In the draft, the glossary also lists the terms not used in the text yet.
+\newcommand{\printbookglossary}{%
+  \ifdefined\finalversion\else\glsaddallunused\fi
+  \printglossary[title={Glossary}]}
+
+% --- The three voices ----------------------------------------------------------
+% The author's own words are the normal text.
+
+\newcommand{\voicelabel}[2]{%
+  {\sffamily\small\color{#1}\textbf{#2}}}
+
+\newtcolorbox{sourcebox}{
+  blanker, breakable, left=4mm, top=0.5mm, bottom=0.5mm,
+  before skip=\bigskipamount, after skip=\bigskipamount,
+  borderline west={1.2pt}{0pt}{sourcecolour}}
+
+\newtcolorbox{beyondbox}{
+  enhanced, breakable, sharp corners, boxrule=0pt, frame hidden,
+  colback=beyondcolour!8, left=4mm, right=4mm, top=2mm, bottom=2mm,
+  before skip=\bigskipamount, after skip=\bigskipamount}
+
+% \begin{fromsource}[7:47--14:27]{key}: summary of a source.
+\NewDocumentEnvironment{fromsource}{O{} m}
+  {\begin{sourcebox}%
+   \voicelabel{sourcecolour}{From the source}\enspace
+   {\sffamily\small\ifblank{#1}{\textcite{#2}}{\textcite[#1]{#2}}}%
+   \par\nobreak\smallskip\noindent\ignorespaces}
+  {\end{sourcebox}}
+
+% \begin{beyond}: addition that is not in the source just summarized.
+\NewDocumentEnvironment{beyond}{}
+  {\begin{beyondbox}%
+   \voicelabel{beyondcolour}{Beyond the source}%
+   \par\nobreak\smallskip\noindent\ignorespaces}
+  {\end{beyondbox}}
+
+% --- Questions and exercises ---------------------------------------------------
+% An answer has the same id as its question, a solution as its exercise.
+% If one is missing, LaTeX reports an undefined reference.
+
+\newcounter{question}[section]
+\newcounter{exercise}[section]
+\renewcommand{\thequestion}{\thesection-\arabic{question}}
+\renewcommand{\theexercise}{\thesection-\arabic{exercise}}
+
+% #1: number and label (where the links land), #2: title, #3: link.
+\newcommand{\itemheading}[3]{%
+  \par\addvspace{\medskipamount}\noindent#1%
+  {\sffamily\textbf{#2}\enspace\small#3}%
+  \par\nobreak\noindent\ignorespaces}
+
+\NewDocumentEnvironment{question}{m}
+  {\itemheading{\refstepcounter{question}\label{q:#1}}%
+     {Question \thequestion}{\hyperref[a:#1]{Answer}, p.~\pageref{a:#1}}}
+  {\par\addvspace{\medskipamount}}
+
+\NewDocumentEnvironment{answer}{m}
+  {\itemheading{\phantomsection\label{a:#1}}%
+     {Answer \ref*{q:#1}}{\hyperref[q:#1]{Question}, p.~\pageref{q:#1}}}
+  {\par\addvspace{\medskipamount}}
+
+\NewDocumentEnvironment{exercise}{m}
+  {\itemheading{\refstepcounter{exercise}\label{e:#1}}%
+     {Exercise \theexercise}{\hyperref[s:#1]{Solution}, p.~\pageref{s:#1}}}
+  {\par\addvspace{\medskipamount}}
+
+\NewDocumentEnvironment{solution}{m}
+  {\itemheading{\phantomsection\label{s:#1}}%
+     {Solution \ref*{e:#1}}{\hyperref[e:#1]{Exercise}, p.~\pageref{e:#1}}}
+  {\par\addvspace{\medskipamount}}
+
+% \answersfor{sec:name}: heading of a subchapter in the answers.
+\newcommand{\answersfor}[1]{\section*{\ref*{#1}\enspace\nameref*{#1}}}
+
+% --- Code on GitHub ------------------------------------------------------------
+
+\newcommand{\repositoryurl}{https://github.com/SylvainJanet/slm}
+\newcommand{\repositoryref}{main} % branch or tag that the links point to
+\newcommand{\codefolder}[2]{%
+  \href{\repositoryurl/tree/\repositoryref/textbook/exercises/#1/#2}}
+
+% \exercisecode{ch01-name}: links to the empty problem and to the solution.
+\newcommand{\exercisecode}[1]{%
+  \par\noindent{\sffamily\small Code:
+  \codefolder{#1}{problem}{problem}, \codefolder{#1}{solution}{solution}}\par}
+
+% --- Tokens ------------------------------------------------------------------
+
+% \tok{ the}: a token, with its spaces visible. Write \%, \#, \_ and \& for
+% the characters that LaTeX reserves.
+\ExplSyntaxOn
+\tl_new:N \l__textbook_token_tl
+\NewDocumentCommand { \tok } { m }
+  {
+    \group_begin:
+    \tl_set:Nn \l__textbook_token_tl {#1}
+    \tl_replace_all:Nnn \l__textbook_token_tl { ~ } { \textvisiblespace }
+    \texttt { \l__textbook_token_tl }
+    \group_end:
+  }
+\ExplSyntaxOff
+\pdfstringdefDisableCommands{\def\tok#1{#1}}
+
+\endinput
