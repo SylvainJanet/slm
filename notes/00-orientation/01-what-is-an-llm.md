@@ -1,4 +1,4 @@
-# 0.1 What is an LLM? (Time: 3h20)
+# 0.1 What is an LLM? (Time: 4h35)
 
 **Goal:** explain precisely what goes into a language model, what comes out, and how text is generated from it. The inside of the model stays a black box until 0.2.
 
@@ -42,6 +42,8 @@ The example is Llama 2 70B: version 2 of Meta's Llama models, with 70 billion pa
 
 These two files are all that is needed to generate text: no internet connection, and no access to the training texts. A laptop can run a small model; the one in the demonstration has 7 billion parameters, and the 70B would be about 10 times slower.
 
+> **Our note, not from the video:** two files are enough only if the code also contains the rest of the program: the tokenizer with its vocabulary, the draw of each token, and the loop (0.1.3 and 0.1.4).
+
 Llama 2 has **open weights**: its parameter file is published, so anyone can run it. The models behind ChatGPT, in the talk's example, could only be used through a web interface.
 
 The code is short and fully understood. The difficulty is in obtaining good parameters, which takes far more computation than using them.
@@ -54,7 +56,7 @@ The code is short and fully understood. The difficulty is in obtaining good para
 - **Input:** a sequence of tokens, the beginning of a text.
 - **Output:** a probability distribution over the whole vocabulary, for the next token.
 
-Let $V$ be the vocabulary (a finite set), $n$ the context window, and $\theta$ the parameters. The model is a function
+Let $V$ be the vocabulary (a finite set), $n$ the context window (the maximum number of tokens in the input), and $\theta$ the parameters. The model is a function
 
 $$f_\theta : \bigcup_{k=1}^{n} V^k \longrightarrow \Delta(V), \qquad \Delta(V) = \Big\{\, p : V \to [0,1] \;\Big|\; \sum_{v \in V} p(v) = 1 \,\Big\}$$
 
@@ -115,10 +117,10 @@ The numbers from 0 to 255 are only names for the bytes. They could be replaced b
 - The gain gets smaller and smaller. From Llama 2 to Llama 3, the vocabulary became 4 times larger, but English sequences only about 20% shorter ([Llama 3 report](https://arxiv.org/abs/2407.21783)). Besides, rare tokens are seen too few times in training to be learned well.
 - Formulas fitted to experiments suggest that larger models should have larger vocabularies ([Tao et al. 2024](https://arxiv.org/abs/2407.13623)).
 
-**How does the cost depend on the vocabulary size $V$ and the sequence length $n$?** (Chapters 5, 6 and 16)
+**How does the cost depend on the vocabulary size $|V|$ and the sequence length $k$?** (Chapters 5, 6 and 16)
 
-- A larger $V$ adds parameters, because each token has its own list of numbers, and adds computation for each token, because the model returns $V$ probabilities.
-- A longer $n$ adds little or no parameters, but more computation: one part grows like $n$, and attention grows like $n^2$, because it compares pairs of tokens.
+- A larger $|V|$ adds parameters, because each token has its own list of numbers, and adds computation for each token, because the model returns $|V|$ probabilities.
+- A longer $k$ adds little or no parameters, but more computation: one part grows like $k$, and attention grows like $k^2$, because it compares pairs of tokens.
 
 ### 0.1.3.3 Questions
 
@@ -275,7 +277,7 @@ Tool: [Tiktokenizer](https://tiktokenizer.vercel.app/), with the tokenizer `cl10
 <details>
 <summary>3. <code>1234567</code></summary>
 
-- **Prediction:** one token per number. Maybe a token with multiple digits by I find it unlikely.
+- **Prediction:** one token per number. Maybe a token with multiple digits but I find it unlikely.
 - **Observation:** '123' '456' '7'
 - **Explanation:** this does not come from frequent patterns. `cl100k_base` has a fixed rule that first cuts digits into groups of at most three, starting from the left.
 
@@ -344,6 +346,136 @@ It is an estimate, not a stored count: most inputs never appear word for word in
 
 ### 0.1.6.1 Questions
 
+<details>
+<summary>C1. A model has a vocabulary of 1,000 tokens and a context window of 50. The prompt has 5 tokens, and the program generates 3 more. How many times is the model called, how many tokens does it receive at each call, and how many numbers does it return in total?</summary>
+
+The model is called 3 times, once per token: each token generated is added to the input before the next call. It receives 5 tokens, then 6, then 7.
+
+Each call returns a probability distribution over the whole vocabulary, so 1,000 numbers. In total, 3 × 1,000 = 3,000 numbers.
+
+Easy to get wrong: 5 + 6 + 7 = 18 is the number of tokens *received*, not of numbers returned.
+
+</details>
+
+<details>
+<summary>C2. In <code>cl100k_base</code>, <code> token</code> is number 4037. Is token 4038 close to it in meaning? And can a model trained with this tokenizer be used with another one, since the numbers are only names?</summary>
+
+- **No, the neighbouring number means nothing.** An ID is only a name. Besides, the meaning of a token also depends on its context.
+- **No, the tokenizer cannot be changed.** The numbers are arbitrary before training, but the model learned with these ones. Suppose another tokenizer gives ` token` the number 12345, which was ` mouse` in `cl100k_base`: given "a token is", the model would receive "a mouse is". The input would be gibberish for the model, and its output would be converted back into the wrong text.
+
+</details>
+
+<details>
+<summary>C3. Program A always picks the most likely token, program B draws at random. With the same model and the same prompt, each one generates 10 texts. How do the texts compare, and do A and B receive the same probabilities at the first and second calls?</summary>
+
+- **Texts:** the 10 texts of A are identical, because the model is deterministic and A adds no randomness. Those of B are probably all different.
+- **First call:** the input is the same, so the distribution is the same.
+- **Second call:** it is the same only if B happened to draw the most likely token. Otherwise the inputs differ, and the distributions almost surely do too.
+
+</details>
+
+<details>
+<summary>C4. File X takes 28 GB with 4 bytes per parameter, file Y takes 14 GB with 1 byte per parameter. Which model is larger? How large is file X after generating one million tokens?</summary>
+
+- X has 28 × 10⁹ ÷ 4 = 7 × 10⁹ parameters: 7B. Y has 14 × 10⁹ ÷ 1 = 14 × 10⁹: 14B. Y is the larger model, although its file is smaller.
+- X still takes 28 GB. The parameters are set during training, then only used: generating text does not change them.
+
+Easy to get wrong: the letter. M is a million (10⁶), B is a billion (10⁹).
+
+</details>
+
+<details>
+<summary>C5. On Monday, I tell an assistant my dog's name, and it can repeat it ten minutes later. On Tuesday, in a new conversation, it cannot. Why is it wrong to say that the model learned the name, then forgot it?</summary>
+
+On Monday, the whole conversation is sent to the model at each call, so the name is in its input. On Tuesday, the conversation is new, so the name is no longer in the input.
+
+The model did not forget, because it had not learned anything: its parameters did not change on Monday. It used the context. Some real assistants have a memory feature, but it is part of the program around the model.
+
+</details>
+
+<details>
+<summary>C6. The context window is 1,024 tokens. The prompt has 1,000 and begins with "Answer only in French." The program generates 100 tokens, cutting off the oldest ones when necessary. When does it cut for the first time, how many tokens are cut off at the last call, and what can happen to the answer?</summary>
+
+Call number $i$ receives the prompt and the $i - 1$ tokens already generated, so $1000 + i - 1$ tokens before any cut.
+
+- **First cut:** call 25 would receive 1,024 tokens, which still fits. Call 26 is the first with too many.
+- **Last call:** 1,000 + 99 = 1,099 tokens, so 75 are cut off.
+- **Effect:** the instruction is at the beginning, so it is lost first. The answer could switch to another language. This is not very likely, because the French already written pushes the model towards French.
+
+Easy to get wrong: the last token generated is never sent back to the model, so the result is 75 and not 76.
+
+</details>
+
+<details>
+<summary>C7. A computer without internet has only the parameter file and a program that computes the function of question 1. What is missing to type a text and read a story? Are the training texts needed?</summary>
+
+Everything around the model is missing:
+
+- the tokenizer, to convert the text typed into token IDs, and the IDs generated back into text;
+- the sampling, to pick a token from the distribution;
+- the loop, which adds this token to the input and calls the model again;
+- a rule to stop: a number of tokens, or a special token.
+
+The training texts are not needed. They were used to set the parameters, and are not read afterwards.
+
+</details>
+
+<details>
+<summary>C8. After "Many people used to think that the Earth is", a model gives 40% to <code> flat</code> and 2% to <code> round</code>. Does it believe that the Earth is flat? What changes after "Photographs taken from space show that the Earth is"?</summary>
+
+The model has no beliefs and no measure of truth: it predicts text. The 40% is a **conditional** probability: it estimates how often ` flat` comes next *given this context*.
+
+- The first sentence is about a past mistake. Even texts written by people who know that the Earth is round continue it with "flat", so the 40% shows neither a bad model nor biased data.
+- After the second context, ` round` should be more likely than ` flat`, unless the training data is biased.
+
+Easy to get wrong: thinking that the probabilities measure how much the training data talks about each idea in general, and so hardly depend on the context.
+
+</details>
+
+<details>
+<summary>C9. All the training texts are true. Find a context containing "The capital of Australia is" after which <code> Sydney</code> is a likely next token, and one after which it is unlikely.</summary>
+
+- **Likely:** `Misconception: The capital of Australia is`. The first word announces a false statement, and true texts that report this mistake continue with ` Sydney`.
+- **Unlikely:** `The capital of Australia is`. True texts that state the capital's name continue with ` Canberra`.
+
+One word at the beginning is enough to change the distribution. The context must not end with a space, because the space is already part of the token ` Sydney`.
+
+</details>
+
+<details>
+<summary>C10. The parameter file is filled with random numbers, and the model has never been trained. What does it return, does it return the same thing twice for the same input, and what does its text look like? What must training change?</summary>
+
+- It returns a probability distribution, but a meaningless one.
+- For the same input, it returns the same distribution. The parameters were drawn at random once, then they are fixed: the model is still deterministic.
+- The text is nonsense, a series of unrelated tokens.
+- Training must change the parameters, so that in the training texts, the true next token becomes more probable given the tokens before it (0.2).
+
+</details>
+
+<details>
+<summary>C11. What does a vocabulary made only of the 256 bytes gain and lose? And one made only of the words of a dictionary? How does byte pair encoding avoid both problems?</summary>
+
+- **Bytes only:** any text can be written, since every text is stored as bytes. But the sequences are very long, so the context window fills up very fast.
+- **Dictionary words only:** the sequences are short, but typing mistakes, new words and other languages cannot be written. Adding them would make the vocabulary enormous.
+- **Byte pair encoding:** it starts from the 256 bytes and creates tokens for the most frequent pairs, one after the other. Frequent text becomes short. The bytes are kept in the vocabulary, so a strange word can still be written, with more tokens.
+
+</details>
+
+<details>
+<summary>C12. Explain to a beginner what happens between the question typed in a chat assistant and the last piece of its answer. Why does the answer appear little by little, and why can it be different the next time?</summary>
+
+1. An LLM is a text prediction machine: it takes a text and predicts what comes next.
+2. The text is first converted into a list of tokens. They are units of text, a bit like words but not exactly, and each one is represented by a number.
+3. The LLM takes this list and gives a probability to every token of its vocabulary, the list of all the tokens it knows.
+4. The program around it draws the next token at random according to these probabilities (or closely related ones), and converts it back into text.
+5. This gives only one token. It is added to the input, and everything starts again.
+6. The process stops after a set number of tokens, or when a special token marks the end.
+
+- **Little by little:** the tokens are generated one at a time, and displayed as they come, sometimes several together. The program could wait for the end, but it is more pleasant to see that it is working.
+- **Different the next time:** the same input gives the same probabilities, but the draw is random. One different token then changes the rest.
+
+</details>
+
 ### 0.1.6.2 Common mistakes
 
 - **"The model outputs a word."** It outputs a probability for every token of the vocabulary. A separate step, outside the model, picks one.
@@ -352,3 +484,64 @@ It is an estimate, not a stored count: most inputs never appear word for word in
 - **"The model learns from my conversation."** Its parameters do not change during inference. It only sees the earlier messages because they are still in its context window.
 - **"The most likely token is always chosen."** Usually it is drawn at random, so the same prompt can give different answers.
 - **Confusing two GPT-2 models.** Karpathy's *Deep Dive* discusses the largest one, with about 1.5 billion parameters. The exploration uses the smallest, with 124 million.
+
+### 0.1.6.3 Exercises
+
+<details>
+<summary>E1. (On paper) A tiny model with three tokens: which generated sequence is the most probable?</summary>
+
+The vocabulary is `A`, `B`, `END`, and the probabilities depend only on the last token of the input:
+
+| Last token of the input | P(`A`) | P(`B`) | P(`END`) |
+|---|---|---|---|
+| `A` | 0.1 | 0.6 | 0.3 |
+| `B` | 0.5 | 0.1 | 0.4 |
+
+The prompt is `A`. The program stops when it picks `END`, or after 3 generated tokens.
+
+1. What is generated if the most likely token is always picked, and why does it stop?
+2. If tokens are drawn at random, what are the probabilities of generating exactly `END`, exactly `B`, `END`, and the sequence of part 1?
+3. Which complete sequence is the most probable? Prove it without listing them all. What does this say about always picking the most likely token?
+
+**Solution**
+
+1. `B`, `A`, `B`. It stops because the limit of 3 tokens is reached. Otherwise, it would continue `B`, `A`, `B`, `A`... for ever.
+2. The probability of a sequence is the product of the probabilities of its tokens, each one given what comes before it: $P(x, y) = P(x) \cdot P(y \mid x)$.
+   - `END`: 0.3
+   - `B`, `END`: 0.6 × 0.4 = 0.24
+   - `B`, `A`, `B`: 0.6 × 0.5 × 0.6 = 0.18
+3. `END`, with 0.3. Every other sequence has at least two tokens, so its probability is at most the product of its first two factors:
+   - starting with `A`: at most 0.1 × 0.6 = 0.06;
+   - starting with `B`: at most 0.6 × 0.5 = 0.3. This is reached only by `B`, `A`, which is not complete: a third factor, smaller than 1, makes the probability strictly smaller than 0.3.
+
+Always picking the most likely token gives `B`, `A`, `B`, with probability 0.18. So the best choice at each step does not necessarily give the most probable sequence.
+
+Easy to get wrong: writing $P(x, y) = P(x) \cdot P(y)$. The probability of `B` is 0.6 after `A`, but 0.1 after `B`: "$P(y)$" alone has no meaning here. In a real model, the condition is the whole input, not only the last token.
+
+</details>
+
+<details>
+<summary>E2. (Exploration) How do typing mistakes, capital letters, Chinese characters and separators change the number of tokens?</summary>
+
+Tool: [Tiktokenizer](https://tiktokenizer.vercel.app/), with the tokenizer `cl100k_base`. For comparison, `The children are playing in the garden.` takes 8 tokens.
+
+| Input | Predicted | Observed | Cuts |
+|---|---|---|---|
+| `The childern are playnig in the gardne.` | 14 | 12 | 'The' ' child' 'ern' ' are' ' play' 'n' 'ig' ' in' ' the' ' gard' 'ne' '.' |
+| `THE CHILDREN ARE PLAYING IN THE GARDEN.` | 13 | 12 | 'THE' ' CHILD' 'REN' ' ARE' ' PLAY' 'ING' ' IN' ' THE' ' G' 'ARD' 'EN' '.' |
+| `孩子们在花园里玩。` (9 characters) | 9, or a multiple of 8 plus 1 | 13 | 5 characters take one token, 4 take two |
+| `1000000` | 3 | 3 | '100' '000' '0' |
+| `1,000,000` | 5 | 5 | '1' ',' '000' ',' '000' |
+
+**Predictions and explanations**
+
+- **Typing mistakes.** I predicted more tokens, because the words would not be recognized. This is right: a misspelled word is rare, so it is cut into smaller, more frequent pieces.
+- **Capital letters.** I predicted that each word would be one token, and the spaces separate. Neither is right in general: the spaces stay attached to the word that follows, and only short, frequent words such as ` THE` are one token. For the tokenizer, `garden` and `GARDEN` have nothing in common, and the capitals are rarer, so they were merged less.
+- **Chinese.** I predicted one token per character, or the same number of bytes for each. In UTF-8, each of these characters is stored on 3 bytes ([RFC 3629](https://www.rfc-editor.org/rfc/rfc3629)). For a frequent character, byte pair encoding merged the three: one token. For a less frequent one, it merged only two: two tokens. So a token can be less than a character.
+- **Numbers.** I predicted both: digits are grouped by at most three from the left, and the commas are separate tokens.
+
+One idea explains the first three: what was frequent when the vocabulary was built takes few tokens, and what was rare takes many.
+
+**Variant: an emoji stored on 4 bytes.** It takes from 1 token, if it is frequent enough for its 4 bytes to be merged, to 4, if none of them are. It can always be tokenized, because each byte is in the vocabulary.
+
+</details>

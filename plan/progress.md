@@ -1,20 +1,20 @@
 # Progress
 
-**Current:** Chapter 0 (Orientation), subchapter 0.1 (What is an LLM?).
+**Current:** Chapter 0 (Orientation), subchapter 0.2 (Neural networks and training), not started yet.
 
-**Next step:** the check of 0.1, with `/review-subchapter 0.1`.
+**Next step:** prepare 0.2, with `/start-subchapter 0.2`.
 
 ## Units of the current chapter
 
 Details of each unit are in its subchapter's primer. When the chapter closes, this list is removed and only its row in the table below remains.
 
-### 0.1 What is an LLM? (≈3 h; spent: 3 h 20)
+### 0.1 What is an LLM? (≈3 h; spent: 4 h 35)
 
 - [x] 0.1a overview videos
 - [x] 0.1b tokens
 - [x] 0.1c probabilities and generation
 - [x] 0.1d explore
-- [ ] check: `/review-subchapter 0.1`
+- [x] check: `/review-subchapter 0.1`
 
 ### 0.2 Neural networks and training (≈3 h; spent: –)
 
@@ -77,7 +77,7 @@ Hours are the ones I report. Estimates are the roadmap's, at about 10 h/week.
 
 | Chapter | Status | Estimate | Hours spent |
 |---|---|---|---|
-| 0. Orientation | in progress | ≈2 weeks | 3 h 25 |
+| 0. Orientation | in progress | ≈2 weeks | 4 h 40 |
 | 1. The mathematical and numerical toolbox | not started | ≈3–4 weeks | 0 |
 | 2. Machine learning and neural networks | not started | ≈4 weeks | 0 |
 | 3. Automatic differentiation and first language models | not started | ≈4 weeks | 0 |
@@ -102,6 +102,7 @@ Newest first.
 
 | Date | Done | Hours |
 |---|---|---|
+| 2026-12-30 | Check of 0.1: passed, with 11 questions and 2 exercises (one on paper, one exploration). To ask again in the chapter's final check: probabilities are conditional on the context, and do not measure truth or how common an idea is (most difficult point); characters, bytes and tokens (a token can be less than a character; explained by Claude, then a variant solved alone); which tokens the model receives at each call. Claude wrote the 12 questions (C1 to C12, one of them a follow-up), the 2 exercises and their answers in the notes, a note on the "two files", 1 glossary entry (1 other made more precise) and 1 reference, and made the symbols of 0.1.3.2 consistent | 1 h 15 |
 | 2026-12-30 | Skill `/review-chapter` written: completeness, test on every concept and on the links between subchapters, exercises, "Done when" with evidence, closing. The last subchapter of a chapter now only sums up: the end of the *Deep Dive* video moves from 0.7 to 0.6 (new unit 0.6c), and 0.7d and 0.7e become `/review-chapter 0`. Workflow, `CLAUDE.md`, skills and templates updated accordingly | not reported |
 | 2026-12-30 | Skill `/review-subchapter` written: notes as a whole, coverage of the primer, quiz with mostly new questions, new exercises where relevant, then questions, exercises and answers added to the notes. The check of a subchapter is no longer a unit and has no letter. Workflow, `CLAUDE.md`, skills and templates updated accordingly | not reported |
 | 2026-12-30 | Units "write the notes" removed from 0.1 to 0.6: the notes are written during each unit and reviewed with it. The check takes the freed letter (0.1f becomes 0.1e). Workflow, `CLAUDE.md`, skills and templates updated accordingly | not reported |

@@ -29,6 +29,9 @@ Llama Team, AI @ Meta, *The Llama 3 Herd of Models*, paper, 2024. [Link](https:/
 ### pouransari2024decomposition
 Hadi Pouransari et al., *Dataset Decomposition: Faster LLM Training with Variable Sequence Length Curriculum*, paper, NeurIPS 2024. [Link](https://arxiv.org/abs/2405.13226)
 
+### rfc3629
+François Yergeau, *UTF-8, a transformation format of ISO 10646*, RFC 3629, standard, November 2003. [Link](https://www.rfc-editor.org/rfc/rfc3629)
+
 ### rowling1997stone
 J. K. Rowling, *Harry Potter and the Philosopher's Stone*, novel, Bloomsbury, 1997. Beginning of chapter 2, quoted in 0.1 to compare token counts
 

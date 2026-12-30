@@ -16,7 +16,8 @@
 | **Parameter** (weight) | One of the adjustable numbers that determine what the model computes. Set by training, then fixed when the model is used | 0.1 | [Sanderson 2024](references.md#sanderson2024llm) |
 | **Prompt** | The text given to the model, which it continues or answers | 0.1 | [Sanderson 2024](references.md#sanderson2024llm) |
 | **Sampling** | Drawing the next token at random according to the model's probabilities, instead of always taking the most likely one. The program around the model does it, not the model | 0.1 | [Karpathy 2025](references.md#karpathy2025deepdive) |
-| **Token** | A piece of text: a word, part of a word, a character or punctuation. The model receives its number, not its letters | 0.1 | [Karpathy 2025](references.md#karpathy2025deepdive) |
+| **Token** | A piece of text: a word, part of a word, a character, punctuation, or sometimes only some of the bytes of a character. The model receives its number, not its letters | 0.1 | [Karpathy 2025](references.md#karpathy2025deepdive) |
 | **Token ID** | The number that identifies a token in the vocabulary. It is only a name: its size means nothing | 0.1 | [Karpathy 2025](references.md#karpathy2025deepdive) |
 | **Tokenization** | Converting a text into a sequence of tokens. The program that does it is a **tokenizer** | 0.1 | [Karpathy 2025](references.md#karpathy2025deepdive), [Tiktokenizer](references.md#tiktokenizer) |
+| **UTF-8** | The usual encoding of text as bytes: each character takes 1 to 4 bytes, for example 1 for `a` and 3 for `园` | 0.1 | [RFC 3629](references.md#rfc3629) |
 | **Vocabulary** | The fixed, finite set of all the tokens a model knows: 50,257 for GPT-2, 100,277 for GPT-4 | 0.1 | [GPT-2 card](references.md#gpt2card), [Karpathy 2025](references.md#karpathy2025deepdive) |
