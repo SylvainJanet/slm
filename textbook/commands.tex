@@ -133,11 +133,18 @@ Optional once the section exists. Without it:
 \end{codeonly}
 
 \command{Link to a chapter or subchapter}
-Its number, title and page, from its label. Used for the descriptions of the
-chapters in the introduction.
+Its number, title and page, from its label.
 
 \begin{sample}
 Tokens are explained later (\partlink{sec:references}).
+\end{sample}
+
+\command{Entry of the introduction}
+The same, with the study time of the chapter or subchapter if it has one. Used
+for the descriptions in the introduction.
+
+\begin{sample}
+\partentry{sec:notations}
 \end{sample}
 
 \command{For the software engineer}
@@ -360,7 +367,7 @@ it prints the number and title of the section above.
 
 \command{Study time}
 On the line before |\chapter|, |\section| or |\subsection|. The time is also
-shown in the contents. Write |1h25|, |0h25|, |2h| or |25m|.
+shown in the contents. On the page, the number shows what it covers. Write |1h25|, |0h25|, |2h| or |25m|.
 
 \begin{sample}
 \studytime{1h25}

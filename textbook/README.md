@@ -55,8 +55,9 @@ its result.
 | `\begin{exercise}{id}`, `\begin{solution}{id}` | The same for exercises |
 | `\exercisecode{numpy-basics}` | A sentence with links to the problem and the solution on GitHub, and the address of the folder that contains both |
 | `\topic{maths}` | What a part teaches: `llm`, `maths` or `software`. On the line before `\chapter` if the whole chapter has one topic; otherwise before each of its `\section`, and not before the chapter. The build warns if this is not followed. An icon before the title, and the name in small grey letters, also in the contents |
-| `\partlink{sec:name}` | Number, title and page of a chapter or subchapter that exists, with a link. Used for the descriptions of the chapters in the introduction |
-| `\studytime{1h25}` | On the line before a `\chapter`, `\section` or `\subsection`: the time to study it, small and grey, at the end of the title and in the contents. Write `1h25`, `0h25`, `2h` or `25m` |
+| `\partlink{sec:name}` | Number, title and page of a chapter or subchapter that exists, with a link |
+| `\partentry{sec:name}` | The same, with its study time. Used for the descriptions of the chapters in the introduction |
+| `\studytime{1h25}` | On the line before a `\chapter`, `\section` or `\subsection`: the time to study it, small and grey, at the end of the title and in the contents. On the page, the number of the title comes before it, to show what it covers. Write `1h25`, `0h25`, `2h` or `25m` |
 | `\tok{ the}` | A token, with its spaces visible |
 | `\towrite{...}` | Placeholder: replace it by the text |
 

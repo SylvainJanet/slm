@@ -221,7 +221,11 @@
 \definetopic{maths}{Maths}{learnmathscolour}{\faCalculator}
 \definetopic{software}{Software}{learnsoftwarecolour}{\faCode}
 
+% On the page, the time comes with the number of what it covers: "1.1 -- 4 h 35".
+% In the contents, the line shows it.
+
 \ExplSyntaxOn
+\tl_new:N \g__textbook_level_tl        % chapter, section...
 \tl_new:N \g__textbook_next_time_tl     % given for the next heading
 \tl_new:N \g__textbook_heading_time_tl  % of the current heading
 \seq_new:N \l__textbook_time_seq
@@ -293,10 +297,13 @@
     \tl_if_empty:NF \g__textbook_heading_topic_tl
       { \use:c { topicicon@ \g__textbook_heading_topic_tl } \enspace }
   }
-\newcommand { \headingnote }
+% #1: number as printed by the class, empty if the title has none
+\box_new:N \l__textbook_number_box
+\newcommand { \headingnote } [1]
   {
     \tl_if_empty:NF \g__textbook_heading_note_tl
       {
+        \hbox_set:Nn \l__textbook_number_box {#1}
         \printheadingnote
           {
             \tl_if_empty:NF \g__textbook_heading_topic_tl
@@ -306,7 +313,12 @@
               { \tl_if_empty_p:N \g__textbook_heading_time_tl }
               { \quad }
             \tl_if_empty:NF \g__textbook_heading_time_tl
-              { \faClock[regular] \, \g__textbook_heading_time_tl }
+              {
+                \faClock[regular] \,
+                \dim_compare:nNnT { \box_wd:N \l__textbook_number_box } > { 0pt }
+                  { \use:c { the \g__textbook_level_tl } ~ -- ~ }
+                \g__textbook_heading_time_tl
+              }
           }
       }
   }
@@ -342,6 +354,14 @@
 \cs_new_protected:Npn \__textbook_toc_entry:nnn #1#2#3
   {
     \iftopiccheck \__textbook_check_topic:nn {#1} {#2} \fi
+    \tl_if_empty:NF \g__textbook_heading_time_tl % for \partentry
+      {
+        \iow_now:Ne \@auxout
+          {
+            \token_to_str:N \textbook@parttime { \@currentHref }
+              { \exp_not:V \g__textbook_heading_time_tl }
+          }
+      }
     \tl_if_empty:NTF \g__textbook_heading_note_tl
       { \addtocentrydefault {#1} {#2} {#3} }
       {
@@ -354,7 +374,8 @@
   }
 \clist_map_inline:nn { chapter, section, subsection, subsubsection }
   {
-    \AddtoDoHook { heading/preinit/#1 } { \__textbook_start_heading: \use_none:n }
+    \AddtoDoHook { heading/preinit/#1 } 
+      { \tl_gset:Nn \g__textbook_level_tl {#1} \__textbook_start_heading: \use_none:n }
     \cs_set_protected:cpn { add#1tocentry } ##1##2
       { \__textbook_toc_entry:nnn {#1} {##1} {##2} }
   }
@@ -369,9 +390,9 @@
 \newrobustcmd{\tocnote}[1]{\enspace\mbox{\notestyle{\textbar\enspace#1}}}
 \pdfstringdefDisableCommands{\def\tocnote#1{}}
 % The class ends the title of a chapter with \@@par: the note comes before it.
-\def\textbook@beforepar#1\@@par{\headingicon#1\headingnote\@@par}
-\renewcommand{\chapterlinesformat}[3]{\@hangfrom{#2}{\textbook@beforepar#3}}
-\renewcommand{\sectionlinesformat}[4]{\@hangfrom{\hskip#2#3}{\headingicon#4\headingnote}}
+\def\textbook@beforepar#1#2\@@par{\headingicon#2\headingnote{#1}\@@par}
+\renewcommand{\chapterlinesformat}[3]{\@hangfrom{#2}{\textbook@beforepar{#2}#3}}
+\renewcommand{\sectionlinesformat}[4]{\@hangfrom{\hskip#2#3}{\headingicon#4\headingnote{#3}}}
 
 % --- Placeholders ------------------------------------------------------------
 
@@ -505,6 +526,16 @@
 
 % \partlink{sec:name}: number, title and page of a chapter or subchapter.
 \newrobustcmd{\partlink}[1]{\hyperref[#1]{\ref*{#1} \nameref*{#1}}\pagelink{#1}}
+
+% \partentry{sec:name}: the same, then its study time if it has one, for the
+% descriptions of the introduction. The time comes from \studytime.
+\RequirePackage{refcount}
+\newcommand{\textbook@parttime}[2]{\csgdef{parttime@#1}{#2}} % #1: target of links
+\newrobustcmd{\partentry}[1]{%
+  \partlink{#1}%
+  \edef\textbook@part{parttime@\getrefbykeydefault{#1}{anchor}{}}%
+  \ifcsdef{\textbook@part}
+    {\quad\mbox{\notestyle{\faClock[regular]\,\csuse{\textbook@part}}}}{}}
 
 % \futureref[The title]{sec:name}: the same link, anywhere in the text.
 \newrobustcmd{\futureref}[2][]{%
